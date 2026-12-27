@@ -1,0 +1,15 @@
+# What earlier work tells us about cost
+
+[Scope](approved_scope.md) · [Home](../../README.md) · [Methods](../methods.md)
+
+If a solver calls the same network twice as often, should it take twice as long? Previous studies give reasons to expect a relationship within a setup and reasons to test its limits.
+
+| Reviewed source and objective | Mathematical approach and evaluation | NFE, runtime and observed outcome | Boundary and connection |
+|---|---|---|---|
+| Ricky T. Q. Chen, Yulia Rubanova, Jesse Bettencourt and David Duvenaud (NeurIPS 2018), [Neural Ordinary Differential Equations](https://arxiv.org/pdf/1806.07366#page=4), Fig. 3 | Replace discrete layers with a learned differential equation. Change solver tolerance on a trained ODE-Net. | Forward time followed evaluation count in that test. Tolerance affected both computational effort and error. | A within-model result motivates 1A–1C and 4. It does not supply one time per evaluation across solvers. |
+| Chris Finlay, Joern-Henrik Jacobsen, Levon Nurbekyan and Adam Oberman (ICML 2020), [How to Train Your Neural ODE: the World of Jacobian and Kinetic Regularization](https://proceedings.mlr.press/v119/finlay20a.html), [Fig. 3 and experiments](https://proceedings.mlr.press/v119/finlay20a/finlay20a.pdf#page=5) | Penalize kinetic energy and Jacobian magnitude to simplify learned flows. Examine adaptive solver work during generative model training. | They relate NFE to Jacobian magnitude on CIFAR-10 and report lower wall-clock training time with regularization. | Training changes the dynamics. In 2A we hold the trained field fixed. In 3A different fitted fields could also change NFE. |
+| Suyong Kim, Weiqi Ji, Sili Deng, Yingbo Ma and Christopher Rackauckas (Chaos 31, 2021), [Stiff neural ordinary differential equations](https://doi.org/10.1063/5.0060697), [ROBER and POLLU experiments](https://arxiv.org/pdf/2103.15341#page=5) | Investigate stiff kinetics using scaling and appropriate numerical methods. Compare learned trajectories with chemical reference solutions. | Scaling helped fit Robertson kinetics where an unscaled approach failed. Their CPU training duration addresses a different workload from forward time per NFE. | Experiments 5–6 must separate learned-field fidelity, integration failure and analytical solver cost. |
+
+**Gap addressed here.** These examples leave a practical question for the present implementation. Does a runtime relationship fitted within a workload transfer when the solver changes while the same network and CPU are retained? We compare three within-series fits with seven solver settings. We have no equal-accuracy ranking or claim of field-wide novelty.
+
+**Review coverage.** The table summarizes selected passages checked against the linked papers. The [historical collection](https://github.com/sumit1kr/Final-Year-Project/tree/8f5db699178f444a367f781ffa5b51ceceeddb43/literature) contains 15 distinct papers, including these three. The other 12 are catalogued only for this review. The [early literature report](../legacy_reports/Neural_ODE_Computational_Literature_Report.pdf) is historical context.
