@@ -120,7 +120,18 @@ for tag, count in [("exp1", 26), ("exp2a", 7)]:
         old = [l for l in read("docs/experiments/phase1_exp2a_analysis.md").splitlines()
                if l.startswith("| **2A-")]
         assert len(old)==7
+        ref = table("data/trajectories/lotka-volterra_ground_truth.csv")
+        assert len(ref) == 150
+        for i, point in enumerate(ref):
+            close(point["t"], 15*i/149, 1e-12)
+        ref_rms = math.sqrt(stats.mean(float(p[k])**2 for p in ref for k in ("y1", "y2")))
+        report = read("docs/experiments/exp2a.md")
         for line, r in zip(old, records):
+            assert r["num_eval_points"] == len(ref)
+            close(math.sqrt(r["trajectory_mse"]) / ref_rms, r["trajectory_rel_l2"], 1e-7)
+            expected = (f"| {r['solver_name']} | {r['trajectory_mse']:.8f} | "
+                        f"{r['trajectory_rel_l2']:.8f} |")
+            assert expected in report.splitlines(), expected
             assert r["solver_name"] in line and abs(float(line.split("|")[-2])-r["trajectory_rel_l2"])>.001
             assert str(r["runtime_ms_median"]) in read("docs/experiments/exp2a.md")
 
