@@ -8,11 +8,26 @@
 
 ## 01. Project overview
 
-A numerical solver called the same neural network **800 times in 39.75 ms** with RK4 and **698 times in 80.03 ms** with Dopri5. Why did more calls take less time? This project studies when counting calls predicts CPU runtime and when the solver changes that relationship.
+**Can we tell how long a simulation will take just by counting how often it calls a neural network?**
+
+Imagine predicting how two populations change over time. A neural network estimates how fast prey and predator numbers are changing right now. A calculation method called a **solver** uses those estimates to move forward in time. It asks the network again as the populations change.
+
+We timed two ways of solving the same problem with the same trained network.
+
+| Solver | Network calls | Median CPU time |
+|---|---:|---:|
+| RK4 | 800 | 39.75 ms |
+| Dopri5 | 698 | 80.03 ms |
+
+**RK4 made 102 more calls and finished in about half the time.** Solvers also do work between calls, such as checking errors and choosing the next step. These settings had different errors, so this comparison alone cannot tell us which solver to choose for a required accuracy.
+
+[Follow one example from data to prediction](docs/methods.md) · [Check the seven solver results](docs/experiments/exp2a.md)
 
 ## 02. Problem statement
 
-A neural ordinary differential equation (Neural ODE) learns how a state changes over time. A solver repeatedly evaluates that learned derivative. The number of function evaluations (NFE) is easy to count, but each call and the work between calls take time. [Original problem statement](docs/problem_statement.pdf) · [Source](docs/problem_statement.tex)
+An ordinary differential equation (ODE) describes how a system changes. In a **Neural ODE**, a neural network learns the rule for that change. Each time the solver asks for the rate of change, we count one **function evaluation**. The total count is **NFE**.
+
+The practical question is when we can use this count to estimate elapsed time, and when we need to time the solver directly. [Original problem statement](docs/problem_statement.pdf) · [Source](docs/problem_statement.tex)
 
 ## 03. Literature review and research gap
 
@@ -20,9 +35,11 @@ Earlier studies connect solver tolerances, training and stiffness to computation
 
 ## 04. Proposed research, hypotheses and objectives
 
-We expected NFE to track runtime within a controlled workload, with the cost per call varying across configurations. We first fitted separate relationships, then held one network fixed while changing the solver. [Original scope and open questions](docs/research/approved_scope.md)
+We expected the call count to be useful within one setup. Would the same rule work after changing the solver? We first changed how much work each solver had to do. Then we kept one trained network fixed and changed the solver. The next proposed test changes the network size. [Scope and hypotheses](docs/research/approved_scope.md)
 
 ## 05. Research methodology
+
+LV means the predator–prey system. FHN means the neuron model. We first tested each model, then compared solvers on LV alone.
 
 ![Research workflow from question and references to the planned width study](docs/figures/D01.png)
 
@@ -30,30 +47,32 @@ Each measured configuration used 20 warmup solves and 15 timed solves. We compar
 
 ## 06. Dataset preparation
 
-Numerical reference solutions cover Lotka–Volterra (LV), FitzHugh–Nagumo (FHN), Van der Pol and Robertson kinetics. [Data, grids and trajectories](docs/methods.md#reference-solutions)
+We generated simulated data from four known equations. Knowing the equations lets us check both the rate the network predicts now and the path the solver predicts over time. The timed studies used a predator–prey model and a model of neuron activity. [See all four systems and their data](docs/methods.md#reference-solutions)
 
 ## 07. Model architecture and training
 
-For LV and FHN, two hidden layers of 64 Softplus units map the current state to its derivative. The training code fits derivatives sampled on and around trajectories. [Training and architecture diagram](docs/methods.md#learning-the-derivative)
+We showed the network example states and the correct rates of change. Training adjusted its weights to reduce prediction errors. We then fixed those weights and timed the solver. Training time is outside these measurements. [Training example and settings](docs/methods.md#learning-the-derivative)
 
 ## 08. Model validation
 
-We check derivative fit, short trajectories, physical bounds and solver convergence. LV and FHN pass both the historical and component-wise rules. The latter admits six of fourteen models overall. [Validation comparison](docs/CORRECTIONS.md)
+We checked whether the network predicts the right rates, follows a short reference path, respects physical constraints and lets the solver finish. The code originally accepted seven of fourteen models. Applying the written rule to each output separately leaves six, including both models we timed. [What changed and why](docs/CORRECTIONS.md)
 
 ## 09. Experiments
 
-| Study | Question and observation | What follows |
+| Study | What changed? | What did we learn? |
 |---|---|---|
-| [1A–1B](docs/experiments/exp1/README.md) | Runtime rose nearly linearly with NFE as LV and FHN horizons grew. | Remove adaptive step selection. |
-| [1C](docs/experiments/exp1/README.md) | Fixed-step RK4 gave a smaller fitted slope. | Compare more algorithms on one model. |
-| [2A](docs/experiments/exp2a.md) | Seven settings gave a 5.69-fold range in runtime per NFE. | Separate solver choice from network cost. |
-| [2B–6B](docs/experiments/README.md) | Backend, network size, tolerance and stiffness questions remain open. | Width scaling is designed. Several studies need further evidence. |
+| [1A and 1B](docs/experiments/exp1/README.md) | Simulate longer periods for each of two systems. | More calls tracked longer runtimes in both. Would this hold with a fixed step size? |
+| [1C](docs/experiments/exp1/README.md) | Choose how many steps RK4 takes. | Time still tracked calls, but rose more slowly per extra call. Does the choice of solver matter? |
+| [2A](docs/experiments/exp2a.md) | Try seven solvers on the same predator–prey network. | Fewer calls could take longer. What happens if we change the network itself? |
+| [3A · proposed](docs/experiments/exp2a.md#what-comes-next) | Change the width of the network. | Four more trained models are needed. No results yet. |
+
+[All 13 studies, including postponed work](docs/experiments/README.md)
 
 ## 10. Results and observations
 
 ![Within-series CPU runtime versus NFE for three workloads](docs/figures/F01.png)
 
-The three fits gave R² values of 0.9941, 0.9978 and 0.9995. Within a series, NFE was informative. Across solvers, fewer calls could take longer. [See the solver comparison](docs/figures/F08.png) and [33 configurations with 495 recorded timings](docs/EVIDENCE_INDEX.md).
+Read each panel from left to right. Each dot shows the middle time of 15 runs for one setting. The points lie close to each line (R² from 0.9941 to 0.9995). **The estimated time per extra call differs across these setups.** [See the solver comparison](docs/figures/F08.png) and [33 configurations with 495 recorded timings](docs/EVIDENCE_INDEX.md).
 
 ## 11. Limitations and corrections
 
@@ -65,4 +84,4 @@ Scientific execution is paused. [Current progress](docs/STATUS.md) explains what
 
 ## 13. Reproduction instructions
 
-From the repository root, run `python -B analysis/verify.py` with Python 3.11 to check stored evidence without training or solving an ODE. [Environment, figures and execution guide](docs/reproducibility.md) · [Apache 2.0 license](LICENSE)
+From the repository root, run `python -B analysis/verify.py` with Python 3.11 and Git to check stored evidence without training or solving an ODE. [Environment, figures and execution guide](docs/reproducibility.md) · [Apache 2.0 license](LICENSE)

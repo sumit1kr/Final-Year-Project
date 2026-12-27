@@ -2,9 +2,17 @@
 
 [Previous · baseline](exp1/README.md) · [Home](../../README.md) · [Next · width design](phase1_exp3_model_complexity_protocol.md)
 
-The baseline slopes differed. Here the LV field, initial state (1, 0.5), integration interval [0, 15], 150 output points and torchdiffeq 0.2.5 backend stay fixed. Does changing the explicit solver change elapsed time per evaluation?
+**Why this test?** Experiment 1 found that each setup had its own relationship between call count and time. Can we use the count to rank different solvers?
+
+> **Accuracy warning.** All seven relative L2 errors in the historical analysis disagree with the saved results. For Dopri5 the report gives 0.1553 and the data give 0.45879425. [What we checked and what remains unknown](../CORRECTIONS.md). The timing comparison below cannot decide which method is fastest at equal accuracy.
+
+## What stayed the same?
+
+Every solver used the same trained predator–prey model (LV) and started at (1, 0.5). Each predicted the populations at 150 times between 0 and 15 using torchdiffeq 0.2.5.
 
 The [revised design](../stage1_experiment_protocol.md#L354) replaced a five-method proposal including tsit5 with the seven methods below. Adaptive methods use relative and absolute tolerances 10⁻⁵ and 10⁻⁷. Fixed methods take 200 steps of size 0.075. The [runner](../../experiments/stage1_exp2a_runner.py#L579) records a single CPU thread, seed 42, 20 warmups and 15 timed solves per method. All seven settings completed.
+
+Adaptive methods check their error estimates and adjust the step size. Fixed methods use the same step size throughout. Each row shows the middle result of 15 timed runs. IQR measures the spread of the middle half of the timings.
 
 | Method | Control | Median NFE | Median ms | IQR ms |
 |---|---|---:|---:|---:|
@@ -18,14 +26,22 @@ The [revised design](../stage1_experiment_protocol.md#L354) replaced a five-meth
 
 ![Cost per call across seven solver settings](../figures/F07.png)
 
-Dividing median elapsed microseconds by median NFE gives a 5.69-fold spread across these settings. This includes the solver's own work. Methods vary in stages per step and error control, so a function call need not represent the same fraction of total work.
+**Read two rows first.** Dopri5 took 80.0294 ms for 698 calls, or about 115 microseconds per call. RK4 took 39.7507 ms for 800 calls, or about 50 microseconds per call. These averages include the work between calls.
+
+Across all seven settings the largest average cost (Adaptive Heun, 282.7 µs) was about 5.69 times the smallest (RK4, 49.69 µs).
 
 ![RK4 and Dopri5 reverse order on time and NFE](../figures/F08.png)
 
-RK4 made 102 more calls than Dopri5 but used about half the time. A count alone therefore cannot rank these settings by runtime. The controls do not match numerical accuracy, and [the written accuracy table is disputed](../CORRECTIONS.md). This comparison cannot identify the best solver at a required error. The [width proposal](phase1_exp3_model_complexity_protocol.md) asks what happens when the network itself becomes more expensive.
+RK4 made 102 more calls than Dopri5 but used about half the time. A count alone therefore cannot rank these settings by runtime. The controls do not match numerical accuracy, and [the written accuracy table is disputed](../CORRECTIONS.md). This comparison cannot identify the best solver at a required error.
+
+## What comes next?
+
+So far the network stayed the same. Would the time spent evaluating it matter more if each layer had more units? [Experiment 3A](phase1_exp3_model_complexity_protocol.md) proposes five widths (16, 32, 64, 128 and 256) with two hidden layers. Only the width-64 model is available. New weights can also change the rates the network predicts, so we will need to compare both time per call and how many calls the solver makes.
+
+[Why the backend and implicit solver studies were postponed or combined](README.md)
 
 ## Inspect the evidence
 
 - [Generator](../../data/generate_data.py) · [LV CSV](../../data/trajectories/lotka-volterra_ground_truth.csv) · [LV tensor](../../data/trajectories/lotka-volterra_ground_truth.pt) · [Training](../../experiments/phase2_train_surrogates.py) · [Weights](../../models/checkpoints/lv_h64.pt) · [Validation](../../experiments/logs/surrogate_validation_report.json)
 - [Execution guide](../reproducibility.md) · [CSV](../../experiments/logs/stage1_exp2a_results.csv) · [JSON with 105 timings and NFE counts](../../experiments/logs/stage1_exp2a_public.json) · [Figure source](../../analysis/figures.py)
-- [Original analysis](phase1_exp2a_analysis.md) · [Original manifest](exp2a_evidence_manifest.md) · [Source provenance and public copy](../CORRECTIONS.md)
+- [Historical analysis — accuracy table disputed](phase1_exp2a_analysis.md) · [Original manifest](exp2a_evidence_manifest.md) · [Source provenance and public copy](../CORRECTIONS.md)

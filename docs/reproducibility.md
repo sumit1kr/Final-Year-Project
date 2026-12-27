@@ -4,11 +4,22 @@
 
 ## Check saved results
 
-From the repository root with Python 3.11 and Git, run:
+To check the published numbers on a new machine, install Git and Python 3.11. This check uses the Python standard library. It does not require PyTorch or a GPU.
+
+If you already have a checkout, open a terminal at its root. Otherwise, use an empty parent directory and run the following once.
+
+```sh
+git clone https://github.com/sumit1kr/Final-Year-Project.git
+cd Final-Year-Project
+```
+
+From the repository root, run the check below. On Windows you can use `py -3.11 -B analysis/verify.py` if the Python launcher is installed.
 
 ```sh
 python -B analysis/verify.py
 ```
+
+Look for **26 configurations and 390 timings** for Experiment 1 and **7 configurations and 105 timings** for 2A. Passing confirms consistency of the saved records. It does not mean you reproduced the original CPU timings.
 
 The [checker](../analysis/verify.py) parses source and text records, reads file hashes and verifies selected calculations. It never imports the experiment modules or loads serialized objects. The [integrity list](../analysis/checksums.sha256) uses repository paths as unique file IDs and LF-normalized text, except for the explicitly preserved byte-exact files. Historical 1A–1C manifest hashes use Windows CRLF. Both representations can describe the same measurements.
 

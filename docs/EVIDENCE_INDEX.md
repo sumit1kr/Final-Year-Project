@@ -10,11 +10,13 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Strong linear association within each baseline series | Interpretation | Supported within series | [Fits](experiments/exp1/README.md) · [Original analysis](experiments/phase1_exp1_analysis.md) · [Residuals](figures/F02.png) · [Timing spread](figures/F03.png) |
 | 2A recorded 7 configurations and 105 timings | Measurement | Counts and medians checked | [Recovered runner](../experiments/stage1_exp2a_runner.py) · [CSV](../experiments/logs/stage1_exp2a_results.csv) · [Portable JSON](../experiments/logs/stage1_exp2a_public.json) · [Original manifest](experiments/exp2a_evidence_manifest.md) |
 | 5.69-fold spread in time per NFE | Derived | Recalculated from medians | [Solver comparison](experiments/exp2a.md) · [Costs](figures/F07.png) · [Inversion](figures/F08.png) |
-| Written 2A relative L2 table | Historical statement | Contradicted by stored fields | [Original analysis](experiments/phase1_exp2a_analysis.md) · [Discrepancy](CORRECTIONS.md) |
+| Written 2A relative L2 table | Historical statement | Contradicted by stored fields | [Historical analysis — disputed accuracy table](experiments/phase1_exp2a_analysis.md) · [Discrepancy](CORRECTIONS.md) |
 | Seven recorded admissions, six under the component rule | Historical decision and retrospective calculation | Reconciled from stored metrics | [Original report](phases/phase_2_surrogate.md) · [JSON](../experiments/logs/surrogate_validation_report.json) · [Training code](../experiments/phase2_train_surrogates.py) · [Comparison](figures/F11.png) |
 | Increasing width will reduce the residual cost fraction | Hypothesis | Pending | [Width design](experiments/phase1_exp3_model_complexity_protocol.md#L144) |
 
 [Data and model inputs](methods.md) · [All checkpoints](../models/checkpoints/) · [Spectral code](../experiments/phase1_spectral_diagnostics.py) · [Spectral results](../experiments/logs/phase1_spectral_diagnostics.json) · [Figure code](../analysis/figures.py)
+
+For training records, see [why best_val_loss measures training loss](CORRECTIONS.md#training-loss-label).
 
 ## Earlier exploratory work
 
