@@ -1,10 +1,10 @@
 # Computational Performance Characterization of Neural ODEs
 
-**Sumit Kumar** · Final Year Project, Computer Science and Engineering, IIITDM Kancheepuram
+**Sumit Kumar** : Final Year Project, Computer Science and Engineering, IIITDM Kancheepuram
 
-**Supervisor** · Dr. Noor Mahammad Shaik
+**Supervisor** : Dr. Noor Mahammad Shaik
 
-**Mentor**  . Mohit Bhaiya
+**Mentor**  : Mohit Bhaiya
 
 [Literature survey](literature/README.md) · [Progress](docs/STATUS.md) · [Experiments](docs/experiments/README.md) · [Evidence](docs/EVIDENCE_INDEX.md) · [Corrections](docs/CORRECTIONS.md) · [Reproduction](docs/reproducibility.md)
 
