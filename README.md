@@ -10,90 +10,144 @@
 
 ## 01. Project overview
 
-**Can we tell how long a simulation will take just by counting how often it calls a neural network?**
+**Does calling a neural network fewer times make a simulation faster?**
 
-Imagine predicting how two populations change over time. A neural network estimates how fast prey and predator numbers are changing right now. A calculation method called a **solver** uses those estimates to move forward in time. It asks the network again as the populations change.
+Imagine predicting how rabbit and fox populations change over time. A neural network estimates how fast each population is growing or shrinking right now. A method called a **solver** uses these estimates to move forward in time. Each time the solver asks the network for new estimates, we count one **call**.
 
-We timed two ways of solving the same problem with the same trained network.
+We tried two solvers with the same trained network. One made **800 calls in 39.75 milliseconds**. The other made **698 calls in 80.03 milliseconds**. The one with more calls finished in about half the time.
+
+[See the comparison](#10-results-and-observations) · [Follow a prediction step by step](docs/methods.md#one-prediction-step-by-step)
+
+## 02. Problem statement
+
+An **ordinary differential equation (ODE)** describes a rule for how something changes. In a **Neural ODE**, a network learns that rule from examples. We count how many times the solver uses the network. This count is the **number of function evaluations (NFE)**.
+
+NFE is easy to count. But the solver also does work between calls. For example, it may check whether a step was accurate enough or whether it should try again with a smaller step.
+
+**Our question** is whether NFE can help us predict how long a simulation takes on a CPU, especially when we change the solver or the network.
+
+[Original problem statement](docs/problem_statement.pdf) · [LaTeX source](docs/problem_statement.tex)
+
+## 03. Literature review and research gap
+
+We grouped 15 references by the questions they helped us answer.
+
+| Group | What we looked for |
+|---|---|
+| [A · Models and training](literature/README.md#group-a) · 6 works | How do we teach a network to predict change? |
+| [B · Different designs](literature/README.md#group-b) · 3 works | Can a different model make the solver’s job easier? |
+| [C · Software and timing](literature/README.md#group-c) · 6 works | What else takes time or memory during a simulation? |
+
+We chose [five key references](literature/README.md#why-these-five) to guide our model design, timing method and choice of test problems. One question remained for our setup. If the call count predicts time well for one solver, can we also use it to compare different solvers?
+
+[All 15 references and why we chose them](literature/README.md) · [A closer look at three studies](docs/research/literature.md)
+
+## 04. Proposed research, hypotheses and objectives
+
+We expected that more calls would take more time **within the same setup**, but each solver might have a different time cost per call.
+
+We tested this by changing the workload first and the solver second. Our next proposed test changes the network size. [Research plan and scope](docs/research/approved_scope.md)
+
+[Research plan and scope](docs/research/approved_scope.md)
+
+## 05. Research methodology
+
+For each test, we recorded the number of calls and the time the CPU took to finish the simulation. We excluded the time spent training the network.
+
+After 20 warm-up runs, we timed 15 runs per setting. Sorting these times and taking the middle one gives the **median**. One unusually slow run has little effect on it.
+
+![Workflow from the research question through model training and timing to the planned network size study](docs/figures/D01.png)
+
+[What the timer includes](docs/methods.md#what-the-clock-measures)
+
+## 06. Dataset preparation
+
+We chose systems whose equations are already known. That gave us a way to generate examples for training and a reference path to check the network’s predictions against.
+
+| System | What it represents | Why we chose it |
+|---|---|---|
+| Lotka–Volterra (LV) | Predator and prey populations | Start with a repeating pattern. |
+| FitzHugh–Nagumo (FHN) | A simplified neuron | Check whether the timing pattern holds when activity rises quickly and recovers slowly. |
+| Van der Pol | An oscillator | Study how sharp changes affect a solver. |
+| Robertson | Chemical reactions | Explore reactions that happen at very different speeds. |
+
+The completed timing studies used **LV and FHN**.
+
+[View the data, equations and plots](docs/methods.md#reference-solutions)
+
+## 07. Model architecture and training
+
+In the predator–prey example, the network takes two population levels as input and predicts two rates of change. The equations give us the correct rates for each example. During training, the network adjusts its weights to make its predictions closer to those rates.
+
+For LV, 400 examples are for training and 100 are for testing. The network has two hidden layers with 64 units each. These layers process the inputs before the network produces its two answers.
+
+[Worked example, training settings and network diagram](docs/methods.md#learning-the-derivative)
+
+## 08. Model validation
+
+Small errors can grow over many steps. We checked each model in four ways.
+
+1. Does it predict each rate of change accurately?
+2. Does its prediction follow the reference path over a short period?
+3. Do its predictions stay within the limits set for that system?
+4. Can the solver finish within the time limit?
+
+Combining the output scores can hide a poor prediction for one population. The original code did this and accepted 7 of 14 models. Checking each output separately, as the written rule requires, leaves **6 of 14**. Both models used in the timing studies still pass.
+
+[See which decisions changed](docs/CORRECTIONS.md)
+
+## 09. Experiments
+
+| Study | What we did | Why the next test mattered |
+|---|---|---|
+| [1A and 1B](docs/experiments/exp1/README.md) | Asked Dopri5 to simulate longer periods for LV and FHN. It chose its own step sizes. | Calls and time rose together. Would they still track each other if we chose the steps ourselves? |
+| [1C](docs/experiments/exp1/README.md) | Used RK4 with 25 to 800 steps over the same time interval. | Each extra call added less time on average. We wanted to compare solvers on the same task. |
+| [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
+| [3A · planned](docs/experiments/exp2a.md#what-comes-next) | Proposed testing five network widths, from 16 to 256 units per layer. | We need four more trained models before we can answer this question. |
+
+[Full experiment list, including postponed studies](docs/experiments/README.md)
+
+## 10. Results and observations
+
+**Within one setup, call count was useful.** In Experiment 1C, increasing RK4 from 25 to 50 steps doubled the calls from 100 to 200. The median time rose from 8.31 to 14.05 milliseconds.
+
+![Three plots showing how CPU time rose with the number of network calls](docs/figures/F01.png)
+
+Read each plot from left to right. Moving right means more calls. Moving up means more time. Each dot represents one setting. The dots lie close to a straight line in each plot (R² between 0.9941 and 0.9995). This tells us how closely time followed call count in those tests. It says nothing about the accuracy of the population predictions.
+
+**Across solvers, the count could give the wrong ranking.** Here are two rows from Experiment 2A.
 
 | Solver | Network calls | Median CPU time |
 |---|---:|---:|
 | RK4 | 800 | 39.75 ms |
 | Dopri5 | 698 | 80.03 ms |
 
-**RK4 made 102 more calls and finished in about half the time.** Solvers also do work between calls, such as checking errors and choosing the next step. These settings had different errors, so this comparison alone cannot tell us which solver to choose for a required accuracy.
+RK4 made 102 more calls and still finished sooner. Its 200 steps each required four calls. The total time includes everything the solver did between calls, so counting calls alone misses part of the work.
 
-[Follow one example from data to prediction](docs/methods.md) · [Check the seven solver results](docs/experiments/exp2a.md)
-
-## 02. Problem statement
-
-An ordinary differential equation (ODE) describes how a system changes. In a **Neural ODE**, a neural network learns the rule for that change. Each time the solver asks for the rate of change, we count one **function evaluation**. The total count is **NFE**.
-
-The practical question is when we can use this count to estimate elapsed time, and when we need to time the solver directly. [Original problem statement](docs/problem_statement.pdf) · [Source](docs/problem_statement.tex)
-
-## 03. Literature review and research gap
-
-We started with one question. **What takes time besides a network call?** We grouped the 15 references in our archive by what they help explain.
-
-| Group | What we wanted to understand |
-|---|---|
-| [A · 6 works](literature/README.md#group-a) | How does a network learn a rule for change? |
-| [B · 3 works](literature/README.md#group-b) | Can changing the model make the solver's job easier? |
-| [C · 6 works](literature/README.md#group-c) | Where does the software spend time between calls? |
-
-We picked [five key papers](literature/README.md#why-these-five) to guide model choice, timing and tests on systems with fast and slow changes. We then asked whether a call count that tracks time for one solver also works across solvers.
-
-[Browse all 15 references and why we chose them](literature/README.md) · [Compare three studies in detail](docs/research/literature.md)
-
-## 04. Proposed research, hypotheses and objectives
-
-We expected the call count to be useful within one setup. Would the same rule work after changing the solver? We first changed how much work each solver had to do. Then we kept one trained network fixed and changed the solver. The next proposed test changes the network size. [Scope and hypotheses](docs/research/approved_scope.md)
-
-## 05. Research methodology
-
-LV means the predator–prey system. FHN means the neuron model. We first tested each model, then compared solvers on LV alone.
-
-![Research workflow from question and references to the planned width study](docs/figures/D01.png)
-
-Each measured configuration used 20 warmup solves and 15 timed solves. We compare medians and inspect variation across repeated timings. [Measurement method](docs/methods.md)
-
-## 06. Dataset preparation
-
-We generated simulated data from four known equations. Knowing the equations lets us check both the rate the network predicts now and the path the solver predicts over time. The timed studies used a predator–prey model and a model of neuron activity. [See all four systems and their data](docs/methods.md#reference-solutions)
-
-## 07. Model architecture and training
-
-We showed the network example states and the correct rates of change. Training adjusted its weights to reduce prediction errors. We then fixed those weights and timed the solver. Training time is outside these measurements. [Training example and settings](docs/methods.md#learning-the-derivative)
-
-## 08. Model validation
-
-We checked whether the network predicts the right rates, follows a short reference path, respects physical constraints and lets the solver finish. The code originally accepted seven of fourteen models. Applying the written rule to each output separately leaves six, including both models we timed. [What changed and why](docs/CORRECTIONS.md)
-
-## 09. Experiments
-
-| Study | What changed? | What did we learn? |
-|---|---|---|
-| [1A and 1B](docs/experiments/exp1/README.md) | Simulate longer periods for each of two systems. | More calls tracked longer runtimes in both. Would this hold with a fixed step size? |
-| [1C](docs/experiments/exp1/README.md) | Choose how many steps RK4 takes. | Time still tracked calls, but rose more slowly per extra call. Does the choice of solver matter? |
-| [2A](docs/experiments/exp2a.md) | Try seven solvers on the same predator–prey network. | Fewer calls could take longer. What happens if we change the network itself? |
-| [3A · proposed](docs/experiments/exp2a.md#what-comes-next) | Change the width of the network. | Four more trained models are needed. No results yet. |
-
-[All 13 studies, including postponed work](docs/experiments/README.md)
-
-## 10. Results and observations
-
-![Within-series CPU runtime versus NFE for three workloads](docs/figures/F01.png)
-
-Read each panel from left to right. Each dot shows the middle time of 15 runs for one setting. The points lie close to each line (R² from 0.9941 to 0.9995). **The estimated time per extra call differs across these setups.** [See the solver comparison](docs/figures/F08.png) and [33 configurations with 495 recorded timings](docs/EVIDENCE_INDEX.md).
+[All seven solvers](docs/experiments/exp2a.md) · [Raw evidence for 33 settings and 495 timed runs](docs/EVIDENCE_INDEX.md)
 
 ## 11. Limitations and corrections
 
-We tested one CPU setup. Some runs requested more output points than others, and the solvers made different prediction errors. The 2A accuracy table conflicts with its stored data. These timings cannot establish the fastest method at a specified error. [Read the corrections](docs/CORRECTIONS.md).
+A faster answer can also be less accurate. The solvers used different settings, and the original Experiment 2A report lists errors that disagree with the saved data. We can compare the recorded times, but we cannot say which solver is fastest at a required accuracy.
+
+We also used one CPU setup. In the longer simulations we asked for more output points, which added work.
+
+[Check the discrepancies and their impact](docs/CORRECTIONS.md)
 
 ## 12. Current progress and future work
 
-We have paused new experiments. [Current progress](docs/STATUS.md) explains what remains before testing network width. The [register](docs/experiments/README.md) covers all 13 subdivisions.
+New experiments are paused. Next, we plan to change the number of units in each hidden layer. This is called **network width**. We want to know whether a wider network takes longer because each call costs more, because the solver makes more calls, or both.
+
+[Current progress](docs/STATUS.md) · [Width study proposal](docs/experiments/phase1_exp3_model_complexity_protocol.md)
 
 ## 13. Reproduction instructions
 
-From the repository root, run `python -B analysis/verify.py` with Python 3.11 and Git to check stored evidence without training or solving an ODE. [Environment, figures and execution guide](docs/reproducibility.md) · [Apache 2.0 license](LICENSE)
+To check the saved results, open the repository folder in a terminal with Python 3.11 and Git installed. Run the following command.
+
+```sh
+python -B analysis/verify.py
+```
+
+This checks the stored files and recalculates key numbers. It does not train a model or repeat the timing experiments.
+
+[Setup and reproduction guide](docs/reproducibility.md) · [Apache 2.0 license](LICENSE)
