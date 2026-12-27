@@ -74,3 +74,7 @@ New Text Document.txt
 *.swp
 *.swo
 *~
+
+# Local runs and the original 2A JSON containing machine-specific paths
+/runs/
+/experiments/logs/stage1_exp2a_results.json

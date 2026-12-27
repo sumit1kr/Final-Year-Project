@@ -1,0 +1,7 @@
+# Preserve exact recovered bytes. Leave existing Exp1 Git normalization unchanged.
+/experiments/logs/stage1_exp2a_results.csv -text
+/experiments/logs/stage1_exp2a_public.json -text
+/experiments/stage1_exp2a_runner.py -text
+/docs/experiments/*exp2a*.md -text
+/docs/experiments/phase1_exp3_model_complexity_protocol.md -text
+/archive/original-training/training/train.py -text
