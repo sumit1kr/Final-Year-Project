@@ -46,7 +46,7 @@ We chose [five key references](literature/README.md#why-these-five) to guide our
 
 We expected that more calls would take more time **within the same setup**, but each solver might have a different time cost per call.
 
-We tested this by changing the workload first and the solver second. Our next proposed test changes the network size. [Research plan and scope](docs/research/approved_scope.md)
+We tested this by changing the workload first and the solver second. Our next proposed test changes the network size.
 
 [Research plan and scope](docs/research/approved_scope.md)
 
@@ -79,7 +79,7 @@ The completed timing studies used **LV and FHN**.
 
 In the predator–prey example, the network takes two population levels as input and predicts two rates of change. The equations give us the correct rates for each example. During training, the network adjusts its weights to make its predictions closer to those rates.
 
-For LV, 400 examples are for training and 100 are for testing. The network has two hidden layers with 64 units each. These layers process the inputs before the network produces its two answers.
+For LV, 400 examples are for training and 100 are for testing. The baseline model is an **autonomous Softplus MLP** with two hidden layers of 64 units each (**4,482 parameters** for 2D systems), run on **1 CPU thread** using **`torchdiffeq 0.2.5`**. These layers process the current state before producing the two predicted rates of change.
 
 [Worked example, training settings and network diagram](docs/methods.md#learning-the-derivative)
 
