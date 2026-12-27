@@ -1,6 +1,6 @@
 # Computational Performance Characterization of Neural ODEs
 
-**Sumit Kumar** : Final Year Student, Computer Science and Engineering, IIITDM Kancheepuram
+**Student**: Sumit Kumar (4th year student)
 
 **Guide** : Dr. Noor Mahammad Shaik
 
