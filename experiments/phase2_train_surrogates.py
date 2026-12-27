@@ -219,30 +219,58 @@ def train_surrogate(model, data, max_epochs=600, lr=1e-3, batch_size=64, timeout
     return {
         "training_epochs": epochs_run,
         "training_wall_ms": round(wall_ms, 2),
-        "best_val_loss": float(best_loss)
+        # Tracks lowest epoch-averaged TRAINING MSE loss (no validation split is evaluated inside train_surrogate).
+        "best_train_loss": float(best_loss)
     }
+
+
+def evaluate_tier1_derivative_r2(true_dy, pred_dy, threshold=0.95):
+    """Computes pooled and per-component derivative R2; Tier 1 passes only if every component meets threshold.
+
+    Edge cases:
+    - Non-2D, empty, or mismatched shapes raise ValueError.
+    - Non-finite values (NaN/Inf) in either array fail Tier 1 cleanly with NaN metrics.
+    - Constant target components (zero variance) return 1.0 only if prediction matches within atol=1e-12, else 0.0.
+    """
+    true_dy = np.asarray(true_dy, dtype=np.float64)
+    pred_dy = np.asarray(pred_dy, dtype=np.float64)
+    if true_dy.shape != pred_dy.shape or true_dy.ndim != 2 or true_dy.size == 0:
+        raise ValueError(f"Expected non-empty matching 2D arrays, got {true_dy.shape} and {pred_dy.shape}")
+
+    if not (np.all(np.isfinite(true_dy)) and np.all(np.isfinite(pred_dy))):
+        return float("nan"), [float("nan")] * true_dy.shape[1], False
+
+    ss_res = np.sum((true_dy - pred_dy) ** 2)
+    ss_tot = np.sum((true_dy - np.mean(true_dy, axis=0)) ** 2)
+    if ss_tot == 0.0:
+        r2 = 1.0 if np.isclose(ss_res, 0.0, atol=1e-12) else 0.0
+    else:
+        r2 = float(1.0 - (ss_res / ss_tot))
+
+    per_comp_r2 = []
+    for c in range(true_dy.shape[1]):
+        c_res = np.sum((true_dy[:, c] - pred_dy[:, c]) ** 2)
+        c_tot = np.sum((true_dy[:, c] - np.mean(true_dy[:, c])) ** 2)
+        if c_tot == 0.0:
+            c_r2 = 1.0 if np.isclose(c_res, 0.0, atol=1e-12) else 0.0
+        else:
+            c_r2 = 1.0 - (c_res / c_tot)
+        per_comp_r2.append(float(c_r2))
+
+    # Component-wise gate prevents a high-variance component from masking a poor fit on another component.
+    tier1_pass = bool(all(np.isfinite(c_r2) and c_r2 >= threshold for c_r2 in per_comp_r2))
+    return r2, per_comp_r2, tier1_pass
 
 
 def validate_surrogate(model, data, system_name, mu=None):
     """Performs 4-Tier Validation Screening with the process-based watchdog."""
     model.eval()
     
-    # Tier 1: Derivative R2
+    # Tier 1: Component-wise Derivative R2
     with torch.no_grad():
         pred_dy = model(data["test_y"]).detach().numpy()
     true_dy = data["test_dy"].numpy()
-    
-    ss_res = np.sum((true_dy - pred_dy) ** 2)
-    ss_tot = np.sum((true_dy - np.mean(true_dy, axis=0)) ** 2)
-    r2 = float(1.0 - (ss_res / (ss_tot + 1e-12)))
-    tier1_pass = bool(r2 >= 0.95)
-    
-    per_comp_r2 = []
-    for c in range(true_dy.shape[1]):
-        c_res = np.sum((true_dy[:, c] - pred_dy[:, c]) ** 2)
-        c_tot = np.sum((true_dy[:, c] - np.mean(true_dy[:, c])) ** 2)
-        c_r2 = 1.0 - (c_res / (c_tot + 1e-12))
-        per_comp_r2.append(float(c_r2))
+    r2, per_comp_r2, tier1_pass = evaluate_tier1_derivative_r2(true_dy, pred_dy, threshold=0.95)
 
     # Tier 2: Short-Horizon Trajectory NRMSE under Process Watchdog
     ref_t = data["ref_t"]
@@ -377,7 +405,7 @@ def main():
         if os.path.exists(ckpt_path):
             print(f"  [CACHED] Validating {model_name} (H={H})...", end="", flush=True)
             vf.load_state_dict(torch.load(ckpt_path, map_location="cpu"))
-            train_stats = {"training_epochs": "cached", "training_wall_ms": "cached", "best_val_loss": "cached"}
+            train_stats = {"training_epochs": "cached", "training_wall_ms": "cached", "best_train_loss": "cached"}
         else:
             print(f"  Training {model_name} (H={H})...", end="", flush=True)
             train_stats = train_surrogate(vf, vdp2_data, max_epochs=600, lr=1e-3, timeout_sec=20.0, seed=42)
@@ -421,7 +449,7 @@ def main():
         if os.path.exists(ckpt_path):
             print(f"  [CACHED] Validating {model_name} (mu={mu})...", end="", flush=True)
             vf.load_state_dict(torch.load(ckpt_path, map_location="cpu"))
-            train_stats = {"training_epochs": "cached", "training_wall_ms": "cached", "best_val_loss": "cached"}
+            train_stats = {"training_epochs": "cached", "training_wall_ms": "cached", "best_train_loss": "cached"}
         else:
             print(f"  Training {model_name} (mu={mu})...", end="", flush=True)
             train_stats = train_surrogate(vf, vdp_data, max_epochs=700, lr=1e-3, timeout_sec=20.0, seed=42)
@@ -456,7 +484,7 @@ def main():
     if os.path.exists(lv_ckpt):
         print("  [CACHED] Validating lv_h64...", end="", flush=True)
         lv_vf.load_state_dict(torch.load(lv_ckpt, map_location="cpu"))
-        lv_train = {"training_epochs": "cached", "training_wall_ms": "cached", "best_val_loss": "cached"}
+        lv_train = {"training_epochs": "cached", "training_wall_ms": "cached", "best_train_loss": "cached"}
     else:
         print("  Training lv_h64...", end="", flush=True)
         lv_train = train_surrogate(lv_vf, lv_data, 600, 1e-3, timeout_sec=20.0, seed=101)
@@ -484,7 +512,7 @@ def main():
     if os.path.exists(fhn_ckpt):
         print("  [CACHED] Validating fhn_h64...", end="", flush=True)
         fhn_vf.load_state_dict(torch.load(fhn_ckpt, map_location="cpu"))
-        fhn_train = {"training_epochs": "cached", "training_wall_ms": "cached", "best_val_loss": "cached"}
+        fhn_train = {"training_epochs": "cached", "training_wall_ms": "cached", "best_train_loss": "cached"}
     else:
         print("  Training fhn_h64...", end="", flush=True)
         fhn_train = train_surrogate(fhn_vf, fhn_data, 600, 1e-3, timeout_sec=20.0, seed=202)

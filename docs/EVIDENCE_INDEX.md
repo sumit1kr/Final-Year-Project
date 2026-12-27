@@ -12,7 +12,7 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | 5.69-fold spread in time per NFE | Derived | Recalculated from medians | [Solver comparison](experiments/exp2a.md) · [Costs](figures/F07.png) · [Inversion](figures/F08.png) |
 | Written 2A relative L2 table | Historical statement | Contradicted by stored fields | [Historical analysis — disputed accuracy table](experiments/phase1_exp2a_analysis.md) · [Discrepancy](CORRECTIONS.md) |
 | Seven recorded admissions, six under the component rule | Historical decision and retrospective calculation | Reconciled from stored metrics | [Original report](phases/phase_2_surrogate.md) · [JSON](../experiments/logs/surrogate_validation_report.json) · [Training code](../experiments/phase2_train_surrogates.py) · [Comparison](figures/F11.png) |
-| Increasing width will reduce the residual cost fraction | Hypothesis | Pending | [Width design](experiments/phase1_exp3_model_complexity_protocol.md#L144) |
+| Increasing width will reduce the residual cost fraction | Hypothesis | Pending | [Width design](experiments/phase1_exp3_model_complexity_protocol.md) |
 
 [Data and model inputs](methods.md) · [All checkpoints](../models/checkpoints/) · [Spectral code](../experiments/phase1_spectral_diagnostics.py) · [Spectral results](../experiments/logs/phase1_spectral_diagnostics.json) · [Figure code](../analysis/figures.py)
 
