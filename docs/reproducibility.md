@@ -1,59 +1,47 @@
-# Reproducibility Protocol & Environment Specification
+# Reproducing the analysis
 
-**Project Track:** Track 2 — Computational Performance Characterization of Neural ODEs  
-**Status:** Operational Protocol (Pre-Experiment)
+[Home](../README.md) · [Evidence](EVIDENCE_INDEX.md) · [Status](STATUS.md)
 
----
+## Check saved results
 
-## 1. Experimental Scope & Boundary
-* **Hardware Execution:** Strictly **CPU-ONLY** throughout all experimental stages.
-  * No GPU, CUDA, or mixed-precision (FP16/BF16) experiments.
-  * Hardware is recorded solely as an environment descriptor for scientific reproducibility, not as an experimental variable.
-* **Target Platforms:** x86_64 CPU workstation environment running PyTorch on Windows / Linux.
+From the repository root with Python 3.11 and Git, run:
 
----
+```sh
+python -B analysis/verify.py
+```
 
-## 2. Software Stack & Dependencies
-* **Core Runtime:**
-  * Python: `3.11.x`
-  * PyTorch: `2.x` (CPU build with MKL / OpenBLAS backend)
-  * ODE Solvers: `torchdiffeq` (Chen et al.), `scipy.integrate` (classical reference)
-  * Numerical & Scientific: `numpy`, `scipy`, `matplotlib`
-* **Dependency Freezing:**
-  * Project dependencies will be version-pinned in `requirements.txt` upon Stage 1 deployment.
+The [checker](../analysis/verify.py) parses source and text records, reads file hashes and verifies selected calculations. It never imports the experiment modules or loads serialized objects. The [integrity list](../analysis/checksums.sha256) uses repository paths as unique file IDs and LF-normalized text, except for the explicitly preserved byte-exact files. Historical 1A–1C manifest hashes use Windows CRLF. Both representations can describe the same measurements.
 
----
+## Rebuild the nine figures
 
-## 3. Concurrency & Profiling Policy
-* **Thread Affinity:**
-  * Primary timing runs: `torch.set_num_threads(1)` to eliminate multi-threading context switching and thread pool synchronization jitter.
-  * Reference environment runs: default multi-thread configuration (`torch.get_num_threads()`) logged.
-* **Timing Instrumentation:**
-  * High-resolution wall-clock timer: `time.perf_counter_ns()`.
-  * Warmup iterations: Minimum 20–50 unrecorded forward passes prior to timing loops to eliminate cold-start cache misses and JIT trace overheads.
-  * Statistical repetitions: Minimum 10 independent runs per experimental configuration with mean, standard deviation, and median recorded.
+With NumPy and Matplotlib installed, run `python -B analysis/figures.py`. This replaces only the nine derived PNGs in [figures](figures/). The [script](../analysis/figures.py) reads saved JSON and CSV, fits separate straight lines to medians and plots interquartile ranges or raw timings. It uses no trained model.
 
----
+## Historical environment
 
-## 4. Metadata Logging Standard (Supervisor Rule Compliant)
-Every experimental run must output structured metadata logging:
-1. `experiment_id`: Unique hierarchical ID (e.g., `EXP1-LV-DOPRI5-RTOL1E-5`).
-2. `timestamp`: ISO 8601 UTC timestamp.
-3. `system_name`: Dynamical system evaluated (LV, FHN, VdP, ROBER).
-4. `solver`: ODE solver algorithm and library (`dopri5`, `rk4`, `radau`, etc.).
-5. `tolerances`: Explicit `rtol` and `atol`.
-6. `architecture`: Topology string, depth $L$, width $W$, activation function.
-7. `num_params`: Exact parameter count.
-8. `thread_count`: Threads allocated to PyTorch.
-9. `nfe`: Forward and backward function evaluations reported by solver.
-10. `wall_clock_ms`: Total elapsed integration time.
-11. `t_f_ms`: Isolated network forward-pass evaluation time.
-12. `t_solver_ms`: Calculated solver overhead ($T_{\text{total}} - \text{NFE} \times T_f$).
-13. `status`: Outcome code (`SUCCESS`, `STEP_LIMIT_EXCEEDED`, `VALIDATION_TIMEOUT`, `FAILED`).
+The [first study](../experiments/logs/stage1_exp1_results.json#L5) and [solver study](../experiments/logs/stage1_exp2a_public.json#L6) report Windows build 26200, Intel family 6 model 183, 28 logical processors, Python 3.11.16, PyTorch 2.14.0+cpu and torchdiffeq 0.2.5. The second records NumPy 2.4.6, SciPy 1.17.1 and one Torch compute and interop thread. Matplotlib 3.11.1 was present in the recovered environment. A clean installation and full experimental replay remain untested. These are recorded versions, not a dependency lock.
 
----
+## Inspect the design
 
-## 5. Random Seed & Determinism Protocol
-* Seed initialization: `torch.manual_seed(42)`, `np.random.seed(42)`.
-* Deterministic flags: `torch.use_deterministic_algorithms(True)` where applicable.
-* Boundary note: While thread count and seeds are fixed, absolute wall-clock runtime contains small hardware jitter due to OS background interrupts and dynamic CPU power states.
+With the historical dependencies available, these arguments request configuration lists (26 and 7). The interfaces were checked against the source. No runner was invoked during restructuring.
+
+```sh
+python experiments/stage1_exp1_runner.py --dry-run
+python experiments/stage1_exp2a_runner.py --dry-run
+```
+
+## Future authorized execution only
+
+Check [current restrictions](STATUS.md) first. Both [1](../experiments/stage1_exp1_runner.py#L1020) and [2A](../experiments/stage1_exp2a_runner.py#L1271) print help without an action. Their default logger paths overlap historical evidence. **Always supply a fresh output directory.** The original runners do not enforce this. Never reuse a run directory, point it into tracked evidence or follow a link to a protected folder. Only use trusted checkpoint and tensor inputs. Self-tests also load tensors.
+
+PowerShell examples for a future approved replay from the repository root:
+
+```powershell
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+$env:OPENBLAS_NUM_THREADS = "1"
+$id = [guid]::NewGuid().ToString()
+python experiments/stage1_exp1_runner.py --execute-stage1-exp1 --output-dir "runs/reproduction/$id/exp1"
+python experiments/stage1_exp2a_runner.py --execute-stage1-exp2a --output-dir "runs/reproduction/$id/exp2a"
+```
+
+Keep new research under runs/experiments/ and derived analysis separate. A future runner change should reject existing destinations and protected paths after resolving aliases. Never run the historical phase0 audit to check files. It moves them. Dataset generation and training also write to original locations.

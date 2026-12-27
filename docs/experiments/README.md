@@ -1,106 +1,23 @@
-# Experiment Documentation & Repository Map
+# Stage 1 experiments
 
-**Academic Context:** Final Year Project (FYP) — Track 2: Computational Characterization  
-**Department:** Department of Computer Science and Engineering  
-**Institution:** Indian Institute of Information Technology, Design and Manufacturing (IIITDM), Kancheepuram  
-**Guide:** Dr. Noor Mahammad Shaik  
-**Candidate:** Sumit Kumar (Roll No.: CS23B2008)  
-**Document Purpose:** Structural Guide to Experimental Artifacts and Epistemic Demarcation  
+[Methods](../methods.md) · [Home](../../README.md) · [Current status](../STATUS.md) · [Start with 1A](exp1/README.md)
 
----
+The three baseline series share one runner. Together with the solver comparison they account for 33 configurations. The [original protocol](https://github.com/sumit1kr/Final-Year-Project/blob/a2417c262149165b191fb48bf550a1380883f28f/docs/stage1_experiment_protocol.md#L348) and [revised protocol](../stage1_experiment_protocol.md#L322) explain the design changes. Completed means measurements exist.
 
-## 1. Directory Structure & Roles
+| Study | Why and how | Outcome or dependency |
+|---|---|---|
+| [1A · LV](exp1/README.md) | Does runtime track evaluation count as a Dopri5 solve gets longer? | Completed · 10 horizons. Repeat on FHN to test sensitivity to dynamics. |
+| [1B · FHN](exp1/README.md) | Repeat with another field and 10 horizons. | Completed · different slope. Remove adaptive control for comparison. |
+| [1C · RK4](exp1/README.md) | Set LV evaluation count directly through six step counts. | Completed · motivates a wider solver comparison. |
+| [2A · Algorithms](exp2a.md) | Keep one LV network and backend, compare seven explicit methods. | Completed · accuracy table under review. Separate algorithm, backend and network cost. |
+| [2B · Backend](../stage1_experiment_protocol.md#L403) | Compare torchdiffeq Dopri5 with SciPy RK45. | Deferred until the NumPy–PyTorch conversion cost can be isolated. |
+| [2C · Implicit methods](../stage1_experiment_protocol.md#L404) | Examine Radau and BDF Jacobian and factorization work. | Consolidated into 5 and 6, where stiffness motivates the comparison. |
+| [3A · Width](phase1_exp3_model_complexity_protocol.md) | Hold depth at 2 and test widths 16, 32, 64, 128 and 256 on LV Dopri5. Does network cost take a larger share? | Designed · missing four validated models. Learned dynamics may change with width. |
+| [3B · Depth](../stage1_experiment_protocol.md#L412) | Vary depth 1–5 at width 64 to examine sequential latency. | Planned · depth-specific models needed. The width proposal leaves its schedule open. |
+| [4 · Tolerance](../stage1_experiment_protocol.md#L417) | Vary five tolerance pairs on LV and FHN to connect accuracy with work. | Planned · confirm whether both systems use all five pairs. |
+| [5A · Analytical Van der Pol](../stage1_experiment_protocol.md#L425) | Sweep μ = 1, 2, 5, 10, 25, 50, 100 before introducing learned weights. | Planned · the earlier six-value SciPy sweep is separate. |
+| [5B · Learned Van der Pol](../stage1_experiment_protocol.md#L429) | Compare learned fields at the same μ values, measuring latency for each. | Blocked · incomplete W64 admission and stiffness evidence. |
+| [6A · Robertson stress test](../stage1_experiment_protocol.md#L434) | Can Dopri5 integrate the rejected model within 30 s and 100,000 steps? | Planned · report any failure as model-specific. The earlier validation timeout used different limits. |
+| [6B · Robertson reference](../stage1_experiment_protocol.md#L439) | Count Jacobian evaluations and LU decompositions on the analytical system with Radau and BDF. | Planned · provides classical context. The learned and analytical problems cannot support a direct solver speedup claim. |
 
-This repository is organized to ensure complete transparency, cryptographic traceability, and strict separation between code, raw data, scientific analysis, and archived legacy experiments:
-
-| Directory | Primary Role | Contents & Epistemic Status |
-|:---|:---|:---|
-| **`experiments/`** | **Executable Experiment Runners** | Active, production Python runners (`stage1_exp1_runner.py`) instrumented with thread pinning, monotonic timers, and watchdog subprocess monitoring. |
-| **`experiments/logs/`** | **Raw Empirical Outputs** | Direct, unmanipulated machine-generated outputs (`stage1_exp1_results.json`, `stage1_exp1_results.csv`) and diagnostic JSON records. Cryptographically locked. |
-| **`docs/experiments/`** | **Analyses & Evidence Manifests** | Human-readable scientific interpretations, disaggregated regression tables, hypothesis evaluations, and cryptographic audit manifests. |
-| **`models/`** | **Architectures & Validated Weights** | Autonomous MLP vector-field definitions (`models/vector_fields.py`) and pre-trained Phase-2 model checkpoints (`models/checkpoints/*.pt`). |
-| **`data/`** | **Ground-Truth Datasets** | High-precision numerical reference trajectories generated via SciPy Radau (`rtol=1e-10, atol=1e-12`) used for validation and trajectory error benchmarking. |
-| **`docs/`** | **Specifications & Governance** | Master research protocols (`stage1_experiment_protocol.md`), architecture decision records (`architecture_decision_record.md`), benchmark specifications (`benchmark_system_spec.md`), and master evidence indexes. |
-| **`experiments/archive/`** | **Quarantined Historical Code** | Flawed legacy experiment scripts preserved strictly for forensic auditing; **NOT** part of the active evidence chain. |
-| **`experiments/logs/archive/`**| **Quarantined Historical CSVs** | Historical logs from initial exploratory runs (e.g., legacy classical SciPy ODE benchmarks); **NOT** Neural ODE evidence. |
-
----
-
-## 2. Epistemic Demarcation: The Four Tiers of Information
-
-To prevent unsubstantiated claims and maintain rigorous academic integrity, all information in this repository is strictly segregated into four epistemic categories:
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│ 1. RAW EMPIRICAL EVIDENCE (Direct Machine Measurements)     │
-│    • High-precision nanosecond timer intervals              │
-│    • Integer wrapper forward pass counters (NFE)            │
-│    • Host system metadata and OS environment captures       │
-│    Location: experiments/logs/*.json, *.csv                 │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ (Mathematical transformation)
-                               ▼
-┌─────────────────────────────────────────────────────────────┐
-│ 2. DERIVED ANALYTICAL METRICS (Computed Statistics)         │
-│    • Non-parametric medians and IQRs across repetitions     │
-│    • Synthetic network latency: T_net = NFE * T_f           │
-│    • Synthetic solver overhead: T_solver = T_total - T_net  │
-│    • Disaggregated OLS linear regressions (beta_1, R^2)     │
-│    Location: Derived columns in CSV / Analysis reports       │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ (Scientific reasoning & deduction)
-                               ▼
-┌─────────────────────────────────────────────────────────────┐
-│ 3. SCIENTIFIC INTERPRETATION (Deductions & Hypotheses)      │
-│    • Linearity within fixed ladders                         │
-│    • 2.42x marginal cost disparity between solvers          │
-│    • Hypothesis evaluation and epistemic limitations        │
-│    Location: docs/experiments/phase1_exp1_analysis.md       │
-└─────────────────────────────────────────────────────────────┘
-
-┌─────────────────────────────────────────────────────────────┐
-│ 4. HISTORICAL & QUARANTINED MATERIAL (Separated/Archived)   │
-│    • Legacy exploratory scripts and logs                    │
-│    • Classical ODE benchmarks (SciPy solve_ivp)             │
-│    Location: experiments/archive/, experiments/logs/archive/│
-└─────────────────────────────────────────────────────────────┘
-```
-
-### Tier 1: Raw Empirical Evidence
-Direct observations recorded by instrumented hardware and operating system interfaces without human intervention:
-- Total wall-clock time ($T_{\text{total}}$) captured via monotonic `time.perf_counter_ns()`.
-- Wrapper forward evaluation count ($\text{NFE}$) captured via `CountWrapper.nfe`.
-- Raw individual measurement timings preserved in array `raw_runtimes_ms`.
-- Host CPU model, logical cores, PyTorch/torchdiffeq versions, and OS build embedded in JSON.
-
-### Tier 2: Derived Analytical & Statistical Metrics
-Deterministic mathematical transformations computed directly from Tier 1 raw evidence:
-- **Non-Parametric Medians and IQRs:** Used to guard against asymmetric operating system interrupts.
-- **Estimated Network Runtime ($\widehat{T}_{\text{net}}$):** Calculated as $\frac{\text{NFE} \times T_f}{1000.0}\text{ ms}$. *(Epistemic note: This is an analytical estimation based on isolated benchmarking, not an in-situ timer measurement).*
-- **Estimated Solver Overhead ($\widehat{T}_{\text{solver}}$):** Residual difference $T_{\text{total}} - \widehat{T}_{\text{net}}$. *(Epistemic note: This represents aggregate non-network elapsed time, not instrumented CPU cycles inside the solver loop).*
-- **Disaggregated OLS Linear Regressions:** Independently fitted slope $\beta_1$, intercept $\beta_0$, and $R^2$ per series.
-
-### Tier 3: Scientific Interpretations & Inferences
-Empirical deductions and conclusions drawn from Tier 1 and Tier 2:
-- Within-series linear predictability ($R^2 \ge 0.994$).
-- Marginal cost disparity between adaptive and fixed-step algorithms ($2.42\times$).
-- Evaluation of Central Hypothesis boundaries and limitations.
-
-### Tier 4: Historical & Quarantined Material
-Artifacts preserved strictly for forensic transparency and historical provenance:
-- Legacy scripts in `experiments/archive/` (e.g., `exp1_solver_sweep.py`, `exp3_stiffness_breakdown.py`).
-- Legacy logs in `experiments/logs/archive/` (e.g., `exp3_stiffness_breakdown.csv` where the 14.4× speedup was classical SciPy ODE, not Neural ODE).
-- These files are completely quarantined and are **never** cited as evidence for Neural ODE claims.
-
----
-
-## 3. Experiment Portfolio Status on this Branch
-
-| Experiment | Focus Area | Status | Documentation & Evidence Links |
-|:---|:---|:---:|:---|
-| **Stage 1 Exp 1** | Baseline NFE vs. Runtime Characterization | **COMPLETED & AUDITED** | • [Dedicated Exp1 Guide](exp1/README.md)<br>• [Full Scientific Analysis](phase1_exp1_analysis.md)<br>• [Evidence Manifest](exp1_evidence_manifest.md)<br>• [Raw JSON](../../experiments/logs/stage1_exp1_results.json)<br>• [Raw CSV](../../experiments/logs/stage1_exp1_results.csv)<br>• [Runner](../../experiments/stage1_exp1_runner.py) |
-| *Stage 1 Exp 2A* | Solver Algorithm Decoupling (7 solvers) | *Planned Future Work* | Outlined in `docs/stage1_experiment_protocol.md` (Section 11.2). |
-| *Stage 1 Exp 3* | Model Complexity Scaling ($W \in [16, 256]$) | *Planned Future Work* | Outlined in `docs/stage1_experiment_protocol.md` (Section 11.3). |
-| *Stage 1 Exp 4* | Tolerance Sweeps ($\text{rtol}, \text{atol}$) | *Planned Future Work* | Outlined in `docs/stage1_experiment_protocol.md` (Section 11.4). |
-| *Stage 1 Exp 5* | Stiffness Breakdown on Van der Pol ($\mu$) | *Planned Future Work* | Outlined in `docs/stage1_experiment_protocol.md` (Section 11.5). |
-| *Stage 1 Exp 6* | Extreme Multiscale Breakdown on Robertson | *Planned Future Work* | Outlined in `docs/stage1_experiment_protocol.md` (Section 11.6). |
+[Measurements and historical archive](../EVIDENCE_INDEX.md) · [Known discrepancies](../CORRECTIONS.md)
