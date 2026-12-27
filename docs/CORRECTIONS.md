@@ -4,6 +4,12 @@
 
 The original reports describe what was recorded at the time. These retrospective checks use saved files. No checkpoint was loaded and no benchmark was repeated.
 
+## Training loss label
+
+The [training loop](../experiments/phase2_train_surrogates.py#L175-L223) averages the losses of training batches in each epoch. It keeps the weights with the lowest such average and saves that value as `best_val_loss`. Read it as **best average training batch loss**. It cannot establish accuracy on unseen examples. The separate derivative check uses [held-out states](../experiments/phase2_train_surrogates.py#L226-L245).
+
+The [original report](../experiments/logs/surrogate_validation_report.json) has numeric entries for Robertson and the Van der Pol μ100 W128 fallback. The other twelve say `cached`. We retain the original field for traceability. This labeling issue is separate from the pass rule below.
+
 ## Which models passed?
 
 The [written rule](phases/phase_2_surrogate.md#L15) requires derivative R² ≥ 0.95 on **every** component. The [implementation](../experiments/phase2_train_surrogates.py#L235) first sums squared residuals and total variation across components, which gives larger-variance components more influence. It records individual scores but gates admission on the pooled value.

@@ -4,6 +4,10 @@
 
 The [earlier synthetic comparison](../../../experiments/logs/archive/exp2_critical_workload.csv) varied the model and solver together. To understand what one count means, we first measured a range of workloads within each setup. Could a straight line describe median integration time as a function of NFE?
 
+## What changes in each test?
+
+Imagine asking for a prediction over a longer period. Will doubling the number of network calls also double the time? We first let Dopri5 choose step sizes as it goes. We then set the step count ourselves with RK4. That gives a predictable call count to compare with the adaptive runs.
+
 ## Three ways to vary the work
 
 All series used one CPU thread, a fixed trained field per system, 20 warmups and 15 timed solves per configuration. The [runner](../../../experiments/stage1_exp1_runner.py#L719) timed forward integration with seed 42. All 26 configurations succeeded without censoring. Each series fits T = a + b × NFE by ordinary least squares on configuration medians.
@@ -20,6 +24,8 @@ All series used one CPU thread, a fixed trained field per system, 20 warmups and
 | 1B | 10 | 138.736 | 0.997757 |
 | 1C | 6 | 52.629 | 0.999534 |
 
+**How to read the table.** The slope estimates how much longer the solve takes for each extra call across these settings. In 1A, 100 extra calls correspond to about 12.7 ms on the fitted line. R² close to 1 means the points follow the line closely. It tells us about the timing pattern, not how accurately the network predicts populations.
+
 ![Three fitted runtime relationships](../../figures/F01.png)
 
 ![Residuals around the three fitted lines](../../figures/F02.png)
@@ -29,6 +35,10 @@ Residuals show where the linear model misses individual medians. Neither the slo
 ![All 390 runtimes as deviations from their own configuration medians](../../figures/F03.png)
 
 The repetitions describe variability on this host. They do not provide 390 independent systems. NFE tracked time within each series, but a common conversion factor remains unsupported.
+
+## Why change the solver next?
+
+The slope for RK4 was smaller, but 1A and 1C varied different parts of the calculation. To compare solvers more directly, [Experiment 2A](../exp2a.md) uses the same trained network, time interval and requested outputs for all seven methods.
 
 ## Inspect the evidence
 

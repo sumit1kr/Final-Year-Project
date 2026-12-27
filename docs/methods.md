@@ -1,8 +1,33 @@
-# From analytical equations to a timed solve
+# How the network learns and what we time
 
 [Research gap](research/literature.md) · [Home](../README.md) · [Experiments](experiments/README.md)
 
+## One prediction, step by step
+
+Take the [predator–prey equations](../benchmarks/systems.py#L20). The two numbers describe population levels in model units.
+
+1. **Start with a state.** At time zero the prey level is 1 and the predator level is 0.5.
+2. **Find the correct rates.** The equations give prey growth of 1.5 × 1 − 1 × 0.5 = **+1** and predator growth of 1 × 0.5 − 3 × 0.5 = **−1** per unit of model time.
+3. **Teach the network.** For this example the target is the pair of rates (+1, −1). A negative rate means the population is falling. The solver still has to work out the next population levels.
+4. **Advance time.** A solver asks for rates at several states and combines them into a step. It repeats this to produce a path through time, called a trajectory. Each network call adds one to NFE.
+
+For example, RK4 asks four times per step. In Experiment 2A, 200 steps therefore cost **800 network calls**, even though we requested only **150 output times**. Steps, calls and saved points count different things.
+
+```mermaid
+flowchart TD
+ A[Starting populations] --> B[Solver requests rates]
+ B --> C[Network predicts two rates]
+ C --> D[Solver updates its estimate]
+ D --> E{Finished the time interval?}
+ E -->|No| B
+ E -->|Yes| F[Save predicted path and elapsed time]
+```
+
 ## Reference solutions
+
+We use the known equations twice. First, a high-precision solver produces a reference path for checking predictions. Separately, the trainer samples states and uses the equations to label each state with its correct rates.
+
+Read the plots below as time moving from left to right. The two curves for Lotka–Volterra show prey and predator levels rising and falling in cycles. FitzHugh–Nagumo (FHN), the neuron model, shows a rapid response and slower recovery. Van der Pol lets us vary how sharply an oscillator changes. Robertson models chemical reactions at very different speeds.
 
 The [benchmark classes](../benchmarks/systems.py) supply the right-hand side, initial condition and time interval. The [generator](../data/generate_data.py#L19) uses SciPy Radau with an analytical Jacobian, relative tolerance 10⁻¹⁰ and absolute tolerance 10⁻¹². These high-precision numerical solutions provide comparison targets. The CSVs store time and state columns. The PyTorch files contain float32 tensors for time, states and initial state.
 
@@ -19,9 +44,18 @@ The [benchmark specification](benchmark_system_spec.md) describes the systems. A
 
 ## Learning the derivative
 
-The [early trainer](../archive/original-training/README.md) fitted integrated trajectories. The [Phase 2 code](../experiments/phase2_train_surrogates.py#L118) instead fits the instantaneous rate of change. It generates its own reference samples, adds Latin hypercube points in a state box expanded by 25% on either side, and evaluates the analytical derivative at every point. A shuffled 80/20 split tests prediction at held-out states.
+The [early trainer](../archive/original-training/README.md) fitted integrated trajectories. The [Phase 2 code](../experiments/phase2_train_surrogates.py#L118) instead fits the instantaneous rate of change. It generates its own reference samples, adds points spread across the surrounding region using Latin hypercube sampling (each state range expands by 25% on either side), and evaluates the analytical derivative at every point. A shuffled 80/20 split tests prediction at held-out states.
 
-The LV configuration combines 150 trajectory samples and 350 additional states. FHN combines 200 and 400. The trainer uses Adam with a cosine learning-rate schedule to minimize mean squared derivative error. Twelve validation entries say “cached”, so the implementation cannot reconstruct every original optimization run.
+Why sample nearby states? Small prediction errors can take a solver away from the reference path. Extra examples give the network practice in that surrounding region.
+
+| Configured training data | On the path | Nearby | Training | Held out | Seed |
+|---|---:|---:|---:|---:|---:|
+| Predator–prey (LV) | 150 | 350 | 400 | 100 | 101 |
+| Neuron model (FHN) | 200 | 400 | 480 | 120 | 202 |
+
+The [trainer](../experiments/phase2_train_surrogates.py#L165-L223) squares each difference between a predicted and correct rate, then averages the squared errors. Adam updates the weights in batches of 64. The learning rate starts at 0.001 and follows a cosine schedule toward 0.00001. The LV and FHN configurations allow up to 600 passes through the training data or 20 seconds. These are limits in the code. Both saved models were loaded from cache, so their actual training durations and epoch counts are unknown.
+
+**How weights were selected.** The trainer keeps the weights from the epoch with the lowest average batch training loss. The historical field `best_val_loss` is misleading. [See the training record correction](CORRECTIONS.md#training-loss-label).
 
 For the controlled experiments, the [field](../models/vector_fields.py#L21) maps two states through two 64-unit Softplus layers to two derivatives. It ignores explicit time. The weight and bias counts are 192 + 4,160 + 130 = **4,482**. The [architecture record](architecture_decision_record.md) explains the earlier GELU specification.
 
@@ -29,7 +63,7 @@ For the controlled experiments, the [field](../models/vector_fields.py#L21) maps
 
 ## Which models qualify?
 
-The [validation routine](../experiments/phase2_train_surrogates.py#L226) checks four things.
+A network can predict individual rates well and still drift over many steps. The [validation routine](../experiments/phase2_train_surrogates.py#L226) checks four things.
 
 1. Predict derivatives with R² at least 0.95 for each state component under the written rule.
 2. Integrate the first quarter of the reference grid and check RMSE divided by the short reference range against 0.05.
@@ -37,6 +71,8 @@ The [validation routine](../experiments/phase2_train_surrogates.py#L226) checks 
 4. Require convergence within the validation watchdog limit.
 
 The implementation pools components in step 1. The [saved validation records](../experiments/logs/surrogate_validation_report.json) and [correction](CORRECTIONS.md) show why that matters. Both [LV](../models/checkpoints/lv_h64.pt) and [FHN](../models/checkpoints/fhn_h64.pt) pass under either rule.
+
+For example, one Van der Pol model scored 0.994 when both outputs were pooled. Its weaker output scored 0.779, below the required 0.95. That is why checking each output changes which models qualify.
 
 ## What the clock measures
 
