@@ -104,7 +104,7 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [1A and 1B](docs/experiments/exp1/README.md) | Asked Dopri5 to simulate longer periods for LV and FHN. It chose its own step sizes. | Calls and time rose together. Would they still track each other if we chose the steps ourselves? |
 | [1C](docs/experiments/exp1/README.md) | Used RK4 with 25 to 800 steps over the same time interval. | Each extra call added less time on average. We wanted to compare solvers on the same task. |
 | [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
-| [3A · planned](docs/experiments/exp2a.md#what-comes-next) | Proposed testing five network widths, from 16 to 256 units per layer. | We need four more trained models before we can answer this question. |
+| [3A · planned](docs/experiments/phase1_exp3_model_complexity_protocol.md) | Two parts on five fresh LV models (`W = 16–256`): **Part 1** fixed-NFE `RK4` (`800` calls), **Part 2** adaptive `Dopri5`. | Pilot (`5 × 1` seed) then final (`5 × 3` seeds); no new runs started yet. |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
