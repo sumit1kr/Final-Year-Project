@@ -1,7 +1,7 @@
 # Computational Performance Characterization of Neural ODEs
 
 # Final Year Project
-**Student**: Sumit Kumar (4th year student)
+**Student**: Sumit Kumar, CSE-AI 4th year
 
 **Guide** : Dr. Noor Mahammad Shaik
 
