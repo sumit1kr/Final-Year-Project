@@ -1,6 +1,8 @@
 # What earlier work tells us about cost
 
-[Scope](approved_scope.md) · [Home](../../README.md) · [Methods](../methods.md)
+[All 15 references](../../literature/README.md) · [Top five](../../literature/README.md#why-these-five) · [Scope](approved_scope.md) · [Home](../../README.md) · [Methods](../methods.md)
+
+The five priority references guide the project design. This page looks at three specific examples. Chen introduces the basic model, Finlay connects training to solver work, and Kim examines systems with very different rates of change.
 
 If a solver calls the same network twice as often, should it take twice as long? Previous studies give reasons to expect a relationship within a setup and reasons to test its limits.
 
@@ -12,4 +14,4 @@ If a solver calls the same network twice as often, should it take twice as long?
 
 **Gap addressed here.** These examples leave a practical question for the present implementation. Does a runtime relationship fitted within a workload transfer when the solver changes while the same network and CPU are retained? We compare three within-series fits with seven solver settings. We have no equal-accuracy ranking or claim of field-wide novelty.
 
-**Review coverage.** The table summarizes selected passages checked against the linked papers. The [historical collection](https://github.com/sumit1kr/Final-Year-Project/tree/8f5db699178f444a367f781ffa5b51ceceeddb43/literature) contains 15 distinct papers, including these three. The other 12 are catalogued only for this review. The [early literature report](../legacy_reports/Neural_ODE_Computational_Literature_Report.pdf) is historical context.
+**Review coverage.** The table summarizes selected passages checked against the linked papers. The [historical collection](https://github.com/sumit1kr/Final-Year-Project/tree/8f5db699178f444a367f781ffa5b51ceceeddb43/literature) contains 15 distinct papers, including these three. The [survey index](../../literature/README.md) explains why we collected the other 12. A full comparison of their results remains open. The [early literature report](../legacy_reports/Neural_ODE_Computational_Literature_Report.pdf) is historical context.

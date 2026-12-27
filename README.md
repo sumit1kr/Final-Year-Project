@@ -4,7 +4,7 @@
 
 **Supervisor** · Dr. Noor Mahammad Shaik
 
-[Progress](docs/STATUS.md) · [Experiments](docs/experiments/README.md) · [Evidence](docs/EVIDENCE_INDEX.md) · [Corrections](docs/CORRECTIONS.md) · [Reproduction](docs/reproducibility.md)
+[Literature survey](literature/README.md) · [Progress](docs/STATUS.md) · [Experiments](docs/experiments/README.md) · [Evidence](docs/EVIDENCE_INDEX.md) · [Corrections](docs/CORRECTIONS.md) · [Reproduction](docs/reproducibility.md)
 
 ## 01. Project overview
 
@@ -31,7 +31,17 @@ The practical question is when we can use this count to estimate elapsed time, a
 
 ## 03. Literature review and research gap
 
-Earlier studies connect solver tolerances, training and stiffness to computational effort. Here we ask whether a relationship seen within one setup transfers across explicit solvers on the same trained model. [Read the three-paper comparison](docs/research/literature.md).
+We started with one question. **What takes time besides a network call?** We grouped the 15 references in our archive by what they help explain.
+
+| Group | What we wanted to understand |
+|---|---|
+| [A · 6 works](literature/README.md#group-a) | How does a network learn a rule for change? |
+| [B · 3 works](literature/README.md#group-b) | Can changing the model make the solver's job easier? |
+| [C · 6 works](literature/README.md#group-c) | Where does the software spend time between calls? |
+
+We picked [five key papers](literature/README.md#why-these-five) to guide model choice, timing and tests on systems with fast and slow changes. We then asked whether a call count that tracks time for one solver also works across solvers.
+
+[Browse all 15 references and why we chose them](literature/README.md) · [Compare three studies in detail](docs/research/literature.md)
 
 ## 04. Proposed research, hypotheses and objectives
 
@@ -76,11 +86,11 @@ Read each panel from left to right. Each dot shows the middle time of 15 runs fo
 
 ## 11. Limitations and corrections
 
-One CPU environment, changing output grids and unequal numerical errors limit comparisons. The 2A accuracy table conflicts with its stored data. These timings cannot establish the fastest method at a specified error. [Read the corrections](docs/CORRECTIONS.md).
+We tested one CPU setup. Some runs requested more output points than others, and the solvers made different prediction errors. The 2A accuracy table conflicts with its stored data. These timings cannot establish the fastest method at a specified error. [Read the corrections](docs/CORRECTIONS.md).
 
 ## 12. Current progress and future work
 
-Scientific execution is paused. [Current progress](docs/STATUS.md) explains what remains before testing network width. The [register](docs/experiments/README.md) covers all 13 subdivisions.
+We have paused new experiments. [Current progress](docs/STATUS.md) explains what remains before testing network width. The [register](docs/experiments/README.md) covers all 13 subdivisions.
 
 ## 13. Reproduction instructions
 
