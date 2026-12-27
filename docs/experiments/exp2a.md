@@ -4,7 +4,7 @@
 
 **Why this test?** Experiment 1 found that each setup had its own relationship between call count and time. Can we use the count to rank different solvers?
 
-> **Accuracy warning.** All seven relative L2 errors in the historical analysis disagree with the saved results. For Dopri5 the report gives 0.1553 and the data give 0.45879425. [What we checked and what remains unknown](../CORRECTIONS.md). The timing comparison below cannot decide which method is fastest at equal accuracy.
+> **Correction (COR-005).** Use the corrected errors below in place of the historical table. These runs used different accuracy settings. They cannot tell us which solver is fastest at equal accuracy.
 
 ## What stayed the same?
 
@@ -33,6 +33,22 @@ Across all seven settings the largest average cost (Adaptive Heun, 282.7 µs) wa
 ![RK4 and Dopri5 reverse order on time and NFE](../figures/F08.png)
 
 RK4 made 102 more calls than Dopri5 but used about half the time. A count alone therefore cannot rank these settings by runtime. The controls do not match numerical accuracy, and [the written accuracy table is disputed](../CORRECTIONS.md). This comparison cannot identify the best solver at a required error.
+
+## Corrected prediction errors
+
+These values compare each predicted path with the original predator–prey system. They include both model and solver error. A relative L2 of 0.4588 means the size of the error over the full path is about 46% of the size of the reference path.
+
+| Solver | Mean squared error | Relative L2 |
+|---|---:|---:|
+| adaptive_heun | 1.92240165 | 0.45884001 |
+| bosh3 | 1.92318460 | 0.45893344 |
+| dopri5 | 1.92201818 | 0.45879425 |
+| dopri8 | 1.92214545 | 0.45880943 |
+| euler | 270.20771996 | 5.43986463 |
+| midpoint | 1.89423889 | 0.45546666 |
+| rk4 | 1.91028435 | 0.45739164 |
+
+The [verification script](../../analysis/verify.py) checks these values against both saved logs and the reference data. [How we checked the correction](../CORRECTIONS.md#experiment-2a-accuracy-and-provenance-cor-005).
 
 ## What comes next?
 
