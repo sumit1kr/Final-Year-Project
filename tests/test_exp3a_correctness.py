@@ -99,6 +99,18 @@ class TestExp3ACheckpointSelection(unittest.TestCase):
             with self.assertRaises(ValueError):
                 runner.select_checkpoints_from_report(bad_report, PILOT_CKPT_DIR, "primary", verify_hashes=True)
 
+    def test_missing_or_invalid_hash_rejected(self):
+        for bad_val in (None, "", "not-a-hex-hash", "abc123"):
+            report = json.loads(PILOT_REPORT.read_text(encoding="utf-8"))
+            for rec in report["records"]:
+                if rec["width"] == 64:
+                    rec["checkpoint_sha256"] = bad_val
+            with tempfile.TemporaryDirectory() as td:
+                bad_report = Path(td) / "bad_report.json"
+                bad_report.write_text(json.dumps(report), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    runner.select_checkpoints_from_report(bad_report, PILOT_CKPT_DIR, "primary", verify_hashes=True)
+
     def test_historical_checkpoint_mixing_blocked(self):
         with self.assertRaises(ValueError):
             runner.select_checkpoints_from_report(PILOT_REPORT, ROOT / "models" / "checkpoints", "primary")
@@ -146,6 +158,38 @@ class TestExp3AMetricsAndGuards(unittest.TestCase):
     def test_execution_guards_block_without_env_var(self):
         self.assertEqual(trainer.main(["--execute-train"]), 2)
         self.assertEqual(runner.main(["--mode", "pilot", "--group", "primary", "--execute-exp3a"]), 2)
+
+
+def _synth_worker_large_ok(_cfgs, _sched, _t, q):
+    # ~2 MB payload exceeds OS pipe buffer to prove queue drain happens before p.join().
+    big = {"cfg": np.zeros((256, 1024), dtype=np.float64)}
+    q.put(("SUCCESS", {"cfg": [1.0] * 15}, {"cfg": [800] * 15}, big, [{"step_idx": 0}], None))
+
+
+def _synth_worker_error(_cfgs, _sched, _t, q):
+    q.put(("ERROR", {}, {}, {}, [], "synthetic failure"))
+
+
+def _synth_worker_timeout(_cfgs, _sched, _t, _q):
+    import time
+    time.sleep(5.0)
+
+
+class TestExp3AWatchdogMultiprocessing(unittest.TestCase):
+    def test_large_payload_transfer_no_deadlock(self):
+        res = runner.run_interleaved_session_with_watchdog([], [], np.array([0.0, 1.0]), timeout_s=10.0, _worker_fn=_synth_worker_large_ok)
+        self.assertEqual(res["status"], "SUCCESS")
+        self.assertEqual(res["last_traj_map"]["cfg"].shape, (256, 1024))
+        self.assertEqual(res["exitcode"], 0)
+
+    def test_worker_error_propagated(self):
+        res = runner.run_interleaved_session_with_watchdog([], [], np.array([0.0, 1.0]), timeout_s=10.0, _worker_fn=_synth_worker_error)
+        self.assertEqual(res["status"], "ERROR")
+        self.assertIn("synthetic failure", res["error"])
+
+    def test_worker_timeout_terminates_cleanly(self):
+        res = runner.run_interleaved_session_with_watchdog([], [], np.array([0.0, 1.0]), timeout_s=0.5, _worker_fn=_synth_worker_timeout)
+        self.assertEqual(res["status"], "TIMEOUT")
 
 
 if __name__ == "__main__":

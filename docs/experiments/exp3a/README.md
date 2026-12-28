@@ -93,6 +93,7 @@ Before executing **Part 1 (`RK4`, fixed `800` NFE)** and **Part 2 (`Dopri5`, `1e
 - **Primary validated group:** `W64, W128, W256` (all passed `T1–T4`).
 - **Secondary diagnostic-only group:** `W16, W32` (explicitly marked `FAILED_VALIDATION`; excluded from primary scientific comparisons and reported separately if timed).
 - **Measurement-quality rule:** Keep **all** raw timings; flag any configuration with **`IQR / median > 10%`** for investigation; preserve noisy sessions instead of deleting slow observations; document any repeated sessions explicitly.
+- **Watchdog limit:** The interleaved benchmark runner uses a **`120 s` full-session watchdog** (covering all configs' warm-ups and 15 randomized rounds inside one worker), distinct from the earlier **`30 s` per-configuration limit** used in Exp 1/2A. The queue is drained with a bounded timeout before `join()` to avoid multiprocessing pipe deadlocks.
 
 ---
 

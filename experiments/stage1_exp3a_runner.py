@@ -36,7 +36,9 @@ import hashlib
 import json
 import multiprocessing as mp
 import platform
+import queue as queue_mod
 import random
+import re
 import statistics
 import subprocess
 import sys
@@ -187,11 +189,16 @@ def select_checkpoints_from_report(
         if ckpt_path.resolve() == HISTORICAL_LV_CHECKPOINT.resolve():
             raise ValueError("Historical lv_h64.pt cannot be selected in primary or diagnostic fresh groups.")
         expected_sha = rec.get("checkpoint_sha256")
-        actual_sha = sha256_file(ckpt_path) if verify_hashes else expected_sha
-        if verify_hashes and expected_sha and actual_sha != expected_sha:
-            raise ValueError(
-                f"SHA-256 mismatch for {ckpt_path}: expected {expected_sha}, got {actual_sha}"
-            )
+        if verify_hashes:
+            if not isinstance(expected_sha, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha.strip()):
+                raise ValueError(f"Missing or invalid checkpoint_sha256 in report for {rec.get('model_id')}: {expected_sha!r}")
+            actual_sha = sha256_file(ckpt_path)
+            if actual_sha != expected_sha.strip().lower():
+                raise ValueError(
+                    f"SHA-256 mismatch for {ckpt_path}: expected {expected_sha}, got {actual_sha}"
+                )
+        else:
+            actual_sha = expected_sha
         selected.append(
             {
                 "model_id": rec["model_id"],
@@ -493,19 +500,37 @@ def run_interleaved_session_with_watchdog(
     schedule: list[dict[str, Any]],
     t_eval_np: np.ndarray,
     timeout_s: float = WATCHDOG_TIMEOUT_S,
+    _worker_fn: Any = _interleaved_session_worker,
 ) -> dict[str, Any]:
+    """Runs an isolated spawn worker and drains the Queue BEFORE joining to prevent pipe deadlocks."""
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
-    p = ctx.Process(target=_interleaved_session_worker, args=(config_payloads, schedule, t_eval_np, q))
+    p = ctx.Process(target=_worker_fn, args=(config_payloads, schedule, t_eval_np, q))
     p.start()
-    p.join(timeout=timeout_s)
-    if p.is_alive():
-        p.terminate()
-        p.join()
+    try:
+        # Read from the queue BEFORE p.join() so large payloads cannot block the child on a full pipe.
+        status, raw_ms_map, raw_nfe_map, last_traj_map, exec_log, err = q.get(timeout=timeout_s)
+    except queue_mod.Empty:
+        if p.is_alive():
+            p.terminate()
+            p.join(timeout=5.0)
         return {"status": "TIMEOUT", "error": f"watchdog>{timeout_s}s"}
-    if q.empty():
-        return {"status": "PROCESS_ERROR", "error": "empty queue"}
-    status, raw_ms_map, raw_nfe_map, last_traj_map, exec_log, err = q.get()
+    except Exception as exc:
+        if p.is_alive():
+            p.terminate()
+            p.join(timeout=5.0)
+        return {"status": "PROCESS_ERROR", "error": repr(exc)}
+    finally:
+        if p.is_alive():
+            p.join(timeout=5.0)
+            if p.is_alive():
+                p.terminate()
+                p.join(timeout=5.0)
+        else:
+            p.join(timeout=5.0)
+        q.close()
+        q.join_thread()
+
     return {
         "status": status,
         "raw_ms_map": raw_ms_map,
@@ -513,6 +538,7 @@ def run_interleaved_session_with_watchdog(
         "last_traj_map": last_traj_map,
         "exec_log": exec_log,
         "error": err,
+        "exitcode": p.exitcode,
     }
 
 
