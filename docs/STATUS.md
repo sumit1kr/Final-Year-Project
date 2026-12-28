@@ -10,7 +10,7 @@
 | 7–15 September | [Spectral diagnostics](phases/phase_1_spectral.md), [surrogate screening](phases/phase_2_surrogate.md), [claim review](phases/phase_3_evidence_audit.md) and [benchmark freeze](phases/phase_4_benchmark_freeze.md). Git records the phase commits on 15 September. |
 | 16 September | [Architecture reconciliation](architecture_decision_record.md) and [three baseline series](experiments/exp1/README.md). |
 | 17 September | [Solver comparison](experiments/exp2a.md) and [width proposal](experiments/phase1_exp3_model_complexity_protocol.md). |
-| December review | Preserved September files, fixed Tier-1 component-wise `R²` gate and `best_train_loss` naming, added CI/tests, verified historical `lv_h64.pt` baseline (1 anomalous + 3 stable sessions), and completed [Exp 3A pilot training & validation](experiments/exp3a/README.md) (`seed = 42`). **No timed Exp 3A benchmarks or 3-seed training executed yet.** |
+| December review | Preserved September files, fixed Tier-1 component-wise `R²` gate and `best_train_loss` naming, added CI/tests, verified historical `lv_h64.pt` baseline (1 anomalous + 3 stable sessions), and completed [Exp 3A primary pilot training & benchmarking](experiments/exp3a/README.md) (**single seed `42`**; `W64/128/256`, `90` solves, `0` flags). **Final multi-seed confirmation pending.** |
 
 ## Open questions
 

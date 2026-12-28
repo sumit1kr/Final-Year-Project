@@ -104,7 +104,7 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [1A and 1B](docs/experiments/exp1/README.md) | Asked Dopri5 to simulate longer periods for LV and FHN. It chose its own step sizes. | Calls and time rose together. Would they still track each other if we chose the steps ourselves? |
 | [1C](docs/experiments/exp1/README.md) | Used RK4 with 25 to 800 steps over the same time interval. | Each extra call added less time on average. We wanted to compare solvers on the same task. |
 | [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
-| [3A · pilot trained](docs/experiments/exp3a/README.md) | Five fresh LV models (`W = 16–256`, `seed = 42`) trained & validated (`W64/128/256` passed; `W16/32` failed Tier-2 NRMSE). | **Timed benchmarks (`RK4` + `Dopri5`) and 3-seed study pending.** |
+| [3A · primary pilot done](docs/experiments/exp3a/README.md) | `W64/128/256` (`seed=42`): `15×` more params raised `T_f` only `+12.4%`; `RK4` (`800` NFE) ran faster than `Dopri5` (`650–680` NFE). | **Primary pilot completed — single seed; final 3-seed confirmation pending.** |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
