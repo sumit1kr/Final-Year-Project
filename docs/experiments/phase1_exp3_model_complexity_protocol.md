@@ -128,8 +128,16 @@ For every `(width, seed, solver)` configuration, record:
 
 ---
 
-## 8. Readiness Gate
+## 8. Benchmark Groups, Quality Rule & Readiness Gate
 
-Before starting Pilot training, obtain explicit user authorization for:
-1. Creating the fresh Exp 3A training script (keeping `experiments/phase2_train_surrogates.py` historical outputs untouched).
-2. Running the Pilot (`5 widths × 1 seed`) in a fresh `runs/` directory.
+### Benchmark Groups (Pre-Execution Clarification)
+- **Primary validated group:** `W64, W128, W256` (passed all four locked validation tiers in the single-seed pilot).
+- **Secondary diagnostic-only group:** `W16, W32` (explicitly marked `FAILED_VALIDATION` for exceeding the locked Tier-2 NRMSE threshold `0.05`; Tier 3 was `SKIPPED`). These models are **excluded from primary scientific comparisons** and, if timed at all, reported separately as diagnostic-only data.
+
+### Measurement-Quality Rule
+- Preserve **all** raw timing observations; never drop individual slow runs.
+- Flag any configuration with **`IQR / median > 10%`** for investigation.
+- Preserve noisy sessions in the archive and clearly document any repeated sessions.
+
+### Readiness Gate
+Pilot training & validation (`seed = 42`) are **complete** — see [Exp 3A pilot summary](exp3a/README.md). Timed computational benchmarks (`Part 1` + `Part 2`) and the final 3-seed study (`5 × 3`) still require explicit authorization.

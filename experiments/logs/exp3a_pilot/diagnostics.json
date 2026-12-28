@@ -1,0 +1,72 @@
+[
+  {
+    "model_id": "lv_w16_s42",
+    "width": 16,
+    "test_mse": 0.12657104,
+    "dopri5_full_phys_rel_l2": 0.6020378121,
+    "dopri5_full_phys_mse": 3.3095512042,
+    "dopri5_full_phys_linf": 5.4541918664,
+    "dopri5_full_min_pop": 0.221537,
+    "dop853_vs_gt_rel_l2": 0.6020240478,
+    "dop853_vs_gt_mse": 3.3093998748,
+    "dop853_conv_check_rel_l2": 1e-10,
+    "tier2_short_nrmse": 0.09486681091624893,
+    "status": "FAILED_VALIDATION"
+  },
+  {
+    "model_id": "lv_w32_s42",
+    "width": 32,
+    "test_mse": 0.0385436,
+    "dopri5_full_phys_rel_l2": 0.324230123,
+    "dopri5_full_phys_mse": 0.9599050786,
+    "dopri5_full_phys_linf": 4.1287346403,
+    "dopri5_full_min_pop": 0.244246,
+    "dop853_vs_gt_rel_l2": 0.3241306201,
+    "dop853_vs_gt_mse": 0.9593159987,
+    "dop853_conv_check_rel_l2": 2e-10,
+    "tier2_short_nrmse": 0.06421341770246274,
+    "status": "FAILED_VALIDATION"
+  },
+  {
+    "model_id": "lv_w64_s42",
+    "width": 64,
+    "test_mse": 0.0024889,
+    "dopri5_full_phys_rel_l2": 0.2891169188,
+    "dopri5_full_phys_mse": 0.7632531072,
+    "dopri5_full_phys_linf": 4.225506119,
+    "dopri5_full_min_pop": 0.171085,
+    "dop853_vs_gt_rel_l2": 0.2890147381,
+    "dop853_vs_gt_mse": 0.7627136994,
+    "dop853_conv_check_rel_l2": 3e-10,
+    "tier2_short_nrmse": 0.013625474544957765,
+    "status": "PASSED"
+  },
+  {
+    "model_id": "lv_w128_s42",
+    "width": 128,
+    "test_mse": 0.00114849,
+    "dopri5_full_phys_rel_l2": 0.0180839532,
+    "dopri5_full_phys_mse": 0.0029861273,
+    "dopri5_full_phys_linf": 0.2297854736,
+    "dopri5_full_min_pop": 0.162976,
+    "dop853_vs_gt_rel_l2": 0.0180178658,
+    "dop853_vs_gt_mse": 0.0029643417,
+    "dop853_conv_check_rel_l2": 2e-10,
+    "tier2_short_nrmse": 0.004233159622520097,
+    "status": "PASSED"
+  },
+  {
+    "model_id": "lv_w256_s42",
+    "width": 256,
+    "test_mse": 0.00028355,
+    "dopri5_full_phys_rel_l2": 0.0138240768,
+    "dopri5_full_phys_mse": 0.0017449936,
+    "dopri5_full_phys_linf": 0.231292279,
+    "dopri5_full_min_pop": 0.169498,
+    "dop853_vs_gt_rel_l2": 0.0137046051,
+    "dop853_vs_gt_mse": 0.0017149625,
+    "dop853_conv_check_rel_l2": 2e-10,
+    "tier2_short_nrmse": 0.0007527550401635636,
+    "status": "PASSED"
+  }
+]
