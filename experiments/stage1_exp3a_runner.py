@@ -1,15 +1,18 @@
-"""Stage 1 Experiment 3A: Two-part width-scaling benchmark runner (+ historical baseline mode).
+"""Stage 1 Experiment 3A: Validation-aware two-part benchmark runner (+ historical baseline mode).
 
 Part 1 (Fixed NFE): RK4 with step_size=0.075 over [0, 15] -> 200 internal steps, expected NFE=800.
 Part 2 (Adaptive):  Dopri5 with rtol=1e-5, atol=1e-7.
-Historical mode:    Separate verification of models/checkpoints/lv_h64.pt (never mixed with fresh W64).
+Historical mode:    Separate verification of models/checkpoints/lv_h64.pt (never mixed with fresh models).
 
-Timing discipline:
-- CPU-only, torch intra-op=1, inter-op=1 (verified at runtime).
-- torch.inference_mode() + time.perf_counter_ns() around odeint only.
-- Disk I/O, model loading, accuracy evaluation, logging, and startup excluded from timed block.
-- 20 warm-up solves + 15 measured solves per configuration, reproducible randomized ordering.
-- 30-second Windows-safe spawn watchdog.
+Key guarantees:
+- Explicit --mode {pilot,final} resolves models/checkpoints/exp3a/{mode}/ by default.
+- Explicit --group {primary,diagnostic} filters strictly by validation["all_tiers_passed"]
+  from training_validation_report.json (never hardcoded by width) and verifies checkpoint SHA-256.
+- Rejects empty checkpoint selections and blocks mixing historical lv_h64.pt into fresh groups.
+- Round-based interleaved scheduling: 1 shared worker runs 20 warmups per config, then
+  15 randomized rounds (1 measured solve per config per round).
+- Solve-only timing boundary: torch.inference_mode() + time.perf_counter_ns() around odeint only.
+- Flags IQR / median > 0.10 without dropping observations or auto-rerunning.
 - Strict execution guard: actual benchmarks require --execute-exp3a and CONFIRM_EXP3A_BENCHMARK=1.
 """
 
@@ -27,6 +30,7 @@ for _env_var in (
     os.environ.setdefault(_env_var, "1")
 
 import argparse
+import copy
 import csv
 import hashlib
 import json
@@ -45,8 +49,8 @@ import numpy as np
 import scipy
 import torch
 import torchdiffeq
-from scipy.interpolate import CubicSpline
 from scipy.integrate import solve_ivp
+from scipy.interpolate import CubicSpline
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
@@ -74,8 +78,9 @@ DOPRI5_ATOL = 1e-7
 
 WARMUP_RUNS = 20
 MEASURED_RUNS = 15
-WATCHDOG_TIMEOUT_S = 30.0
+WATCHDOG_TIMEOUT_S = 120.0
 BENCH_ORDER_SEED = 42
+IQR_FLAG_THRESHOLD = 0.10
 
 TF_SAMPLE_STATES = 50
 TF_WARMUP_CALLS = 50
@@ -87,7 +92,8 @@ REF_ATOL = 1e-12
 
 HISTORICAL_LV_CHECKPOINT = ROOT_DIR / "models" / "checkpoints" / "lv_h64.pt"
 LV_GROUND_TRUTH_PATH = ROOT_DIR / "data" / "trajectories" / "lotka-volterra_ground_truth.pt"
-DEFAULT_CHECKPOINT_DIR = ROOT_DIR / "models" / "checkpoints" / "exp3a"
+EXP3A_CHECKPOINT_ROOT = ROOT_DIR / "models" / "checkpoints" / "exp3a"
+DEFAULT_PILOT_REPORT = ROOT_DIR / "experiments" / "logs" / "exp3a_pilot" / "training_validation_report.json"
 DEFAULT_OUTPUT_DIR = ROOT_DIR / "runs" / "exp3a_bench"
 
 
@@ -131,6 +137,76 @@ def get_git_commit() -> str:
         ).strip()
     except Exception:
         return "unknown"
+
+
+def resolve_checkpoint_dir(mode: str, checkpoint_dir: Path | None) -> Path:
+    if checkpoint_dir is not None:
+        return checkpoint_dir
+    return EXP3A_CHECKPOINT_ROOT / mode
+
+
+def resolve_report_path(mode: str, report_path: Path | None) -> Path:
+    if report_path is not None:
+        return report_path
+    if mode == "pilot":
+        return DEFAULT_PILOT_REPORT
+    raise ValueError("Explicit --report path is required when --mode final is used.")
+
+
+def select_checkpoints_from_report(
+    report_path: Path,
+    checkpoint_dir: Path,
+    group: str,
+    verify_hashes: bool = True,
+) -> list[dict[str, Any]]:
+    """Selects checkpoints strictly from validation report records (never hardcoded by width)."""
+    if group not in ("primary", "diagnostic"):
+        raise ValueError(f"Invalid group: {group}")
+    if not report_path.exists():
+        raise FileNotFoundError(f"Validation report not found: {report_path}")
+    if checkpoint_dir.resolve() == HISTORICAL_LV_CHECKPOINT.parent.resolve():
+        raise ValueError("Refusing to mix historical checkpoints into Exp 3A fresh benchmark groups.")
+
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    records = report.get("records", [])
+    want_passed = group == "primary"
+    selected: list[dict[str, Any]] = []
+
+    for rec in records:
+        all_passed = bool(rec["validation"]["all_tiers_passed"])
+        if all_passed != want_passed:
+            continue
+        raw_path = Path(rec["checkpoint_path"])
+        ckpt_path = raw_path if raw_path.is_absolute() else (ROOT_DIR / raw_path)
+        if not ckpt_path.exists():
+            # Fallback to explicit checkpoint_dir with matching filename only.
+            candidate = checkpoint_dir / raw_path.name
+            if not candidate.exists():
+                raise FileNotFoundError(f"Checkpoint listed in report not found: {ckpt_path} or {candidate}")
+            ckpt_path = candidate
+        if ckpt_path.resolve() == HISTORICAL_LV_CHECKPOINT.resolve():
+            raise ValueError("Historical lv_h64.pt cannot be selected in primary or diagnostic fresh groups.")
+        expected_sha = rec.get("checkpoint_sha256")
+        actual_sha = sha256_file(ckpt_path) if verify_hashes else expected_sha
+        if verify_hashes and expected_sha and actual_sha != expected_sha:
+            raise ValueError(
+                f"SHA-256 mismatch for {ckpt_path}: expected {expected_sha}, got {actual_sha}"
+            )
+        selected.append(
+            {
+                "model_id": rec["model_id"],
+                "checkpoint_path": ckpt_path,
+                "checkpoint_sha256": actual_sha,
+                "width": int(rec["width"]),
+                "training_seed": rec["training_seed"],
+                "validation_status": "PASSED" if all_passed else "FAILED_VALIDATION",
+                "validation_summary": rec["validation"],
+            }
+        )
+
+    if not selected:
+        raise ValueError(f"No checkpoints selected for group='{group}' from {report_path}.")
+    return selected
 
 
 def load_lv_checkpoint(ckpt_path: Path) -> tuple[MLPVectorField, dict[str, Any]]:
@@ -186,7 +262,7 @@ def make_solver_spec(part: str) -> dict[str, Any]:
             "solver_name": "rk4",
             "solver_family": "fixed",
             "options": {"step_size": grid["step_size"]},
-            "rtol": 1e-5,  # Unused by fixed-step rk4 in torchdiffeq
+            "rtol": 1e-5,
             "atol": 1e-7,
             "expected_nfe": grid["expected_nfe"],
             "internal_steps": grid["internal_steps"],
@@ -205,13 +281,38 @@ def make_solver_spec(part: str) -> dict[str, Any]:
     raise ValueError(f"Unknown part: {part}")
 
 
+def build_interleaved_schedule(
+    config_ids: list[str],
+    measured_runs: int = MEASURED_RUNS,
+    seed: int = BENCH_ORDER_SEED,
+) -> list[dict[str, Any]]:
+    """Builds a reproducible round-based interleaved schedule (1 measurement per config per round)."""
+    if not config_ids:
+        raise ValueError("Cannot build schedule from empty config list.")
+    rng = random.Random(seed)
+    schedule: list[dict[str, Any]] = []
+    for round_idx in range(measured_runs):
+        round_ids = list(config_ids)
+        rng.shuffle(round_ids)
+        for pos, cid in enumerate(round_ids):
+            schedule.append({"round_idx": round_idx, "pos_in_round": pos, "config_id": cid})
+    return schedule
+
+
+def build_randomized_schedule(configs: list[dict[str, Any]], seed: int = BENCH_ORDER_SEED) -> list[dict[str, Any]]:
+    """Legacy whole-configuration shuffle preserved for backward compatibility."""
+    rng = random.Random(seed)
+    ordered = list(configs)
+    rng.shuffle(ordered)
+    return ordered
+
+
 def measure_isolated_tf(
     model: MLPVectorField,
     sample_states: torch.Tensor,
     warmup_calls: int = TF_WARMUP_CALLS,
     measured_calls: int = TF_MEASURED_CALLS,
 ) -> dict[str, Any]:
-    """Measures isolated vector-field forward latency outside any ODE solver."""
     model.eval()
     n = len(sample_states)
     with torch.inference_mode():
@@ -244,18 +345,11 @@ def compute_error_metrics(computed: np.ndarray, reference: np.ndarray) -> dict[s
     linf = float(np.max(np.abs(diff)))
     ref_norm = float(np.linalg.norm(reference))
     rel_l2 = float(np.linalg.norm(diff) / ref_norm) if ref_norm > 0 else float("nan")
-    return {
-        "mse": round(mse, 10),
-        "rel_l2": round(rel_l2, 10),
-        "linf": round(linf, 10),
-    }
+    return {"mse": round(mse, 10), "rel_l2": round(rel_l2, 10), "linf": round(linf, 10)}
 
 
 def compute_neural_reference_trajectory(model: MLPVectorField, t_eval_np: np.ndarray) -> tuple[np.ndarray, dict[str, Any]]:
     """High-precision float64 reference solve of the SAME learned vector field with convergence check."""
-    import copy
-
-    # Evaluate a detached float64 copy so the benchmarked float32 model is never mutated.
     model_f64 = copy.deepcopy(model).double()
     model_f64.eval()
 
@@ -272,14 +366,12 @@ def compute_neural_reference_trajectory(model: MLPVectorField, t_eval_np: np.nda
         raise RuntimeError(f"Neural reference solve failed: {sol_ref.message}")
     y_ref = sol_ref.y.T
 
-    # Convergence check: tighten tolerance by 100x and verify reference trajectories agree.
     tight_rtol, tight_atol = 1e-12, 1e-14
     sol_tight = solve_ivp(rhs, t_span, y0_f64, method=REF_SOLVER_METHOD, t_eval=t_eval_np, rtol=tight_rtol, atol=tight_atol)
     if not sol_tight.success or sol_tight.y.shape[1] != len(t_eval_np):
         raise RuntimeError(f"Tight neural reference convergence check failed: {sol_tight.message}")
-    y_tight = sol_tight.y.T
-    conv_err = compute_error_metrics(y_ref, y_tight)
-    ref_meta = {
+    conv_err = compute_error_metrics(y_ref, sol_tight.y.T)
+    return y_ref, {
         "ref_method": REF_SOLVER_METHOD,
         "ref_dtype": "float64",
         "ref_rtol": REF_RTOL,
@@ -291,15 +383,20 @@ def compute_neural_reference_trajectory(model: MLPVectorField, t_eval_np: np.nda
         "conv_check_rel_l2": conv_err["rel_l2"],
         "conv_check_linf": conv_err["linf"],
     }
-    return y_ref, ref_meta
 
 
-def summarize_runtimes(raw_ms: list[float], raw_nfes: list[int], tf_us: float) -> dict[str, Any]:
+def summarize_runtimes(
+    raw_ms: list[float],
+    raw_nfes: list[int],
+    tf_us: float,
+    iqr_flag_threshold: float = IQR_FLAG_THRESHOLD,
+) -> dict[str, Any]:
     med_ms = float(statistics.median(raw_ms))
     q1, _, q3 = statistics.quantiles(raw_ms, n=4, method="inclusive")
     iqr_ms = float(q3 - q1)
     mean_ms = float(statistics.fmean(raw_ms))
     std_ms = float(statistics.stdev(raw_ms)) if len(raw_ms) > 1 else 0.0
+    iqr_ratio = (iqr_ms / med_ms) if med_ms > 0 else float("nan")
     nfe_med = float(statistics.median(raw_nfes))
     t_net_hat_ms = (nfe_med * tf_us) / 1000.0
     t_res_raw_ms = med_ms - t_net_hat_ms
@@ -308,6 +405,8 @@ def summarize_runtimes(raw_ms: list[float], raw_nfes: list[int], tf_us: float) -
         "nfe_median": nfe_med,
         "runtime_ms_median": round(med_ms, 6),
         "runtime_ms_iqr": round(iqr_ms, 6),
+        "runtime_iqr_ratio": round(iqr_ratio, 6),
+        "high_variability_flag": bool(np.isfinite(iqr_ratio) and iqr_ratio > iqr_flag_threshold),
         "runtime_ms_mean": round(mean_ms, 6),
         "runtime_ms_std": round(std_ms, 6),
         "us_per_nfe": round((med_ms * 1000.0) / nfe_med, 6) if nfe_med > 0 else float("nan"),
@@ -319,10 +418,9 @@ def summarize_runtimes(raw_ms: list[float], raw_nfes: list[int], tf_us: float) -
     }
 
 
-def _single_solve_worker(
-    state_dict: dict[str, Any],
-    model_cfg: dict[str, Any],
-    solver_spec: dict[str, Any],
+def _interleaved_session_worker(
+    config_payloads: list[dict[str, Any]],
+    schedule: list[dict[str, Any]],
     t_eval_np: np.ndarray,
     result_queue: Any,
 ) -> None:
@@ -335,77 +433,94 @@ def _single_solve_worker(
 
         _t.set_num_threads(1)
         _t.set_num_interop_threads(1)
-        vf = _Vf(**model_cfg)
-        vf.load_state_dict(state_dict)
-        vf.eval()
-        node = _Node(vf, solver=solver_spec["solver_name"], rtol=solver_spec["rtol"], atol=solver_spec["atol"])
         y0_t = _t.tensor(Y0, dtype=_t.float32)
         t_t = _t.tensor(t_eval_np, dtype=_t.float32)
-        opts = solver_spec["options"]
 
-        raw_ms: list[float] = []
-        raw_nfes: list[int] = []
-        last_traj = None
+        nodes: dict[str, Any] = {}
+        opts_map: dict[str, Any] = {}
+        for cfg in config_payloads:
+            cid = cfg["config_id"]
+            vf = _Vf(**cfg["model_cfg"])
+            vf.load_state_dict(cfg["state_dict"])
+            vf.eval()
+            spec = cfg["solver_spec"]
+            nodes[cid] = _Node(vf, solver=spec["solver_name"], rtol=spec["rtol"], atol=spec["atol"])
+            opts_map[cid] = spec["options"]
+
+        raw_ms_map: dict[str, list[float]] = {c["config_id"]: [] for c in config_payloads}
+        raw_nfe_map: dict[str, list[int]] = {c["config_id"]: [] for c in config_payloads}
+        last_traj_map: dict[str, np.ndarray] = {}
+        exec_log: list[dict[str, Any]] = []
+
+        # 20 warmups per configuration before any measured observation.
         with _t.inference_mode():
-            for _ in range(WARMUP_RUNS):
-                _ = node(y0_t, t_t, options=opts)
-            for _ in range(MEASURED_RUNS):
+            for cfg in config_payloads:
+                cid = cfg["config_id"]
+                for _ in range(WARMUP_RUNS):
+                    _ = nodes[cid](y0_t, t_t, options=opts_map[cid])
+
+            # 15 randomized rounds, 1 measured solve per config per round.
+            for step_idx, entry in enumerate(schedule):
+                cid = entry["config_id"]
+                node = nodes[cid]
                 node.reset_nfe()
                 t0 = time.perf_counter_ns()
-                traj = node(y0_t, t_t, options=opts)
+                traj = node(y0_t, t_t, options=opts_map[cid])
                 t1 = time.perf_counter_ns()
-                raw_ms.append((t1 - t0) / 1e6)
-                raw_nfes.append(int(node.nfe))
-                last_traj = traj
-        traj_np = last_traj.cpu().numpy().astype(np.float64)
-        if not np.all(np.isfinite(traj_np)):
-            result_queue.put(("NUMERICAL_DIVERGENCE", raw_ms, raw_nfes, None, "non-finite output"))
-            return
-        result_queue.put(("SUCCESS", raw_ms, raw_nfes, traj_np, None))
+                dt_ms = (t1 - t0) / 1e6
+                nfe = int(node.nfe)
+                raw_ms_map[cid].append(dt_ms)
+                raw_nfe_map[cid].append(nfe)
+                last_traj_map[cid] = traj.cpu().numpy().astype(np.float64)
+                exec_log.append(
+                    {
+                        "step_idx": step_idx,
+                        "round_idx": entry["round_idx"],
+                        "pos_in_round": entry["pos_in_round"],
+                        "config_id": cid,
+                        "wall_ms": round(dt_ms, 6),
+                        "nfe": nfe,
+                    }
+                )
+
+        result_queue.put(("SUCCESS", raw_ms_map, raw_nfe_map, last_traj_map, exec_log, None))
     except Exception as exc:
-        result_queue.put(("ERROR", [], [], None, repr(exc)))
+        result_queue.put(("ERROR", {}, {}, {}, [], repr(exc)))
 
 
-def run_timed_config_with_watchdog(
-    model: MLPVectorField,
-    solver_spec: dict[str, Any],
+def run_interleaved_session_with_watchdog(
+    config_payloads: list[dict[str, Any]],
+    schedule: list[dict[str, Any]],
     t_eval_np: np.ndarray,
     timeout_s: float = WATCHDOG_TIMEOUT_S,
 ) -> dict[str, Any]:
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
-    state_dict = {k: v.detach().cpu() for k, v in model.state_dict().items()}
-    model_cfg = {
-        "state_dim": model.state_dim,
-        "hidden_dim": model.hidden_dim,
-        "num_layers": model.num_layers,
-        "activation": model.activation,
-        "augment_dim": model.augment_dim,
-    }
-    p = ctx.Process(target=_single_solve_worker, args=(state_dict, model_cfg, solver_spec, t_eval_np, q))
+    p = ctx.Process(target=_interleaved_session_worker, args=(config_payloads, schedule, t_eval_np, q))
     p.start()
     p.join(timeout=timeout_s)
     if p.is_alive():
         p.terminate()
         p.join()
-        return {"status": "TIMEOUT", "is_right_censored": True, "raw_runtimes_ms": [], "raw_nfes": [], "trajectory": None, "error": f"watchdog>{timeout_s}s"}
+        return {"status": "TIMEOUT", "error": f"watchdog>{timeout_s}s"}
     if q.empty():
-        return {"status": "PROCESS_ERROR", "is_right_censored": False, "raw_runtimes_ms": [], "raw_nfes": [], "trajectory": None, "error": "empty queue"}
-    status, raw_ms, raw_nfes, traj_np, err = q.get()
-    return {"status": status, "is_right_censored": False, "raw_runtimes_ms": raw_ms, "raw_nfes": raw_nfes, "trajectory": traj_np, "error": err}
-
-
-def build_randomized_schedule(configs: list[dict[str, Any]], seed: int = BENCH_ORDER_SEED) -> list[dict[str, Any]]:
-    rng = random.Random(seed)
-    ordered = list(configs)
-    rng.shuffle(ordered)
-    return ordered
+        return {"status": "PROCESS_ERROR", "error": "empty queue"}
+    status, raw_ms_map, raw_nfe_map, last_traj_map, exec_log, err = q.get()
+    return {
+        "status": status,
+        "raw_ms_map": raw_ms_map,
+        "raw_nfe_map": raw_nfe_map,
+        "last_traj_map": last_traj_map,
+        "exec_log": exec_log,
+        "error": err,
+    }
 
 
 def write_summary_csv(records: list[dict[str, Any]], csv_path: Path) -> None:
     fieldnames = [
         "config_id",
         "source_group",
+        "validation_status",
         "part",
         "solver_name",
         "width",
@@ -413,12 +528,13 @@ def write_summary_csv(records: list[dict[str, Any]], csv_path: Path) -> None:
         "num_params",
         "training_seed",
         "status",
-        "is_right_censored",
         "nfe_median",
         "expected_nfe",
         "nfe_matches_expected",
         "runtime_ms_median",
         "runtime_ms_iqr",
+        "runtime_iqr_ratio",
+        "high_variability_flag",
         "runtime_ms_mean",
         "runtime_ms_std",
         "us_per_nfe",
@@ -436,7 +552,6 @@ def write_summary_csv(records: list[dict[str, Any]], csv_path: Path) -> None:
         "phys_linf",
         "checkpoint_path",
         "checkpoint_sha256",
-        "execution_order_index",
     ]
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -446,8 +561,11 @@ def write_summary_csv(records: list[dict[str, Any]], csv_path: Path) -> None:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Stage 1 Exp 3A two-part benchmark runner")
-    p.add_argument("--checkpoint-dir", type=Path, default=DEFAULT_CHECKPOINT_DIR)
+    p = argparse.ArgumentParser(description="Stage 1 Exp 3A validation-aware interleaved benchmark runner")
+    p.add_argument("--mode", choices=("pilot", "final"), default="pilot")
+    p.add_argument("--group", choices=("primary", "diagnostic"), default="primary")
+    p.add_argument("--checkpoint-dir", type=Path, default=None)
+    p.add_argument("--report", type=Path, default=None)
     p.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     p.add_argument("--historical-baseline", action="store_true", help="Benchmark historical lv_h64.pt separately")
     p.add_argument("--order-seed", type=int, default=BENCH_ORDER_SEED)
@@ -462,28 +580,57 @@ def main(argv: list[str] | None = None) -> int:
     grid_info = compute_rk4_grid_info()
 
     if args.historical_baseline:
-        ckpt_files = [HISTORICAL_LV_CHECKPOINT] if HISTORICAL_LV_CHECKPOINT.exists() else []
+        if not HISTORICAL_LV_CHECKPOINT.exists():
+            raise FileNotFoundError(f"Historical checkpoint not found: {HISTORICAL_LV_CHECKPOINT}")
         source_group = "historical_baseline"
+        selected = [
+            {
+                "model_id": "lv_h64_historical",
+                "checkpoint_path": HISTORICAL_LV_CHECKPOINT,
+                "checkpoint_sha256": sha256_file(HISTORICAL_LV_CHECKPOINT),
+                "width": 64,
+                "training_seed": "historical",
+                "validation_status": "HISTORICAL",
+            }
+        ]
     else:
-        ckpt_files = sorted(args.checkpoint_dir.glob("lv_w*_s*.pt")) if args.checkpoint_dir.exists() else []
-        source_group = "exp3a_fresh"
+        ckpt_dir = resolve_checkpoint_dir(args.mode, args.checkpoint_dir)
+        report_path = resolve_report_path(args.mode, args.report)
+        source_group = f"exp3a_{args.mode}_{args.group}"
+        selected = select_checkpoints_from_report(
+            report_path=report_path,
+            checkpoint_dir=ckpt_dir,
+            group=args.group,
+            verify_hashes=True,
+        )
 
-    configs = []
-    for ckpt in ckpt_files:
+    config_ids: list[str] = []
+    config_meta: dict[str, dict[str, Any]] = {}
+    for item in selected:
         for part in ("part1_rk4", "part2_dopri5"):
-            configs.append({"checkpoint": str(ckpt), "part": part, "source_group": source_group})
+            cid = f"{source_group}_{item['model_id']}_{part}"
+            config_ids.append(cid)
+            config_meta[cid] = {"item": item, "part": part}
 
-    schedule = build_randomized_schedule(configs, seed=args.order_seed)
+    schedule = build_interleaved_schedule(config_ids, measured_runs=MEASURED_RUNS, seed=args.order_seed)
     plan = {
         "source_group": source_group,
-        "checkpoint_count": len(ckpt_files),
-        "config_count": len(schedule),
+        "mode": args.mode if not args.historical_baseline else "historical",
+        "group": args.group if not args.historical_baseline else "historical_baseline",
+        "checkpoint_count": len(selected),
+        "selected_models": [s["model_id"] for s in selected],
+        "selected_widths": [s["width"] for s in selected],
+        "validation_statuses": sorted({s["validation_status"] for s in selected}),
+        "config_count": len(config_ids),
+        "warmup_runs_per_config": WARMUP_RUNS,
+        "measured_runs_per_config": MEASURED_RUNS,
+        "total_planned_warmups": len(config_ids) * WARMUP_RUNS,
+        "total_planned_measured": len(schedule),
+        "scheduling": "round_based_interleaved_single_worker",
+        "order_seed": args.order_seed,
+        "iqr_flag_threshold": IQR_FLAG_THRESHOLD,
         "rk4_grid": grid_info,
         "dopri5": {"rtol": DOPRI5_RTOL, "atol": DOPRI5_ATOL},
-        "warmup_runs": WARMUP_RUNS,
-        "measured_runs": MEASURED_RUNS,
-        "watchdog_timeout_s": WATCHDOG_TIMEOUT_S,
-        "order_seed": args.order_seed,
         "reference_solver": {"method": REF_SOLVER_METHOD, "rtol": REF_RTOL, "atol": REF_ATOL},
         "output_dir": str(args.output_dir),
         "environment_metadata": env_meta,
@@ -500,10 +647,6 @@ def main(argv: list[str] | None = None) -> int:
         print("BLOCKED: set CONFIRM_EXP3A_BENCHMARK=1 to authorize benchmark execution.", file=sys.stderr)
         return 2
 
-    if not schedule:
-        print(f"No checkpoints found for source_group={source_group}.", file=sys.stderr)
-        return 2
-
     gt = torch.load(LV_GROUND_TRUTH_PATH, map_location="cpu", weights_only=True)
     t_gt = gt["t"].cpu().numpy().astype(np.float64)
     y_gt = gt["y"].cpu().numpy().astype(np.float64)
@@ -512,84 +655,106 @@ def main(argv: list[str] | None = None) -> int:
     sample_idx = np.linspace(0, len(t_gt) - 1, TF_SAMPLE_STATES, dtype=int)
     tf_states = torch.tensor(y_gt[sample_idx], dtype=torch.float32)
 
+    tf_cache: dict[str, dict[str, Any]] = {}
+    num_ref_cache: dict[str, np.ndarray] = {}
+    num_ref_meta_cache: dict[str, dict[str, Any]] = {}
+    config_payloads: list[dict[str, Any]] = []
+
+    for cid in config_ids:
+        item = config_meta[cid]["item"]
+        spec = make_solver_spec(config_meta[cid]["part"])
+        model, _ = load_lv_checkpoint(item["checkpoint_path"])
+        csha = item["checkpoint_sha256"]
+        if csha not in tf_cache:
+            tf_cache[csha] = measure_isolated_tf(model, tf_states)
+            rtraj, rmeta = compute_neural_reference_trajectory(model, t_eval_np)
+            num_ref_cache[csha] = rtraj
+            num_ref_meta_cache[csha] = rmeta
+        config_payloads.append(
+            {
+                "config_id": cid,
+                "state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},
+                "model_cfg": {
+                    "state_dim": model.state_dim,
+                    "hidden_dim": model.hidden_dim,
+                    "num_layers": model.num_layers,
+                    "activation": model.activation,
+                    "augment_dim": model.augment_dim,
+                },
+                "solver_spec": spec,
+            }
+        )
+
+    session = run_interleaved_session_with_watchdog(config_payloads, schedule, t_eval_np)
+    if session["status"] != "SUCCESS":
+        raise RuntimeError(f"Interleaved benchmark session failed: {session}")
+
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + f"_{source_group}"
     run_dir = args.output_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    tf_cache: dict[str, dict[str, Any]] = {}
-    num_ref_cache: dict[str, np.ndarray] = {}
-    num_ref_meta_cache: dict[str, dict[str, Any]] = {}
     records: list[dict[str, Any]] = []
-    failures: list[dict[str, Any]] = []
-
-    for order_idx, item in enumerate(schedule):
-        ckpt = Path(item["checkpoint"])
-        spec = make_solver_spec(item["part"])
-        model, ckpt_meta = load_lv_checkpoint(ckpt)
-        ckpt_sha = sha256_file(ckpt)
-        if ckpt_sha not in tf_cache:
-            tf_cache[ckpt_sha] = measure_isolated_tf(model, tf_states)
-            ref_traj, ref_meta = compute_neural_reference_trajectory(model, t_eval_np)
-            num_ref_cache[ckpt_sha] = ref_traj
-            num_ref_meta_cache[ckpt_sha] = ref_meta
-
-        tf_info = tf_cache[ckpt_sha]
-        res = run_timed_config_with_watchdog(model, spec, t_eval_np)
-        rec: dict[str, Any] = {
-            "config_id": f"{source_group}_{ckpt.stem}_{spec['part']}",
+    flagged: list[str] = []
+    for cid in config_ids:
+        item = config_meta[cid]["item"]
+        spec = make_solver_spec(config_meta[cid]["part"])
+        csha = item["checkpoint_sha256"]
+        raw_ms = session["raw_ms_map"][cid]
+        raw_nfes = session["raw_nfe_map"][cid]
+        traj = session["last_traj_map"][cid]
+        tf_info = tf_cache[csha]
+        stats = summarize_runtimes(raw_ms, raw_nfes, tf_info["tf_median_us"])
+        if stats["high_variability_flag"]:
+            flagged.append(cid)
+        num_err = compute_error_metrics(traj, num_ref_cache[csha])
+        phys_err = compute_error_metrics(traj, y_phys_ref)
+        nfe_match = (
+            all(n == spec["expected_nfe"] for n in raw_nfes)
+            if spec["expected_nfe"] is not None
+            else None
+        )
+        ckpt_p = item["checkpoint_path"]
+        rec = {
+            "config_id": cid,
             "source_group": source_group,
+            "validation_status": item["validation_status"],
             "part": spec["part"],
             "solver_name": spec["solver_name"],
-            "width": model.hidden_dim,
-            "depth": model.num_layers,
-            "num_params": sum(p.numel() for p in model.parameters()),
-            "training_seed": ckpt_meta.get("training_seed", "historical"),
-            "status": res["status"],
-            "is_right_censored": res["is_right_censored"],
+            "width": item["width"],
+            "depth": DEPTH,
+            "num_params": (STATE_DIM * item["width"] + item["width"]) + (DEPTH - 1) * (item["width"] ** 2 + item["width"]) + (item["width"] * STATE_DIM + STATE_DIM),
+            "training_seed": item["training_seed"],
+            "status": "SUCCESS",
             "expected_nfe": spec["expected_nfe"],
-            "checkpoint_path": str(ckpt.relative_to(ROOT_DIR)).replace("\\", "/") if ckpt.is_relative_to(ROOT_DIR) else str(ckpt),
-            "checkpoint_sha256": ckpt_sha,
-            "execution_order_index": order_idx,
-            "raw_runtimes_ms": res["raw_runtimes_ms"],
-            "raw_nfes": res["raw_nfes"],
-            "error": res["error"],
-            "neural_reference": num_ref_meta_cache[ckpt_sha],
+            "nfe_matches_expected": nfe_match,
+            "checkpoint_path": str(ckpt_p.relative_to(ROOT_DIR)).replace("\\", "/") if ckpt_p.is_relative_to(ROOT_DIR) else str(ckpt_p),
+            "checkpoint_sha256": csha,
+            "raw_runtimes_ms": raw_ms,
+            "raw_nfes": raw_nfes,
+            "neural_reference": num_ref_meta_cache[csha],
             **tf_info,
+            **stats,
+            **{f"num_{k}": v for k, v in num_err.items()},
+            **{f"phys_{k}": v for k, v in phys_err.items()},
         }
-
-        if res["status"] == "SUCCESS" and res["trajectory"] is not None:
-            stats = summarize_runtimes(res["raw_runtimes_ms"], res["raw_nfes"], tf_info["tf_median_us"])
-            num_err = compute_error_metrics(res["trajectory"], num_ref_cache[ckpt_sha])
-            phys_err = compute_error_metrics(res["trajectory"], y_phys_ref)
-            nfe_match = (
-                all(n == spec["expected_nfe"] for n in res["raw_nfes"])
-                if spec["expected_nfe"] is not None
-                else None
-            )
-            rec.update(stats)
-            rec["nfe_matches_expected"] = nfe_match
-            rec.update({f"num_{k}": v for k, v in num_err.items()})
-            rec.update({f"phys_{k}": v for k, v in phys_err.items()})
-        else:
-            failures.append(rec)
         records.append(rec)
 
     payload = {
-        "schema_version": "1.0",
+        "schema_version": "2.0",
         "experiment": "STAGE_1_EXP3A_BENCHMARK",
         "source_group": source_group,
         "run_id": run_id,
         "git_commit": get_git_commit(),
         "environment_metadata": env_meta,
         "protocol_metadata": plan,
+        "high_variability_configs": flagged,
+        "execution_log": session["exec_log"],
         "records": records,
-        "failure_count": len(failures),
     }
-    prefix = "historical_baseline" if args.historical_baseline else "exp3a_results"
+    prefix = f"{source_group}_results"
     (run_dir / f"{prefix}.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     write_summary_csv(records, run_dir / f"{prefix}.csv")
-    (run_dir / "failures.json").write_text(json.dumps(failures, indent=2), encoding="utf-8")
-    print(f"Completed {len(records)} configs ({len(failures)} failed). Output: {run_dir}")
+    print(f"Completed {len(records)} configs (flagged high variability: {len(flagged)}). Output: {run_dir}")
     return 0
 
 
