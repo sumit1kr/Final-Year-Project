@@ -1,176 +1,106 @@
-# Experiment 3A · Model Complexity Scaling (Pilot Training & Validation)
+# Experiment 3A · Model Complexity Scaling (Width Axis)
 
-[Experiment index](../README.md) · [Home](../../../README.md) · [Previous · 2A](../exp2a.md) · [Protocol](../phase1_exp3_model_complexity_protocol.md)
+[Experiment index](../README.md) · [Home](../../../README.md) · [Previous · 2A](../exp2a.md) · [Protocol](../phase1_exp3_model_complexity_protocol.md) · [Pilot details](pilot.md) · [Final multi-seed results](final.md)
 
-**Status:** **`PRIMARY PILOT COMPLETED — SINGLE SEED (seed = 42); FINAL MULTI-SEED CONFIRMATION PENDING.`** Both pilot training/validation and the primary validated benchmark (`W64, W128, W256`, `6` configs, `90` measured solves) are complete. Diagnostic `W16/W32` benchmarking and the final 3-seed study have NOT been executed yet.
-
----
-
-## 1. What Experiment 3A Investigates & Why It Follows 2A
-
-In [Experiment 2A](../exp2a.md), changing the solver on the same Lotka–Volterra (LV) network changed wall-clock cost per NFE by `5.69×`. Next, we hold the ODE system fixed and ask:
-
-> **When neural network width increases, does NFE alone still describe forward CPU computational cost?**
-
-We varied **width** (`W ∈ {16, 32, 64, 128, 256}`) while keeping depth fixed at `L = 2` (`Softplus`, autonomous 2D input/output) so only one architectural knob changes at a time.
+**Status:** **`EXP 3A WIDTH SCALING: FINAL MULTI-SEED STUDY COMPLETED`** (`15` fresh models trained, `11` validated, `22` benchmark configs, `330` measured solves, `0` high-variability flags).  
+*Scope note:* **Exp 3B (depth scaling):** `PLANNED / NOT EXECUTED` · **Failed-model diagnostic benchmarking (`W16/W32 s42`):** `OPTIONAL / NOT EXECUTED` · **Exp 4 (tolerance & matched accuracy):** `PENDING`.
 
 ---
 
-## 2. Why Fresh Models Were Required
+## 01. Research Question
 
-The historical checkpoint `models/checkpoints/lv_h64.pt` stays preserved untouched for Experiments 1 and 2A. Its original training log is marked `"cached"` in `surrogate_validation_report.json` (no epoch history or validation loss curve was preserved). To keep all five widths strictly comparable, all five — **including a fresh `W64`** — were trained under one shared, fully logged pipeline.
+> **When neural network width increases on a fixed ODE system, does the Number of Function Evaluations (NFE) still describe forward CPU wall-clock cost?**
 
-### Shared Dataset & Locked Training Settings
-- **Dataset:** `200` LV trajectory states (from `data/trajectories/lotka-volterra_ground_truth.pt`) + `400` Latin Hypercube states (`dataset_seed = 42`, `600` total).
-- **Split:** Exact **`420` train / `90` validation / `90` test** (`70/15/15`), `0` index overlap, `0` duplicate-row leakage.
-- **Training:** `Adam(lr=1e-3, weight_decay=1e-6)`, `CosineAnnealingLR(eta_min=1e-5)`, `batch_size = 64`, `max_epochs = 1000`, early stopping `patience = 100` on **held-out validation MSE**, restoring the best validation checkpoint.
-- **Pilot seed:** `42` (single seed — architecture comparisons below are **single-seed pilot observations only**, not statistically reliable differences).
+## 02. Relationship with Experiment 2A
 
----
+In [Experiment 2A](../exp2a.md), we held one trained Lotka–Volterra (LV) network fixed (`W=64, L=2`, `4,482` parameters) and changed the ODE solver. Average cost per NFE varied by **`5.69×`**, and `RK4` (`800` NFE) ran roughly twice as fast as `Dopri5` (`698` NFE). Experiment 3A takes the next step: it varies **neural network width** while comparing both a fixed-NFE solver (`RK4`) and an adaptive solver (`Dopri5`).
 
-## 3. Four-Tier Validation Rules (Unchanged Thresholds)
+## 03. Experimental Hypothesis
 
-| Tier | What It Checks | Locked Threshold |
-|---|---|---|
-| **Tier 1** | Derivative fit on untouched test split | Every output component `R² ≥ 0.95` |
-| **Tier 2** | Short-horizon `dopri5` rollout (`t ∈ [0, 3.75]`, first 25%) | `NRMSE ≤ 0.05` |
-| **Tier 3** | LV population lower bound on Tier-2 rollout | `min_population > -0.05` *(evaluated only if Tier 2 passes; otherwise `SKIPPED`)* |
-| **Tier 4** | Full-horizon `dopri5` stability (`t ∈ [0, 15]`, `5 s` watchdog) | Finite, `max(|state|) < 1e4` |
+We hypothesized that increasing width would increase isolated forward evaluation cost (`T_f`), increase the fraction of total runtime spent inside the network, and produce different wall-clock runtimes even when `NFE` is held strictly constant. *(This was a hypothesis to test — not a pre-decided conclusion.)*
 
-**Why derivative `R²` and trajectory error differ:** Tier 1 measures one-step accuracy of `f_θ(z)` on sampled points. Even very small local derivative errors can accumulate across many solver steps into larger trajectory discrepancies.
+## 04. Controlled Variables & Methodology
 
----
+- **ODE system:** Lotka–Volterra (`D = 2`, autonomous), `y0 = [1.0, 0.5]`, `t ∈ [0, 15]`, `150` output points.
+- **Architecture:** Autonomous MLP, `2` hidden layers, `Softplus(beta=1.0)`, `augment_dim = 0`.
+- **Widths tested:** `W ∈ {16, 32, 64, 128, 256}` → `354`, `1,218`, `4,482`, `17,154`, and `67,074` parameters.
+- **Solvers:** **Part 1 — `RK4`** (`h = 0.075`, `200` steps, exact **`800` NFE**); **Part 2 — `Dopri5`** (`rtol = 1e-5`, `atol = 1e-7`, adaptive NFE).
+- **Hardware & timing:** CPU-only (`Intel64 Family 6 Model 183 Stepping 1`), `1` intra-op / `1` inter-op thread, `torchdiffeq 0.2.5`, PyTorch `2.14.0+cpu`, Python `3.11.16`. `20` warm-up solves per config, then `15` randomized interleaved measurement rounds inside one worker (`120 s` session watchdog).
 
-## 4. Consolidated Pilot Results (`seed = 42`)
+## 05. Dataset & Training Procedure
 
-| Width | Params | Best / Stop Ep | Train MSE *(at best)* | Val MSE *(best)* | Test MSE *(diag)* | Component R² `[y1, y2]` | T1 | T2 Short NRMSE | T3 | T4 | Full `Dopri5` Rel-L2 *(diag)* | `DOP853` vs GT *(diag)* | Eligibility |
-|---:|---:|---:|---:|---:|---:|---:|:---:|---:|:---:|:---:|---:|---:|:---:|
-| **16** | `354` | `988 / 1000` | `0.1513` | `0.2768` | `0.1266` | `[0.998797, 0.998877]` | PASS | `0.0949` **FAIL** | **SKIPPED** | PASS | `0.6020` | `0.6020` | `FAILED_VALIDATION` |
-| **32** | `1,218` | `936 / 1000` | `0.0683` | `0.1295` | `0.0385` | `[0.999673, 0.999617]` | PASS | `0.0642` **FAIL** | **SKIPPED** | PASS | `0.3242` | `0.3241` | `FAILED_VALIDATION` |
-| **64** | `4,482` | `959 / 1000` | `0.0052` | `0.0061` | `0.0025` | `[0.999973, 0.999981]` | PASS | `0.0136` PASS | PASS (`0.1710`) | PASS | `0.2891` | `0.2890` | **VALIDATED** |
-| **128** | `17,154` | `925 / 1000` | `0.0012` | `0.0013` | `0.0011` | `[0.999990, 0.999989]` | PASS | `0.0042` PASS | PASS (`0.1654`) | PASS | `0.0181` | `0.0180` | **VALIDATED** |
-| **256** | `67,074` | `960 / 1000` | `0.0003` | `0.0005` | `0.0003` | `[0.999997, 0.999997]` | PASS | `0.0008` PASS | PASS (`0.1695`) | PASS | `0.0138` | `0.0137` | **VALIDATED** |
+All models share one exact LV collocation dataset (`200` trajectory + `400` LHS states, `dataset_seed = 42`) split `420` train / `90` validation / `90` test (`0` index overlap, `0` duplicate rows). Each model trained with `Adam(lr=1e-3, weight_decay=1e-6)`, `CosineAnnealingLR(eta_min=1e-5)`, `batch_size = 64`, `max_epochs = 1000`, early stopping `patience = 100` on **held-out validation MSE**, restoring the best validation checkpoint. Validation uses the locked four-tier gate (`T1`: component-wise `R² ≥ 0.95`; `T2`: short-horizon `NRMSE ≤ 0.05`; `T3`: `min_population > -0.05`, marked `SKIPPED` if `T2` fails; `T4`: full-horizon stability).
 
-- **Why `W16` and `W32` failed:** Both passed Tier 1 and Tier 4, and **exceeded the locked Tier-2 short-horizon NRMSE threshold (`0.05`)** (`0.0949` and `0.0642`). Tier 3 was **`SKIPPED`** (not evaluated because Tier 2 failed). This single-seed run does **not** establish a confirmed cause (e.g., capacity limit vs. optimization budget/seed).
-- **Why `W64`, `W128`, `W256` passed:** All three met every locked tier (`T1–T4`). High `R²` values (up to `0.999997`) are close to `1` on the 90 test states, not mathematically exact.
-- **Diagnostic metrics note:** `Test MSE`, full-horizon `Rel-L2`, and `DOP853` vs. GT (`conv_check_rel_l2 ≤ 3e-10`) are reported as extra diagnostics only — they were **not** used to reject any model.
+## 06. Historical Baseline Reproduction
 
----
+Before fresh training, we re-ran preserved `models/checkpoints/lv_h64.pt` (`RK4 = 800` NFE, `Dopri5 = 698` NFE). Exact NFE and physical errors reproduced identically. An initial December session showed a one-off `Dopri5` jump (`~65 → ~222 ms`), which did **not** repeat across 3 interleaved follow-up sessions (`n = 45` per solver: `RK4 = 33.45 ms`, `IQR 2.57%`; `Dopri5 = 61.62 ms`, `IQR 2.49%`). See [pilot details](pilot.md#historical-lv_h64pt-baseline-reproduction).
 
-## 5. Pilot Plots (How to Read Each Graph)
+## 07. Pilot Training & Validation (`seed = 42`)
 
-### Training vs. Validation Loss Per Width
-![Training vs validation MSE for each width](../../figures/exp3a/loss_curves_per_width.png)
-*Read left to right:* solid line is training MSE, dashed line is held-out validation MSE (log scale). Lower is better. All five models ran to epoch `1000`.
+Five fresh LV models (`W16–W256`, `seed = 42`) were trained under the shared pipeline. `W64, W128, W256` passed all four tiers (`T1–T4`). `W16` (`NRMSE = 0.0949`) and `W32` (`NRMSE = 0.0642`) exceeded the locked Tier-2 threshold (`0.05`), so Tier 3 was `SKIPPED`. Full table and curves: [pilot.md](pilot.md#pilot-training--validation-seed--42).
 
-### Combined Validation Loss Comparison
-![Combined validation loss across widths](../../figures/exp3a/combined_val_loss.png)
-*Compare curves vertically:* wider networks reached lower validation MSE on this single seed (`42`).
+## 08. Pilot Computational Benchmarking (`W64, W128, W256`)
 
-### True Lotka–Volterra vs. Learned Trajectory (`t ∈ [0, 15]`)
-![True LV vs learned trajectories across widths](../../figures/exp3a/trajectories_gt_vs_learned.png)
-*Black/grey lines are the reference LV populations; colored dashed lines are the learned `dopri5` rollouts.* Closer overlap means lower full-horizon trajectory error. No formal phase-vs-amplitude decomposition has been computed yet.
+The 3 validated pilot checkpoints (`6` configs, `90` measured solves, `0` flags) showed `RK4 W256/W64 = +7.26%` at fixed `800` NFE, `14.97×` parameters raising `T_f` by only `+12.44%`, and `Dopri5` taking longer than `RK4` despite fewer evaluations. Full tables and paired stats: [pilot.md](pilot.md#primary-pilot-benchmark-w64-w128-w256).
 
-### Short-Horizon NRMSE vs. Full-Horizon Physical `Rel-L2`
-![Short-horizon NRMSE vs full-horizon Rel-L2](../../figures/exp3a/short_vs_full_horizon_error.png)
-*Red dashed line is the locked Tier-2 threshold (`0.05`).* Blue bars (`[0, 3.75]`) are used for Tier-2 admission; orange bars (`[0, 15]`) are diagnostic-only full-horizon errors.
+## 09. Why Multi-Seed Confirmation Was Necessary
 
----
+A single training seed (`42`) cannot distinguish a repeatable architectural pattern from a lucky or unlucky weight initialization. We therefore trained **`5 widths × 3 independent seeds (42, 100, 2026)` = 15 models** and benchmarked every validated checkpoint under the same locked protocol. *(Seed `42` in the final run is verified bit-for-bit identical to pilot `seed = 42` and is NOT double-counted as an extra independent seed.)*
 
-## 6. Historical `lv_h64.pt` Baseline Reproduction & Reliability Check
+## 10. Final Training & Validation (`15` Models)
 
-Before pilot training, we re-ran historical `lv_h64.pt` on `RK4` (`800` NFE) and `Dopri5` (`698` NFE) to check reproducibility:
-- **NFE & accuracy:** Reproduced **exactly** (`RK4`: `800`, `phys_rel_l2 = 0.45739164`; `Dopri5`: `698`, `phys_rel_l2 = 0.45879425`; `DOP853` learned vs. GT `Rel-L2 = 0.45881627`).
-- **Initial December run (preserved):** `RK4` median `33.49 ms` (`IQR = 1.17 ms`), while `Dopri5` jumped mid-run from `~65 ms` (runs 1–5) to `~222 ms` (runs 6–15) — overall median `215.73 ms` (`IQR = 161.44 ms`).
-- **3-session interleaved follow-up (`n = 45` per solver):** Discontinuity did **not** repeat (`0 / 90` jumps). Combined medians: **`RK4 = 33.45 ms` (`IQR 2.57%`)**, **`Dopri5 = 61.62 ms` (`IQR 2.49%`)**.
-- **Why `lv_h64.pt` passed original validation:** Historical Tier 2/3 checked only the first 25% of the horizon (`[0, 3.75]`, `NRMSE = 0.0414`), and Tier 4 checked stability only.
+Pass rates across the 3 seeds: **`W16: 0/3`**, **`W32: 2/3`** (`s100, s2026` passed; `s42` failed Tier 2), **`W64: 3/3`**, **`W128: 3/3`**, **`W256: 3/3`** → **`11` validated, `4` failed**. Full table and 7 training figures: [final.md](final.md#1-final-training--validation-15-models).
 
----
+## 11. Final RK4 Fixed-NFE Results (`165` Solves, `NFE = 800`)
 
-## 7. Primary Pilot Benchmark Results (`W64, W128, W256`, Single Seed `42`)
+At exact `NFE = 800` on every solve (`165 / 165`), median runtime still increased consistently with width: Group A (`n = 3` seeds) mean rose from **`33.134 ± 0.179 ms`** (`W64`) to **`33.671 ± 0.304 ms`** (`W128`) to **`35.364 ± 0.394 ms`** (`W256`) — **`+6.73%`** across `W64 → W256`. See [final.md](final.md#3-part-1--fixed-nfe-rk4-results-165-solves-exact-nfe--800).
 
-Executed in one round-based interleaved worker (`20` warm-ups per config, then `15` randomized rounds = `90` measured solves, `1/1` CPU thread, `torch.inference_mode()`, `120 s` full-session watchdog). All **`90 / 90`** observations succeeded with **`0` high-variability flags** (`IQR / median ≤ 3.60%`), **`0` negative residuals**, and `DOP853` `float64` reference convergence **`2.0e-10` to `3.0e-10` `Rel-L2`**.
+## 12. Final Dopri5 Adaptive Results (`165` Solves)
 
-### Part 1 — Fixed-NFE `RK4` (`h = 0.075`, `200` Steps, `800` NFE Verified on `45 / 45` Runs)
+Group A (`n = 3` seeds) mean runtime rose from **`58.405 ± 0.519 ms`** (`W64`, mean `662.0` NFE) to **`60.245 ± 0.345 ms`** (`W128`, `678.0` NFE) to **`62.277 ± 0.438 ms`** (`W256`, `680.0` NFE) — **`+6.63%`** across `W64 → W256`. Mean NFE increased modestly with width, though individual seeds were **not always monotonic** — notably on **`seed = 2026`**, `W256` (`674` NFE, `61.7777 ms`) used **12 fewer evaluations** yet ran slightly slower than `W128` (`686` NFE, `60.4331 ms`; paired round median diff `+0.4750 ms`, `10/15` rounds positive). See [final.md](final.md#4-part-2--adaptive-dopri5-results-165-solves).
 
-| Width | Params | NFE | Median ms | Min–Max ms | IQR ms (`%`) | `T_f` µs | µs/NFE | `T_net` est ms | Residual est ms (`%`) | Num Rel-L2 | Phys Rel-L2 | Flag |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| **64** | `4,482` | `800` | `32.9138` | `32.11–35.27` | `0.5841` (`1.77%`) | `21.70` | `41.142` | `17.360` | `15.554` (`47.3%`) | `2.870e-3` | `0.288670` | `False` |
-| **128** | `17,154` | `800` | `33.4872` | `32.77–36.07` | `1.2044` (`3.60%`) | `22.40` | `41.859` | `17.920` | `15.567` (`46.5%`) | `3.405e-3` | `0.018675` | `False` |
-| **256** | `67,074` | `800` | `35.3045` | `34.68–36.33` | `0.7072` (`2.00%`) | `24.40` | `44.131` | `19.520` | `15.785` (`44.7%`) | `3.421e-3` | `0.014486` | `False` |
+## 13. Cross-Solver Comparison (`11 / 11` Inversions)
 
-### Part 2 — Adaptive `Dopri5` (`rtol = 1e-5`, `atol = 1e-7`)
+On **every validated checkpoint (`11 / 11`)**, `Dopri5` used **`14.3%–23.3%` fewer NFE** (`614–686` vs. `800`) yet ran **`1.66×–1.80×` slower** (`54.51–62.60 ms` vs. `32.67–35.82 ms`). Multiplying NFE by a common positive isolated latency `T_f` **mathematically preserves the within-checkpoint solver ranking**, so `NFE × T_f` also inverted on `11 / 11` checkpoints. See [final.md](final.md#5-cross-solver-comparison--ranking-inversion).
 
-| Width | Params | NFE | Median ms | Min–Max ms | IQR ms (`%`) | `T_f` µs | µs/NFE | `T_net` est ms | Residual est ms (`%`) | Num Rel-L2 | Phys Rel-L2 | Flag |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
-| **64** | `4,482` | `650` | `56.7320` | `55.36–67.52` | `2.0376` (`3.59%`) | `21.70` | `87.280` | `14.105` | `42.627` (`75.1%`) | `1.186e-4` | `0.289117` | `False` |
-| **128** | `17,154` | `680` | `60.3558` | `58.65–62.70` | `1.8174` (`3.01%`) | `22.40` | `88.759` | `15.232` | `45.124` (`74.8%`) | `7.270e-5` | `0.018084` | `False` |
-| **256** | `67,074` | `680` | `62.2970` | `60.65–66.62` | `1.4607` (`2.34%`) | `24.40` | `91.613` | `16.592` | `45.705` (`73.4%`) | `1.367e-4` | `0.013824` | `False` |
+## 14. Computational Cost Decomposition (Derived Estimate)
 
-### Paired Round-by-Round Runtime Differences (`15` Interleaved Rounds)
+Using `T_net est = NFE × T_f` and `T_res est = runtime − T_net est` (**derived estimates, not directly measured solver overhead**):
+- **RK4:** mean network fraction rises `51.5%` (`W64`) → `52.9%` (`W128`) → `54.9%` (`W256`); residual stays `45.1%–48.5%` (`~15.9–16.1 ms`).
+- **Dopri5:** mean network fraction rises `24.2%` (`W64`) → `25.1%` (`W128`) → `26.5%` (`W256`); residual stays `73.5%–75.8%` (`~44.3–45.8 ms`).
 
-*Descriptive paired differences from one trained seed (`42`). Repeated solves measure host timing variability only — NOT 90 independent trained models.*
+See [final.md](final.md#6-estimated-cost-decomposition-derived-estimate).
 
-| Paired Comparison | Median Diff (ms) | IQR (ms) | Min to Max (ms) | Positive Rounds |
-|---|---:|---:|---:|---:|
-| `RK4 W256 − W64` (both `800` NFE) | **`+2.3699`** | `0.4403` | `−0.0574` to `+3.3937` | `14 / 15` |
-| `RK4 W128 − W64` (both `800` NFE) | `+0.6459` | `0.9780` | `−0.7717` to `+2.4711` | `13 / 15` |
-| `RK4 W256 − W128` (both `800` NFE) | `+1.5579` | `1.1465` | `−0.6560` to `+3.1636` | `14 / 15` |
-| `Dopri5 W256 − W128` (both `680` NFE) | **`+2.2585`** | `0.9882` | `−1.4098` to `+6.0160` | `14 / 15` |
-| `W64 Dopri5 − RK4` | **`+23.8071`** | `1.4131` | `+20.7628` to `+34.8901` | `15 / 15` |
-| `W128 Dopri5 − RK4` | **`+27.0761`** | `1.6895` | `+23.4884` to `+29.1982` | `15 / 15` |
-| `W256 Dopri5 − RK4` | **`+26.6484`** | `1.3263` | `+25.5714` to `+31.0737` | `15 / 15` |
+## 15. Accuracy vs. Computational Cost
 
-### Key Pilot Observations (Direct Measurements vs. Derived Estimates vs. Hypotheses)
-- **A. Identical `RK4` NFE (`800`) → `+7.3%` runtime *(Direct measurement)*:** `W64` (`32.91 ms`) → `W256` (`35.30 ms`), `+7.26%`.
-- **B. Identical `Dopri5` NFE (`680`) → `+3.2%` runtime *(Direct measurement)*:** `W128` (`60.36 ms`) → `W256` (`62.30 ms`), `+3.22%` (paired median `+2.26 ms`).
-- **C. `14.97×` params vs. `+12.4%` `T_f` *(Direct measurement)*:** Parameter count grew `4,482 → 67,074` (`14.97×`), while isolated `T_f` grew only `21.70 → 24.40 µs` (`1.124×`, `+12.44%`). *(Unverified hypothesis: fixed Python/PyTorch dispatch likely dominates small single-sample CPU MLPs; not profiled at the microarchitectural level.)*
-- **D. Cross-solver NFE vs. runtime inversion *(Direct measurement)*:** At all three widths, `Dopri5` used **fewer NFE** (`650–680`) than `RK4` (`800`) yet took **longer** (`56.73–62.30 ms` vs. `32.91–35.30 ms`, `15/15` rounds). Do **not** conclude `RK4` is universally better — numerical accuracies differ (`num_rel_l2`: `~3e-3` vs `~1e-4`).
-- **E. `NFE × T_f` also misses the cross-solver ranking *(Derived estimate)*:** At every width, `RK4` had higher `T_net` (`17.36–19.52 ms`) than `Dopri5` (`14.11–16.59 ms`), yet `RK4` had lower `T_total`.
-- **F. Residual fractions *(Derived estimate — NOT directly measured solver CPU time)*:** `44.7%–47.3%` for `RK4` and `73.4%–75.1%` for `Dopri5`.
+From `W64 → W128`, mean physical `Rel-L2` dropped `72%` (`0.2206 → 0.0617` on RK4) for only `+1.62%` runtime (`RK4`) / `+3.15%` (`Dopri5`). From `W128 → W256`, mean `Rel-L2` dropped `31%` (`0.0617 → 0.0427`) for `+5.03%` / `+3.37%` runtime, with wide seed variance (`W128`: `0.0059–0.1603`). Across solvers, `Dopri5` achieved **`9.14×` to `46.84×` lower numerical integration error** (`num_rel_l2`), while full-horizon physical error (`phys_rel_l2`) was dominated by learned surrogate error. See [final.md](final.md#7-accuracy-vs-computational-cost).
 
-### Primary Pilot Benchmark Plots (How to Read Each Graph)
+## 16. Pilot vs. Final Reproducibility (`seed = 42`)
 
-![Width vs runtime for RK4 and Dopri5](../../figures/exp3a_bench/width_vs_runtime.png)
-*Axes:* hidden width `W` (x) vs. median CPU runtime in ms ± IQR/2 (y). *Observation:* both curves rise gently from `W64` to `W256`; `Dopri5` sits well above `RK4` at every width.
+Learned weights between pilot and final `seed = 42` checkpoints are **bit-for-bit identical** (`MAX WDIFF = 0.0`). Every NFE (`800/800/800` and `650/680/680`) and physical error (`diff = 0.00e+00`) matched exactly; cross-session median runtime drift stayed between **`−0.84%` and `+2.64%`**. See [final.md](final.md#8-pilot-vs-final-reproducibility-seed--42).
 
-![Width vs NFE for RK4 and Dopri5](../../figures/exp3a_bench/width_vs_nfe.png)
-*Axes:* hidden width `W` (x) vs. median NFE (y). *Observation:* `RK4` is flat at `800`; `Dopri5` steps from `650` (`W64`) to `680` (`W128`, `W256`).
+## 17. Main Findings
 
-![Parameter count vs isolated forward latency](../../figures/exp3a_bench/params_vs_tf.png)
-*Axes:* parameter count (x) vs. isolated `T_f` in µs ± IQR/2 (y). *Observation:* `~15×` more parameters raised `T_f` by only `+12.4%`.
+1. **Identical NFE ≠ identical runtime:** Even at locked `NFE = 800`, width scaling from `W64 → W256` increased mean RK4 runtime by `+6.73%` across all 3 seeds.
+2. **Sub-linear `T_f` scaling:** `55.1×` more parameters (`W32 → W256`) increased mean `T_f` by only `+15.1%` (`14.97×` for `W64 → W256` gave `+13.7%`).
+3. **Persistent cross-solver inversion:** `Dopri5` used fewer evaluations than `RK4` on `11/11` checkpoints yet took `1.66×–1.80×` longer; multiplying by a shared `T_f` cannot fix this ranking.
+4. **Large solver-dependent residuals (derived):** Estimated non-network time accounted for `45%–49%` (`RK4`) and `73%–76%` (`Dopri5`) of wall-clock runtime.
+5. **Descriptive confirmation across 3 seeds:** Every pilot observation held across independent initializations with `0` high-variability flags.
 
-![Estimated network time vs residual](../../figures/exp3a_bench/network_vs_residual.png)
-*Axes:* configuration (x) vs. stacked time in ms (y). Blue = estimated `NFE × T_f`; orange = estimated residual `T_total − NFE × T_f`. *Observation:* residual accounts for `~45–47%` (`RK4`) and `~73–75%` (`Dopri5`).
+## 18. Limitations
 
-![Runtime vs physical prediction error](../../figures/exp3a_bench/runtime_vs_phys_error.png)
-*Axes:* median runtime in ms (x) vs. full-horizon physical `Rel-L2` on log scale (y). *Observation:* on this single seed, `W128` and `W256` show much lower full-horizon error than `W64` with modest extra CPU time.
+- **Small seed count:** `n = 3` seeds (`W64–W256`) and `n = 2` (`W32`) show descriptive consistency, **not** formal statistical significance.
+- **Unmatched solver accuracy:** `RK4` and `Dopri5` were run at different numerical errors (`9.14×–46.84×` gap). Do **not** claim universal solver superiority.
+- **Single system / backend / CPU:** Results apply only to Lotka–Volterra, fixed depth `L = 2`, `torchdiffeq 0.2.5`, and one single-thread CPU host.
+- **No microarchitectural profiling:** Sub-linear `T_f` scaling and residual differences are reported empirically without hardware-counter attribution.
 
-![Raw timing distributions for all six configurations](../../figures/exp3a_bench/raw_timing_distributions.png)
-*Axes:* configuration (x) vs. individual solve times in ms (`n = 15` each). *Observation:* tight distributions across all six configurations (`0` high-variability flags).
+## 19. Connection to Experiment 4
 
----
+Experiment 3A proves that NFE alone misses both **solver-specific work** and **model-size cost**. Next, **Experiment 4** (pending) will sweep adaptive tolerances (`4A`) and compare solvers at **matched numerical accuracy** (`4B`) to test whether lower NFE is faster when accuracy is held equal. **Experiment 3B (depth scaling)** remains planned separately.
 
-## 8. Benchmark Groups & Measurement-Quality Rule
+## 20. Evidence & Reproduction Links
 
-- **Primary validated group (completed above):** `W64, W128, W256` (all passed `T1–T4`).
-- **Secondary diagnostic-only group (not yet run):** `W16, W32` (explicitly marked `FAILED_VALIDATION`; excluded from primary scientific comparisons and reported separately if timed).
-- **Measurement-quality rule:** Keep **all** raw timings; flag any configuration with **`IQR / median > 10%`** for investigation; preserve noisy sessions instead of deleting slow observations; document any repeated sessions explicitly.
-- **Watchdog limit:** The interleaved benchmark runner uses a **`120 s` full-session watchdog** (covering all configs' warm-ups and 15 randomized rounds inside one worker), distinct from the earlier **`30 s` per-configuration limit** used in Exp 1/2A. The queue is drained with a bounded timeout before `join()` to avoid multiprocessing pipe deadlocks.
-
----
-
-## 9. Limitations & Remaining Work
-- Single training seed (`42`) — cannot measure training variance or claim statistically reliable width differences.
-- Non-stiff Lotka–Volterra only; single CPU environment; forward pass only; unmatched numerical error between `RK4` and `Dopri5`.
-- **Next step:** Authorize the **final 3-seed study (`5 × 3`)** (and/or optional `Exp 4A/4B` tolerance & matched-accuracy comparison).
-
----
-
-## 10. Direct Evidence Links
-- **Implementation:** [Training script](../../../experiments/stage1_exp3a_train.py) · [Benchmark runner](../../../experiments/stage1_exp3a_runner.py) · [Plot script](../../../experiments/exp3a_primary_bench_plots.py) · [Correctness tests](../../../tests/test_exp3a_correctness.py)
-- **Primary pilot benchmark evidence:** [Public JSON (90 raw obs)](../../../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results_public.json) · [CSV](../../../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results.csv)
-- **Pilot training evidence:** [Validation report](../../../experiments/logs/exp3a_pilot/training_validation_report.json) · [Failures](../../../experiments/logs/exp3a_pilot/failures.json) · [Diagnostics](../../../experiments/logs/exp3a_pilot/diagnostics.json) · [Dataset split](../../../experiments/logs/exp3a_pilot/dataset_split.pt)
-- **Epoch histories:** [W16](../../../experiments/logs/exp3a_pilot/lv_w16_s42_history.json) · [W32](../../../experiments/logs/exp3a_pilot/lv_w32_s42_history.json) · [W64](../../../experiments/logs/exp3a_pilot/lv_w64_s42_history.json) · [W128](../../../experiments/logs/exp3a_pilot/lv_w128_s42_history.json) · [W256](../../../experiments/logs/exp3a_pilot/lv_w256_s42_history.json)
-- **Pilot checkpoints:** `models/checkpoints/exp3a/pilot/lv_w{16,32,64,128,256}_s42.pt`
-- **Historical baseline & 3-session diag:** [Public JSON](../../../experiments/logs/exp3a_pilot/historical_baseline_public.json) · [CSV](../../../experiments/logs/exp3a_pilot/historical_baseline.csv) · [3-session diag](../../../experiments/logs/exp3a_pilot/historical_timing_diag_3sessions.json)
+- **Subpages:** [Pilot study (`seed = 42`)](pilot.md) · [Final multi-seed study (`15` trained, `330` solves)](final.md)
+- **Code:** [Trainer](../../../experiments/stage1_exp3a_train.py) · [Benchmark runner](../../../experiments/stage1_exp3a_runner.py) · [Pilot audit](../../../experiments/audit_exp3a_primary.py) · [Final audit](../../../experiments/audit_exp3a_final.py) · [Final plot script](../../../experiments/exp3a_final_plots.py)
+- **Public evidence:** [Final logs](../../../experiments/logs/exp3a_final/) · [Final checkpoints (`15`)](../../../models/checkpoints/exp3a/final/) · [Pilot primary logs](../../../experiments/logs/exp3a_pilot_primary/) · [Pilot training logs](../../../experiments/logs/exp3a_pilot/) · [Pilot checkpoints (`5`)](../../../models/checkpoints/exp3a/pilot/)
+- **Read-only checks:** `python -B analysis/verify.py` · `python -B experiments/audit_exp3a_primary.py` · `python -B experiments/audit_exp3a_final.py`

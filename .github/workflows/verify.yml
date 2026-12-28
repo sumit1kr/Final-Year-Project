@@ -25,3 +25,5 @@ jobs:
         run: python -B -m unittest -v tests/test_validation_logic.py
       - name: Run Exp 3A correctness regression tests
         run: python -B -m unittest -v tests/test_exp3a_correctness.py
+      - name: Run Exp 3A final independent audit
+        run: python -B experiments/audit_exp3a_final.py
