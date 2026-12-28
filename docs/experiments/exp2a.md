@@ -52,7 +52,7 @@ The [verification script](../../analysis/verify.py) checks these values against 
 
 ## What comes next?
 
-So far the network stayed the same. Would the time spent evaluating it matter more if each layer had more units? [Experiment 3A](phase1_exp3_model_complexity_protocol.md) proposes five widths (16, 32, 64, 128 and 256) with two hidden layers. Only the width-64 model is available. New weights can also change the rates the network predicts, so we will need to compare both time per call and how many calls the solver makes.
+So far the network stayed the same. Would the time spent evaluating it matter more if each layer had more units? [Experiment 3A](exp3a/README.md) subsequently trained five fresh LV widths (`16, 32, 64, 128, 256`) across three seeds (`15` models trained, `11` validated, `330` measured solves). *(Historical note, 17 September: at the time Exp 2A finished, only the width-64 checkpoint was available.)*
 
 [Why the backend and implicit solver studies were postponed or combined](README.md)
 

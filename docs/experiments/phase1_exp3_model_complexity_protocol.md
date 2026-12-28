@@ -5,7 +5,7 @@
 **Supervisor:** Dr. Noor Mahammad Shaik · **Candidate:** Sumit Kumar (CS23B2008)  
 **Experiment ID:** `STAGE_1_EXP3A` (Two-part Width Scaling Protocol)  
 **Parent Protocol:** [docs/stage1_experiment_protocol.md](../stage1_experiment_protocol.md) · **ADR:** [docs/architecture_decision_record.md](../architecture_decision_record.md)  
-**Status:** `DESIGN REVISED — PENDING AUTHORIZATION (NO TRAINING OR BENCHMARKS EXECUTED)`
+**Status:** `DESIGN COMPLETED — EXP 3A PILOT & FINAL MULTI-SEED WIDTH STUDY EXECUTED` *(see [Exp 3A results](exp3a/README.md); historical design note: this protocol was originally frozen before training or benchmarks ran. Exp 3B depth scaling remains planned and unexecuted.)*
 
 ---
 

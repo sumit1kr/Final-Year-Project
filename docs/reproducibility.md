@@ -40,25 +40,27 @@ python experiments/stage1_exp1_runner.py --dry-run
 python experiments/stage1_exp2a_runner.py --dry-run
 ```
 
-## Experiment 3A (primary pilot completed — single seed `42`)
+## Experiment 3A (pilot & final multi-seed width study COMPLETED)
 
 ### Read-only inspection, audit & plots (no training, no benchmarking)
 
 ```sh
 python -B experiments/audit_exp3a_primary.py
+python -B experiments/audit_exp3a_final.py
 python -B experiments/exp3a_primary_bench_plots.py
+python -B experiments/exp3a_final_plots.py
 python -B experiments/stage1_exp3a_runner.py --mode pilot --group primary --dry-run
-python -B experiments/stage1_exp3a_runner.py --mode pilot --group diagnostic --dry-run
+python -B experiments/stage1_exp3a_runner.py --mode final --group primary --report experiments/logs/exp3a_final/train/training_validation_report.json --dry-run
 ```
 
-`audit_exp3a_primary.py` uses only the Python standard library to verify all `90` saved observations, `45/45` `RK4` `NFE = 800`, CSV/JSON parity, medians, IQRs, paired round differences, estimated network/residual times, and reported percentage changes. `exp3a_primary_bench_plots.py` regenerates the six PNGs in [docs/figures/exp3a_bench](figures/exp3a_bench/) from saved JSON only.
+Both audit scripts use only the Python standard library to verify saved observations, `RK4` `NFE = 800`, CSV/JSON parity, medians, IQRs, checkpoint SHA-256 hashes, cross-solver ratios, paired round differences, and estimated network/residual calculations. Both plot scripts regenerate PNGs from saved public JSON only.
 
 ### Execution commands (only when explicitly authorized)
 
 These commands **do** train models or run timed benchmarks. Do not execute them for routine verification.
 
 ```powershell
-# Training & validation (pilot or final 3-seed confirmation)
+# Training & validation (pilot or final 3-seed study)
 $env:CONFIRM_EXP3A_TRAIN = "1"
 python -B experiments/stage1_exp3a_train.py --mode pilot --execute-train
 python -B experiments/stage1_exp3a_train.py --mode final --execute-train
@@ -66,10 +68,11 @@ python -B experiments/stage1_exp3a_train.py --mode final --execute-train
 # Timed benchmark execution (primary validated or optional diagnostic-only)
 $env:CONFIRM_EXP3A_BENCHMARK = "1"
 python -B experiments/stage1_exp3a_runner.py --mode pilot --group primary --execute-exp3a
+python -B experiments/stage1_exp3a_runner.py --mode final --group primary --report experiments/logs/exp3a_final/train/training_validation_report.json --execute-exp3a
 python -B experiments/stage1_exp3a_runner.py --mode pilot --group diagnostic --execute-exp3a
 ```
 
-Current status: primary pilot **COMPLETED (`seed = 42`)**, final multi-seed confirmation **PENDING**, `W16/W32` diagnostic benchmarking **OPTIONAL — NOT EXECUTED**, Experiment 4 **PENDING**.
+Current status: Exp 3A width scaling **FINAL MULTI-SEED COMPLETED** (`15` trained, `11` validated, `330` solves), Exp 3B depth scaling **PLANNED / NOT EXECUTED**, `W16/W32` diagnostic benchmarking **OPTIONAL / NOT EXECUTED**, Experiment 4 **PENDING**.
 
 ## Future authorized execution only
 
