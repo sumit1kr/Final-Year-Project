@@ -1,0 +1,96 @@
+[
+  {
+    "model_id": "lv_w16_s42",
+    "width": 16,
+    "depth": 2,
+    "activation": "softplus",
+    "num_params": 354,
+    "training_seed": 42,
+    "checkpoint_path": "models/checkpoints/exp3a/pilot/lv_w16_s42.pt",
+    "checkpoint_sha256": "a4441b4f5aed0edf1a9b3cffc557e8a5e5453568fb92d71e4d6f11ce6aa0789c",
+    "training": {
+      "training_seed": 42,
+      "epochs_run": 1000,
+      "best_epoch": 988,
+      "stop_reason": "max_epochs",
+      "best_val_loss": 0.2768019735813141,
+      "train_loss_at_best_val": 0.15132133130516326,
+      "final_train_loss": 0.15165586130959646,
+      "final_val_loss": 0.27849188446998596,
+      "training_wall_s": 2.6302
+    },
+    "validation": {
+      "tier1_pooled_r2": 0.9988361274175059,
+      "tier1_per_component_r2": [
+        0.9987971317728744,
+        0.9988774311053509
+      ],
+      "tier1_threshold": 0.95,
+      "tier1_pass": true,
+      "tier2_nrmse": 0.09486681091624893,
+      "tier2_threshold": 0.05,
+      "tier2_outcome": "NRMSE_THRESHOLD_EXCEEDED",
+      "tier2_elapsed_s": 1.739,
+      "tier2_pass": false,
+      "tier3_min_population": null,
+      "tier3_threshold": -0.05,
+      "tier3_pass": false,
+      "tier4_outcome": "CONVERGED",
+      "tier4_elapsed_s": 1.751,
+      "tier4_pass": true,
+      "all_tiers_passed": false,
+      "failure_reasons": [
+        "TIER2_FAILED: NRMSE_THRESHOLD_EXCEEDED (nrmse=0.09486681091624893)",
+        "TIER3_LV_INVARIANT_FAILED: min_pop=None"
+      ]
+    },
+    "status": "FAILED_VALIDATION"
+  },
+  {
+    "model_id": "lv_w32_s42",
+    "width": 32,
+    "depth": 2,
+    "activation": "softplus",
+    "num_params": 1218,
+    "training_seed": 42,
+    "checkpoint_path": "models/checkpoints/exp3a/pilot/lv_w32_s42.pt",
+    "checkpoint_sha256": "41e4d55204c3800ab768022906b98899e4777b73b9a5bf4df0d80c67af138608",
+    "training": {
+      "training_seed": 42,
+      "epochs_run": 1000,
+      "best_epoch": 936,
+      "stop_reason": "max_epochs",
+      "best_val_loss": 0.12947317957878113,
+      "train_loss_at_best_val": 0.06825558468699455,
+      "final_train_loss": 0.06540586692946297,
+      "final_val_loss": 0.13070468604564667,
+      "training_wall_s": 2.6368
+    },
+    "validation": {
+      "tier1_pooled_r2": 0.9996455758310623,
+      "tier1_per_component_r2": [
+        0.9996725133400735,
+        0.9996170439661827
+      ],
+      "tier1_threshold": 0.95,
+      "tier1_pass": true,
+      "tier2_nrmse": 0.06421341770246274,
+      "tier2_threshold": 0.05,
+      "tier2_outcome": "NRMSE_THRESHOLD_EXCEEDED",
+      "tier2_elapsed_s": 1.723,
+      "tier2_pass": false,
+      "tier3_min_population": null,
+      "tier3_threshold": -0.05,
+      "tier3_pass": false,
+      "tier4_outcome": "CONVERGED",
+      "tier4_elapsed_s": 1.754,
+      "tier4_pass": true,
+      "all_tiers_passed": false,
+      "failure_reasons": [
+        "TIER2_FAILED: NRMSE_THRESHOLD_EXCEEDED (nrmse=0.06421341770246274)",
+        "TIER3_LV_INVARIANT_FAILED: min_pop=None"
+      ]
+    },
+    "status": "FAILED_VALIDATION"
+  }
+]

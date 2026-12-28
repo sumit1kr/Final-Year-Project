@@ -10,13 +10,13 @@
 | 7–15 September | [Spectral diagnostics](phases/phase_1_spectral.md), [surrogate screening](phases/phase_2_surrogate.md), [claim review](phases/phase_3_evidence_audit.md) and [benchmark freeze](phases/phase_4_benchmark_freeze.md). Git records the phase commits on 15 September. |
 | 16 September | [Architecture reconciliation](architecture_decision_record.md) and [three baseline series](experiments/exp1/README.md). |
 | 17 September | [Solver comparison](experiments/exp2a.md) and [width proposal](experiments/phase1_exp3_model_complexity_protocol.md). |
-| December review | Preserved September files, fixed Tier-1 component-wise `R²` gate and `best_train_loss` naming, added regression tests, and revised the two-part 3A protocol. No new solves or training. |
+| December review | Preserved September files, fixed Tier-1 component-wise `R²` gate and `best_train_loss` naming, added CI/tests, verified historical `lv_h64.pt` baseline (1 anomalous + 3 stable sessions), and completed [Exp 3A pilot training & validation](experiments/exp3a/README.md) (`seed = 42`). **No timed Exp 3A benchmarks or 3-seed training executed yet.** |
 
 ## Open questions
 
-1. Recover the source of the 2A accuracy table (`COR-005`: constant `~2.955×` ratio vs stored `Rel-L2`) and the exact execution revision. Keep its timing results separate from the disputed accuracy interpretation.
-2. Confirm how to handle missing training histories and learned stiffness evidence.
-3. Authorize fresh 3A training for all five LV widths (`16, 32, 64, 128, 256`) while preserving historical `lv_h64.pt`. Start with pilot (`5 × 1` seed), then final (`5 × 3` seeds). Confirm the schedule for depth scaling separately.
+1. Recover the source of the 2A accuracy table (`COR-005`: reconciled in PR #5; exact original script/revision remains unconfirmed).
+2. Confirm how to handle missing historical training histories and learned stiffness evidence.
+3. Authorize Exp 3A pilot **timed benchmarks** (`Part 1: RK4 800 NFE`, `Part 2: Dopri5`) on the primary validated group (`W64, W128, W256`; `W16/W32` diagnostic-only), then decide on the 3-seed final study (`5 × 3`). Confirm depth scaling separately.
 4. Complete the literature synthesis before making a broad novelty claim.
 
 [Research boundaries](research/approved_scope.md) · [Evidence and earlier records](EVIDENCE_INDEX.md)
