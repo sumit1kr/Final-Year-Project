@@ -47,7 +47,7 @@ We chose [five key references](literature/README.md#why-these-five) to guide our
 
 We expected that more calls would take more time **within the same setup**, but each solver might have a different time cost per call.
 
-We tested this by changing the workload first and the solver second. Our next proposed test changes the network size.
+We tested this by changing the workload first (1A–1C), the solver second (2A), and network width in the primary Experiment 3A pilot (single seed `42`). Final multi-seed confirmation and Experiment 4 remain pending.
 
 [Research plan and scope](docs/research/approved_scope.md)
 
@@ -104,7 +104,7 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [1A and 1B](docs/experiments/exp1/README.md) | Asked Dopri5 to simulate longer periods for LV and FHN. It chose its own step sizes. | Calls and time rose together. Would they still track each other if we chose the steps ourselves? |
 | [1C](docs/experiments/exp1/README.md) | Used RK4 with 25 to 800 steps over the same time interval. | Each extra call added less time on average. We wanted to compare solvers on the same task. |
 | [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
-| [3A · pilot trained](docs/experiments/exp3a/README.md) | Five fresh LV models (`W = 16–256`, `seed = 42`) trained & validated (`W64/128/256` passed; `W16/32` failed Tier-2 NRMSE). | **Timed benchmarks (`RK4` + `Dopri5`) and 3-seed study pending.** |
+| [3A · primary pilot done](docs/experiments/exp3a/README.md) | `W64/128/256` (`seed=42`): `15×` more params raised `T_f` only `+12.4%`; `RK4` (`800` NFE) ran faster than `Dopri5` (`650–680` NFE). | **Primary pilot completed — single seed; final 3-seed confirmation pending.** |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
@@ -125,7 +125,7 @@ Read each plot from left to right. Moving right means more calls. Moving up mean
 
 RK4 made 102 more calls and still finished sooner. Its 200 steps each required four calls. The total time includes everything the solver did between calls, so counting calls alone misses part of the work.
 
-[All seven solvers](docs/experiments/exp2a.md) · [Raw evidence for 33 settings and 495 timed runs](docs/EVIDENCE_INDEX.md)
+[All seven solvers](docs/experiments/exp2a.md) · [Exp 3A primary pilot](docs/experiments/exp3a/README.md) · [Evidence for 39 settings and 585 timed runs](docs/EVIDENCE_INDEX.md)
 
 ## 11. Limitations and corrections
 
@@ -137,9 +137,12 @@ We also used one CPU setup. In the longer simulations we asked for more output p
 
 ## 12. Current progress and future work
 
-New experiments are paused. Next, we plan to change the number of units in each hidden layer. This is called **network width**. We want to know whether a wider network takes longer because each call costs more, because the solver makes more calls, or both.
+- **Experiment 3A primary pilot:** **`COMPLETED — single training seed 42`** (`W64, W128, W256`, `6` configs, `90` interleaved solves, `0` high-variability flags).
+- **Final multi-seed confirmation (`5 × 3` seeds):** **`PENDING`**.
+- **`W16 / W32` diagnostic benchmarking:** **`OPTIONAL — NOT EXECUTED`** (both exceeded the locked Tier-2 NRMSE threshold `0.05`).
+- **Experiment 4 (tolerance & matched-accuracy comparison):** **`PENDING`**.
 
-[Current progress](docs/STATUS.md) · [Width study proposal](docs/experiments/phase1_exp3_model_complexity_protocol.md)
+[Current progress](docs/STATUS.md) · [Experiment 3A primary pilot results](docs/experiments/exp3a/README.md) · [Width study protocol](docs/experiments/phase1_exp3_model_complexity_protocol.md)
 
 ## 13. Reproduction instructions
 

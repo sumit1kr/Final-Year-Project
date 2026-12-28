@@ -2,7 +2,7 @@
 
 [Experiment index](../README.md) · [Home](../../../README.md) · [Previous · 2A](../exp2a.md) · [Protocol](../phase1_exp3_model_complexity_protocol.md)
 
-**Status:** Pilot **training & validation completed** (`seed = 42`). **Timed computational benchmarks (`Part 1: RK4`, `Part 2: Dopri5`) and the final 3-seed study have NOT been executed yet.**
+**Status:** **`PRIMARY PILOT COMPLETED — SINGLE SEED (seed = 42); FINAL MULTI-SEED CONFIRMATION PENDING.`** Both pilot training/validation and the primary validated benchmark (`W64, W128, W256`, `6` configs, `90` measured solves) are complete. Diagnostic `W16/W32` benchmarking and the final 3-seed study have NOT been executed yet.
 
 ---
 
@@ -87,26 +87,90 @@ Before pilot training, we re-ran historical `lv_h64.pt` on `RK4` (`800` NFE) and
 
 ---
 
-## 7. Upcoming Benchmark Groups & Measurement-Quality Rule
+## 7. Primary Pilot Benchmark Results (`W64, W128, W256`, Single Seed `42`)
 
-Before executing **Part 1 (`RK4`, fixed `800` NFE)** and **Part 2 (`Dopri5`, `1e-5/1e-7`)**:
-- **Primary validated group:** `W64, W128, W256` (all passed `T1–T4`).
-- **Secondary diagnostic-only group:** `W16, W32` (explicitly marked `FAILED_VALIDATION`; excluded from primary scientific comparisons and reported separately if timed).
+Executed in one round-based interleaved worker (`20` warm-ups per config, then `15` randomized rounds = `90` measured solves, `1/1` CPU thread, `torch.inference_mode()`, `120 s` full-session watchdog). All **`90 / 90`** observations succeeded with **`0` high-variability flags** (`IQR / median ≤ 3.60%`), **`0` negative residuals**, and `DOP853` `float64` reference convergence **`2.0e-10` to `3.0e-10` `Rel-L2`**.
+
+### Part 1 — Fixed-NFE `RK4` (`h = 0.075`, `200` Steps, `800` NFE Verified on `45 / 45` Runs)
+
+| Width | Params | NFE | Median ms | Min–Max ms | IQR ms (`%`) | `T_f` µs | µs/NFE | `T_net` est ms | Residual est ms (`%`) | Num Rel-L2 | Phys Rel-L2 | Flag |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| **64** | `4,482` | `800` | `32.9138` | `32.11–35.27` | `0.5841` (`1.77%`) | `21.70` | `41.142` | `17.360` | `15.554` (`47.3%`) | `2.870e-3` | `0.288670` | `False` |
+| **128** | `17,154` | `800` | `33.4872` | `32.77–36.07` | `1.2044` (`3.60%`) | `22.40` | `41.859` | `17.920` | `15.567` (`46.5%`) | `3.405e-3` | `0.018675` | `False` |
+| **256** | `67,074` | `800` | `35.3045` | `34.68–36.33` | `0.7072` (`2.00%`) | `24.40` | `44.131` | `19.520` | `15.785` (`44.7%`) | `3.421e-3` | `0.014486` | `False` |
+
+### Part 2 — Adaptive `Dopri5` (`rtol = 1e-5`, `atol = 1e-7`)
+
+| Width | Params | NFE | Median ms | Min–Max ms | IQR ms (`%`) | `T_f` µs | µs/NFE | `T_net` est ms | Residual est ms (`%`) | Num Rel-L2 | Phys Rel-L2 | Flag |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
+| **64** | `4,482` | `650` | `56.7320` | `55.36–67.52` | `2.0376` (`3.59%`) | `21.70` | `87.280` | `14.105` | `42.627` (`75.1%`) | `1.186e-4` | `0.289117` | `False` |
+| **128** | `17,154` | `680` | `60.3558` | `58.65–62.70` | `1.8174` (`3.01%`) | `22.40` | `88.759` | `15.232` | `45.124` (`74.8%`) | `7.270e-5` | `0.018084` | `False` |
+| **256** | `67,074` | `680` | `62.2970` | `60.65–66.62` | `1.4607` (`2.34%`) | `24.40` | `91.613` | `16.592` | `45.705` (`73.4%`) | `1.367e-4` | `0.013824` | `False` |
+
+### Paired Round-by-Round Runtime Differences (`15` Interleaved Rounds)
+
+*Descriptive paired differences from one trained seed (`42`). Repeated solves measure host timing variability only — NOT 90 independent trained models.*
+
+| Paired Comparison | Median Diff (ms) | IQR (ms) | Min to Max (ms) | Positive Rounds |
+|---|---:|---:|---:|---:|
+| `RK4 W256 − W64` (both `800` NFE) | **`+2.3699`** | `0.4403` | `−0.0574` to `+3.3937` | `14 / 15` |
+| `RK4 W128 − W64` (both `800` NFE) | `+0.6459` | `0.9780` | `−0.7717` to `+2.4711` | `13 / 15` |
+| `RK4 W256 − W128` (both `800` NFE) | `+1.5579` | `1.1465` | `−0.6560` to `+3.1636` | `14 / 15` |
+| `Dopri5 W256 − W128` (both `680` NFE) | **`+2.2585`** | `0.9882` | `−1.4098` to `+6.0160` | `14 / 15` |
+| `W64 Dopri5 − RK4` | **`+23.8071`** | `1.4131` | `+20.7628` to `+34.8901` | `15 / 15` |
+| `W128 Dopri5 − RK4` | **`+27.0761`** | `1.6895` | `+23.4884` to `+29.1982` | `15 / 15` |
+| `W256 Dopri5 − RK4` | **`+26.6484`** | `1.3263` | `+25.5714` to `+31.0737` | `15 / 15` |
+
+### Key Pilot Observations (Direct Measurements vs. Derived Estimates vs. Hypotheses)
+- **A. Identical `RK4` NFE (`800`) → `+7.3%` runtime *(Direct measurement)*:** `W64` (`32.91 ms`) → `W256` (`35.30 ms`), `+7.26%`.
+- **B. Identical `Dopri5` NFE (`680`) → `+3.2%` runtime *(Direct measurement)*:** `W128` (`60.36 ms`) → `W256` (`62.30 ms`), `+3.22%` (paired median `+2.26 ms`).
+- **C. `14.97×` params vs. `+12.4%` `T_f` *(Direct measurement)*:** Parameter count grew `4,482 → 67,074` (`14.97×`), while isolated `T_f` grew only `21.70 → 24.40 µs` (`1.124×`, `+12.44%`). *(Unverified hypothesis: fixed Python/PyTorch dispatch likely dominates small single-sample CPU MLPs; not profiled at the microarchitectural level.)*
+- **D. Cross-solver NFE vs. runtime inversion *(Direct measurement)*:** At all three widths, `Dopri5` used **fewer NFE** (`650–680`) than `RK4` (`800`) yet took **longer** (`56.73–62.30 ms` vs. `32.91–35.30 ms`, `15/15` rounds). Do **not** conclude `RK4` is universally better — numerical accuracies differ (`num_rel_l2`: `~3e-3` vs `~1e-4`).
+- **E. `NFE × T_f` also misses the cross-solver ranking *(Derived estimate)*:** At every width, `RK4` had higher `T_net` (`17.36–19.52 ms`) than `Dopri5` (`14.11–16.59 ms`), yet `RK4` had lower `T_total`.
+- **F. Residual fractions *(Derived estimate — NOT directly measured solver CPU time)*:** `44.7%–47.3%` for `RK4` and `73.4%–75.1%` for `Dopri5`.
+
+### Primary Pilot Benchmark Plots (How to Read Each Graph)
+
+![Width vs runtime for RK4 and Dopri5](../../figures/exp3a_bench/width_vs_runtime.png)
+*Axes:* hidden width `W` (x) vs. median CPU runtime in ms ± IQR/2 (y). *Observation:* both curves rise gently from `W64` to `W256`; `Dopri5` sits well above `RK4` at every width.
+
+![Width vs NFE for RK4 and Dopri5](../../figures/exp3a_bench/width_vs_nfe.png)
+*Axes:* hidden width `W` (x) vs. median NFE (y). *Observation:* `RK4` is flat at `800`; `Dopri5` steps from `650` (`W64`) to `680` (`W128`, `W256`).
+
+![Parameter count vs isolated forward latency](../../figures/exp3a_bench/params_vs_tf.png)
+*Axes:* parameter count (x) vs. isolated `T_f` in µs ± IQR/2 (y). *Observation:* `~15×` more parameters raised `T_f` by only `+12.4%`.
+
+![Estimated network time vs residual](../../figures/exp3a_bench/network_vs_residual.png)
+*Axes:* configuration (x) vs. stacked time in ms (y). Blue = estimated `NFE × T_f`; orange = estimated residual `T_total − NFE × T_f`. *Observation:* residual accounts for `~45–47%` (`RK4`) and `~73–75%` (`Dopri5`).
+
+![Runtime vs physical prediction error](../../figures/exp3a_bench/runtime_vs_phys_error.png)
+*Axes:* median runtime in ms (x) vs. full-horizon physical `Rel-L2` on log scale (y). *Observation:* on this single seed, `W128` and `W256` show much lower full-horizon error than `W64` with modest extra CPU time.
+
+![Raw timing distributions for all six configurations](../../figures/exp3a_bench/raw_timing_distributions.png)
+*Axes:* configuration (x) vs. individual solve times in ms (`n = 15` each). *Observation:* tight distributions across all six configurations (`0` high-variability flags).
+
+---
+
+## 8. Benchmark Groups & Measurement-Quality Rule
+
+- **Primary validated group (completed above):** `W64, W128, W256` (all passed `T1–T4`).
+- **Secondary diagnostic-only group (not yet run):** `W16, W32` (explicitly marked `FAILED_VALIDATION`; excluded from primary scientific comparisons and reported separately if timed).
 - **Measurement-quality rule:** Keep **all** raw timings; flag any configuration with **`IQR / median > 10%`** for investigation; preserve noisy sessions instead of deleting slow observations; document any repeated sessions explicitly.
 - **Watchdog limit:** The interleaved benchmark runner uses a **`120 s` full-session watchdog** (covering all configs' warm-ups and 15 randomized rounds inside one worker), distinct from the earlier **`30 s` per-configuration limit** used in Exp 1/2A. The queue is drained with a bounded timeout before `join()` to avoid multiprocessing pipe deadlocks.
 
 ---
 
-## 8. Limitations & Remaining Work
+## 9. Limitations & Remaining Work
 - Single training seed (`42`) — cannot measure training variance or claim statistically reliable width differences.
-- Non-stiff Lotka–Volterra only; single CPU environment; forward pass only.
-- **Next step:** Authorize timed pilot benchmarking (`Part 1` + `Part 2`), then decide on the 3-seed final study (`5 × 3`).
+- Non-stiff Lotka–Volterra only; single CPU environment; forward pass only; unmatched numerical error between `RK4` and `Dopri5`.
+- **Next step:** Authorize the **final 3-seed study (`5 × 3`)** (and/or optional `Exp 4A/4B` tolerance & matched-accuracy comparison).
 
 ---
 
-## 9. Direct Evidence Links
-- **Implementation:** [Training script](../../../experiments/stage1_exp3a_train.py) · [Benchmark runner](../../../experiments/stage1_exp3a_runner.py) · [Correctness tests](../../../tests/test_exp3a_correctness.py)
-- **Pilot evidence:** [Validation report](../../../experiments/logs/exp3a_pilot/training_validation_report.json) · [Failures](../../../experiments/logs/exp3a_pilot/failures.json) · [Diagnostics](../../../experiments/logs/exp3a_pilot/diagnostics.json) · [Dataset split](../../../experiments/logs/exp3a_pilot/dataset_split.pt)
+## 10. Direct Evidence Links
+- **Implementation:** [Training script](../../../experiments/stage1_exp3a_train.py) · [Benchmark runner](../../../experiments/stage1_exp3a_runner.py) · [Plot script](../../../experiments/exp3a_primary_bench_plots.py) · [Correctness tests](../../../tests/test_exp3a_correctness.py)
+- **Primary pilot benchmark evidence:** [Public JSON (90 raw obs)](../../../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results_public.json) · [CSV](../../../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results.csv)
+- **Pilot training evidence:** [Validation report](../../../experiments/logs/exp3a_pilot/training_validation_report.json) · [Failures](../../../experiments/logs/exp3a_pilot/failures.json) · [Diagnostics](../../../experiments/logs/exp3a_pilot/diagnostics.json) · [Dataset split](../../../experiments/logs/exp3a_pilot/dataset_split.pt)
 - **Epoch histories:** [W16](../../../experiments/logs/exp3a_pilot/lv_w16_s42_history.json) · [W32](../../../experiments/logs/exp3a_pilot/lv_w32_s42_history.json) · [W64](../../../experiments/logs/exp3a_pilot/lv_w64_s42_history.json) · [W128](../../../experiments/logs/exp3a_pilot/lv_w128_s42_history.json) · [W256](../../../experiments/logs/exp3a_pilot/lv_w256_s42_history.json)
 - **Pilot checkpoints:** `models/checkpoints/exp3a/pilot/lv_w{16,32,64,128,256}_s42.pt`
 - **Historical baseline & 3-session diag:** [Public JSON](../../../experiments/logs/exp3a_pilot/historical_baseline_public.json) · [CSV](../../../experiments/logs/exp3a_pilot/historical_baseline.csv) · [3-session diag](../../../experiments/logs/exp3a_pilot/historical_timing_diag_3sessions.json)
