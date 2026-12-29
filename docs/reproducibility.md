@@ -80,12 +80,12 @@ Current status: Exp 3A width scaling **FINAL MULTI-SEED COMPLETED**, Exp 4A tole
 
 ```sh
 python -B experiments/audit_exp4a.py
-python -B experiments/exp4a_plots.py
+python -B experiments/exp4a_plots.py --output-dir <empty_output_dir>
 python -B -m unittest -v tests/test_exp4a_correctness.py
 python -B experiments/stage1_exp4a_runner.py --precision float64 --system both --dry-run
 ```
 
-`audit_exp4a.py` uses only the Python standard library to verify all `20` configs, `300` raw measured observations, `CSV/JSON` parity, checkpoint hashes, `DOP853` reference convergence, `LV float32 T3 NFE = 698`, and both `LV T1` blow-up diagnostics.
+`audit_exp4a.py` uses only the Python standard library to verify all `20` unique configs, `300` raw timing and `300` raw NFE observations, `NFE == 2 + 6 * (accepted + rejected)`, all shared `CSV/JSON` fields, all `12` sensitivity regressions, precision ratios, checkpoint hashes, `DOP853` reference convergence, `LV float32 T3 NFE = 698`, and both `LV T1` blow-up diagnostics. `exp4a_plots.py --output-dir` regenerates all `18` PNGs (`10` `float64` + `8` comparative) from public JSON without reading existing PNGs.
 
 ## Future authorized execution only
 

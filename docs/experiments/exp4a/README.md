@@ -29,7 +29,11 @@ Computers store decimal numbers with finite precision:
 - **`float32` (single precision):** ~7 decimal digits (`eps ≈ 1.19e-7`). Historical benchmarks used `float32` for network weights and states.
 - **`float64` (double precision):** ~15–16 decimal digits (`eps ≈ 2.22e-16`). Reducing roundoff is essential when testing strict tolerances like `T4 (1e-7/1e-9)` and `T5 (1e-9/1e-11)`.
 
-Inspecting installed `torchdiffeq 0.2.5` (`_impl/dopri5.py`) confirmed **mixed precision**: timelike objects (`t0`, `dt`, `y1_error`) default to **`float64`**, while state/network tensors (`y0`, `f0`, `y1`, `k`) keep `y0.dtype`. **We keep `float64` as the primary study and `float32` as a strictly separate sensitivity study.**
+Inspecting installed `torchdiffeq 0.2.5` (`_impl/dopri5.py` and `_impl/rk_common.py`) and verifying runtime tensor dtypes via a 1-step untimed check shows exact mixed-precision behavior:
+- **Under `float32`:** `y0`, `f0`, and `f1` (inside stage buffer `k`) are **`torch.float32`**; `t0` and `dt` are **`torch.float64`** (cast to `y0.abs().dtype` inside `_runge_kutta_step`); **`y1`, `y1_error` (state error estimate, *not* a timelike object), and `err_ratio` are promoted to `torch.float64`**.
+- **Under `float64`:** All of `y0`, `f0`, `t0`, `dt`, `y1`, `f1`, `y1_error`, and `err_ratio` are **`torch.float64`**.
+
+**We keep `float64` as the primary study and `float32` as a strictly separate sensitivity study.**
 
 ## 5. Research Hypotheses
 

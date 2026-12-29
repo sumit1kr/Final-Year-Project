@@ -81,6 +81,34 @@ class TestExp4ACorrectness(unittest.TestCase):
         rc = exp4a.main(["--dry-run", "--precision", "float64"])
         self.assertEqual(rc, 0)
 
+    def test_audit_exp4a_passes(self):
+        import experiments.audit_exp4a as audit4a
+        audit4a.main()
+
+    def test_dopri5_runtime_dtypes(self):
+        import torchdiffeq._impl.dopri5 as dp5
+        import torchdiffeq._impl.misc as misc
+        import torchdiffeq._impl.rk_common as rkc
+        y0_32 = torch.tensor([1.0, 0.5], dtype=torch.float32)
+        t0 = torch.tensor(0.0, dtype=torch.float64)
+        step = torch.tensor(0.01, dtype=torch.float64)
+        f_fn = lambda t, y, perturb=None: torch.stack([y[1], -y[0]])
+        f0_32 = f_fn(t0, y0_32)
+        y1, f1, y1_err, _ = rkc._runge_kutta_step(f_fn, y0_32, f0_32, t0, step, t0 + step, dp5._DORMAND_PRINCE_SHAMPINE_TABLEAU)
+        er = rkc._compute_error_ratio(y1_err, rtol=1e-5, atol=1e-7, y0=y0_32, y1=y1, norm=misc._rms_norm)
+        self.assertEqual(y0_32.dtype, torch.float32)
+        self.assertEqual(f1.dtype, torch.float32)
+        self.assertEqual(y1.dtype, torch.float64)
+        self.assertEqual(y1_err.dtype, torch.float64)
+        self.assertEqual(er.dtype, torch.float64)
+
+    def test_linear_ols_helper(self):
+        import experiments.audit_exp4a as audit4a
+        slope, intercept, r2 = audit4a.linear_ols([1.0, 2.0, 3.0], [3.0, 5.0, 7.0])
+        self.assertAlmostEqual(slope, 2.0)
+        self.assertAlmostEqual(intercept, 1.0)
+        self.assertAlmostEqual(r2, 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()
