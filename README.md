@@ -17,6 +17,8 @@ Imagine predicting how rabbit and fox populations change over time. A neural net
 
 We tried two solvers with the same trained network. One made **800 calls in 39.75 milliseconds**. The other made **698 calls in 80.03 milliseconds**. The one with more calls finished in about half the time.
 
+Even when both solvers met the **same maximum numerical-error requirement** in [Experiment 4B](docs/experiments/exp4b/README.md) (`LV B4`), **Dopri5** made **536 calls in 48.77 ms**, while **RK4 (cubic)** made **549 calls in 29.25 ms** (`1.667×` faster).
+
 [See the comparison](#10-results-and-observations) · [Follow a prediction step by step](docs/methods.md#one-prediction-step-by-step)
 
 ## 02. Problem statement

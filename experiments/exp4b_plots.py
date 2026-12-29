@@ -86,6 +86,10 @@ def main() -> int:
             p2a_dir / "analyze_and_plot_p2a.py",
             [
                 ('PLOTS_DIR = RUN_DIR / "plots"', f'PLOTS_DIR = Path({str(out_root / "exp4b_p2a")!r})'),
+                (
+                    '(RUN_DIR / "p2a_analysis_summary.json").write_text',
+                    '(Path(r"' + str(out_root / "exp4b_p2a") + '") / "_regenerated_summary_tmp.json").write_text',
+                ),
             ],
         ),
         (

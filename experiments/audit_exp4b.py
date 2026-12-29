@@ -321,9 +321,22 @@ def audit_p2a() -> tuple[int, int]:
     close(max(penalties), 19.96, 0.05, msg="P2A max penalty")
     close(statistics.mean(penalties), 4.55, 0.05, msg="P2A mean penalty all 9")
     close(statistics.mean([p for p in penalties if p > 0]), 13.64, 0.05, msg="P2A mean penalty inc 3")
+
+    # Verify saved Phase 2A pairwise & bootstrap summary consistency (27 pairs)
+    p2a_unc = json.loads((p2a_dir / "p2a_independent_audit_and_uncertainty.json").read_text(encoding="utf-8"))
+    assert len(p2a_unc["pairwise_comparisons"]) == 27
+    assert int(p2a_unc["bootstrap_seed"]) == 42 and int(p2a_unc["bootstrap_b"]) == 2000
+    assert int(p2a_unc["pairwise_inversions_raw"]) == invs
+    for pr in p2a_unc["pairwise_comparisons"]:
+        lo, hi = pr["bootstrap_95_ci_ms"]
+        assert lo <= hi and math.isfinite(lo) and math.isfinite(hi)
+        r1 = by_gs[(pr["group_id"], pr["s1"])]
+        r2 = by_gs[(pr["group_id"], pr["s2"])]
+        close(r2["runtime_ms_median"] - r1["runtime_ms_median"], pr["diff_of_medians_ms"], 1e-3, msg=f"P2A pair {pr['group_id']}")
+
     print(
         f"[P2A OK] 27 configs, {warmups} warmups, {measured} measured solves, 15 rounds, manifest={m_mode}, "
-        f"full_agree={full_agree}/9, fastest_ok={fastest_ok}/9, inv={invs}/27, max_pen={max(penalties):.2f}%."
+        f"full_agree={full_agree}/9, fastest_ok={fastest_ok}/9, inv={invs}/27, 27/27 bootstrap CIs checked, max_pen={max(penalties):.2f}%."
     )
     return warmups, measured
 
@@ -461,18 +474,75 @@ def audit_p2c(p2b_by_id: dict[str, dict], locked: dict) -> tuple[int, int]:
     close(statistics.mean([p for p in penalties if p > 0]), 20.78, 0.05, msg="P2C mean penalty inc 5")
     close(statistics.median(penalties), 2.69, 0.05, msg="P2C median penalty")
 
-    # Verify supplementary Policy A (min-NFE) vs Policy B (min-prelim-RT)
+    # Verify preliminary vs final timing separation (independent sessions)
+    p2b_meta = json.loads((LOGS / "p2b" / "exp4b_p2b_prelim_results.json").read_text(encoding="utf-8"))
+    assert p2b_meta["run_id"] != data["run_id"], "P2B and P2C must be distinct run_ids"
+    assert int(p2b_meta["order_seed"]) != int(data["order_seed"]), "P2B and P2C must use distinct order seeds"
+    assert int(p2b_meta["warmup_runs"]) == 10 and int(data["warmup_runs"]) == 20
+    assert int(p2b_meta["measured_runs"]) == 7 and int(data["measured_runs"]) == 15
+    for cid, r_final in rec_by_id.items():
+        r_prelim = p2b_by_id[cid]
+        assert r_final["raw_runtimes_ms"] != r_prelim["raw_runtimes_ms"]
+        close(r_final["prelim_median_ms"], r_prelim["prelim_runtime_ms_median"], 1e-4, msg=f"P2C prelim ref {cid}")
+
+    # Verify saved Phase 2C pairwise & bootstrap summary consistency (30 pairs)
+    assert len(summary["pairwise"]) == 30
+    assert int(summary["pairwise_inversions"]) == invs
+    for pr in summary["pairwise"]:
+        ci = pr.get("boot_ci_95_ms") or pr.get("bootstrap_95_ci_ms")
+        if ci is not None:
+            assert ci[0] <= ci[1] and math.isfinite(ci[0]) and math.isfinite(ci[1])
+
+    # Independently reconstruct Policy A (min-NFE) & Policy B (min-prelim-RT) from full eligible pool
+    p2b_all = list(p2b_by_id.values())
+    lv_b3_ties = 0
+    rec_agree = rec_a_fast = rec_b_fast = 0
+    for sk in ("lv", "fhn"):
+        for b_idx in range(5):
+            pool = [r for r in p2b_all if r["system_key"] == sk and any(int(e["budget_idx"]) == b_idx for e in r["eligible_budgets"])]
+            assert pool, f"Empty eligible pool for {sk} B{b_idx}"
+            # Frozen tie-breakers from supplementary_min_nfe_manifest.json
+            pol_a = min(pool, key=lambda r: (r["calib_total_nfe"], r["calib_num_rel_l2"], r["candidate_id"]))
+            pol_b = min(pool, key=lambda r: (r["prelim_runtime_ms_median"], r["calib_num_rel_l2"], r["candidate_id"]))
+            if sk == "lv" and b_idx == 3:
+                min_nfe = min(r["calib_total_nfe"] for r in pool)
+                lv_b3_ties = sum(1 for r in pool if r["calib_total_nfe"] == min_nfe)
+                assert lv_b3_ties > 1, f"Expected multiple LV B3 min-NFE candidates, got {lv_b3_ties}"
+                assert pol_a["candidate_id"] == "exp4b_lv_dopri5_rtol7.859119e-06_atol7.859119e-08"
+            saved_sel = supp["policy_selections"][sk][b_idx]
+            assert pol_a["candidate_id"] == saved_sel["policy_a_min_nfe"]["candidate_id"], f"Policy A mismatch {sk} B{b_idx}"
+            assert pol_b["candidate_id"] == saved_sel["policy_b_min_prelim_rt"]["candidate_id"], f"Policy B mismatch {sk} B{b_idx}"
+            if pol_a["candidate_id"] == pol_b["candidate_id"]:
+                rec_agree += 1
+            else:
+                fa = rec_by_id[pol_a["candidate_id"]]["runtime_ms_median"]
+                fb = rec_by_id[pol_b["candidate_id"]]["runtime_ms_median"]
+                if fa < fb:
+                    rec_a_fast += 1
+                elif fb < fa:
+                    rec_b_fast += 1
+
+    assert (rec_agree, rec_a_fast, rec_b_fast) == (4, 1, 5), f"Reconstructed policy mismatch: {(rec_agree, rec_a_fast, rec_b_fast)}"
+
+    # Verify saved summary labels match independent reconstruction
     pol_cmp = summary["policy_comparison"]
     assert len(pol_cmp) == 10
     agree = sum(1 for r in pol_cmp if r["agree"])
     a_fast = sum(1 for r in pol_cmp if not r["agree"] and r["a_minus_b_ms"] < 0)
     b_fast = sum(1 for r in pol_cmp if not r["agree"] and r["a_minus_b_ms"] > 0)
-    assert (agree, a_fast, b_fast) == (4, 1, 5), f"Unexpected policy counts: {(agree, a_fast, b_fast)}"
+    assert (agree, a_fast, b_fast) == (rec_agree, rec_a_fast, rec_b_fast)
+
+    # Verify frozen Phase 2C protocol lists predefined 1%, 2%, 5% thresholds
+    p2c_proto = json.loads((p2c_dir / "frozen_phase2c_analysis_protocol.json").read_text(encoding="utf-8"))
+    assert p2c_proto["practical_sensitivity_thresholds_pct"] == [1.0, 2.0, 5.0]
+    assert int(p2c_proto["phase2b_order_seed"]) == int(p2b_meta["order_seed"])
+    assert int(p2c_proto["phase2c_order_seed"]) == int(data["order_seed"])
 
     print(
         f"[P2C OK] 32 unique configs (30 primary + 2 supp), {warmups} warmups, {measured} measured solves, 15 rounds, "
         f"manifests=({m_orig_mode}, {m_supp_mode}), full_agree={full_agree}/10, fastest_ok={fastest_ok}/10, "
-        f"pf_win_agree={pf_win_agree}/10, inv={invs}/30, max_pen={max(penalties):.2f}%, policy=({agree},{a_fast},{b_fast})."
+        f"pf_win_agree={pf_win_agree}/10, inv={invs}/30, 30/30 pairs checked, max_pen={max(penalties):.2f}%, "
+        f"policy_reconstructed=({rec_agree},{rec_a_fast},{rec_b_fast}), LV_B3_minNFE_ties={lv_b3_ties}, P2B!=P2C_separation=OK."
     )
     return warmups, measured
 

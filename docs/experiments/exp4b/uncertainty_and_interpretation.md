@@ -4,13 +4,13 @@
 
 ---
 
-## 1. Measurement Uncertainty & Post-Hoc Thresholds
+## 1. Measurement Uncertainty & Practical Sensitivity Thresholds
 
 - **Bootstrap CIs are descriptive, not proof of equivalence:** Fixed-seed paired bootstrap 95% confidence intervals (`seed=42, B=2000`) quantify sampling uncertainty across the `15` paired interleaved rounds. A CI crossing zero indicates **uncertainty / insufficient precision to distinguish a tiny gap**, *not* proof that two solvers have identical runtime.
-- **Post-hoc equivalence thresholds (`1%`, `2%`, `5%`):**
-  - Method A (`11/27` raw inversions): `>1%: 9/27`, `>2%: 8/27`, `>5%: 6/27`.
-  - Method B (`9/30` raw inversions): `>1%: 9/30`, `>2%: 8/30`, `>5%: 7/30`.
-  These thresholds were applied **after** data collection as sensitivity checks and are **not** confirmatory hypothesis tests.
+- **Practical sensitivity thresholds (`1%`, `2%`, `5%`) — important distinction:**
+  - **Method A (`11/27` raw inversions):** `>1%: 9/27`, `>2%: 8/27`, `>5%: 6/27`. These thresholds were **post-hoc sensitivity analyses** applied *after* Phase 2A data collection.
+  - **Method B (`9/30` raw inversions):** `>1%: 9/30`, `>2%: 8/30`, `>5%: 7/30`. These thresholds were **predefined** in [`frozen_phase2c_analysis_protocol.json`](../../../experiments/logs/exp4b/p2c/frozen_phase2c_analysis_protocol.json) **after Phase 2B screening and before the Phase 2C final measurement session**.
+  - Neither set is a formal confirmatory equivalence hypothesis test.
 
 ---
 

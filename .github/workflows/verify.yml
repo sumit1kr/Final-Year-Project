@@ -35,5 +35,7 @@ jobs:
         run: python -B -m unittest -v tests/test_exp4b_correctness.py
       - name: Run Exp 4B Phase 2A regression tests
         run: python -B -m unittest -v tests/test_exp4b_phase2a.py
+      - name: Run Exp 4B Phase 2A read-only audit
+        run: python -B experiments/audit_exp4b_p2a.py
       - name: Run Exp 4B independent audit
         run: python -B experiments/audit_exp4b.py

@@ -1,6 +1,7 @@
 """Independent stdlib-only read-only audit for Experiment 4B Phase 2A (Method A).
 
-Verifies from saved Phase 2A evidence (runs/exp4b_phase2a/20261229T054940Z_exp4b_p2a/):
+Verifies from published public Phase 2A evidence
+(experiments/logs/exp4b/p2a/):
   - 27 locked configurations, 405 raw timing obs, 405 raw NFE obs, 15 complete rounds.
   - Full CSV/JSON parity, manifest SHA-256, checkpoint SHA-256s.
   - Medians, linear IQRs, high-variability flags, T_f stability, derived residuals.
@@ -9,9 +10,13 @@ Verifies from saved Phase 2A evidence (runs/exp4b_phase2a/20261229T054940Z_exp4b
   - Post-hoc practical-equivalence sensitivity at 1%, 2%, and 5% relative diff.
   - Explicitly distinguishes 3-solver ranking agreement (2/9), min-NFE fastest
     selection agreement (6/9), and pairwise inversions (11/27).
+
+By default this audit is strictly read-only and never overwrites published
+evidence. Pass --output-dir <dir> to write a regenerated JSON summary.
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -22,12 +27,24 @@ import statistics
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PATH = ROOT / "runs" / "exp4b_phase2a" / "locked_method_a_manifest.json"
-P2A_DIR = ROOT / "runs" / "exp4b_phase2a" / "20261229T054940Z_exp4b_p2a"
-OUT_JSON = P2A_DIR / "p2a_independent_audit_and_uncertainty.json"
+DEFAULT_P2A_DIR = ROOT / "experiments" / "logs" / "exp4b" / "p2a"
 
 BOOTSTRAP_SEED = 42
 BOOTSTRAP_B = 2000
+
+
+def sha256_manifest_flex(path: Path, expected: str) -> str:
+    """Verify exact SHA-256; tolerate CRLF<->LF only when raw bytes match either."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return "exact"
+    crlf = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    if hashlib.sha256(crlf).hexdigest() == expected:
+        return "crlf-normalized"
+    lf = raw.replace(b"\r\n", b"\n")
+    if hashlib.sha256(lf).hexdigest() == expected:
+        return "lf-normalized"
+    raise AssertionError(f"Manifest SHA-256 mismatch for {path.name}")
 
 
 def sha256_file(path: Path) -> str:
@@ -65,16 +82,23 @@ def paired_bootstrap_ci(diffs: list[float], seed: int = BOOTSTRAP_SEED, b: int =
 
 
 def main() -> int:
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    data = json.loads((P2A_DIR / "exp4b_p2a_results.json").read_text(encoding="utf-8"))
-    csv_rows = list(csv.DictReader((P2A_DIR / "exp4b_p2a_results.csv").read_text(encoding="utf-8").splitlines()))
+    ap = argparse.ArgumentParser(description="Read-only independent audit for Exp 4B Phase 2A (Method A).")
+    ap.add_argument("--evidence-dir", type=Path, default=DEFAULT_P2A_DIR, help="Directory with published P2A JSON/CSV.")
+    ap.add_argument("--output-dir", type=Path, default=None, help="Optional directory to write regenerated summary JSON.")
+    args = ap.parse_args()
+
+    p2a_dir = args.evidence_dir.resolve()
+    manifest_path = p2a_dir / "locked_method_a_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    data = json.loads((p2a_dir / "exp4b_p2a_results.json").read_text(encoding="utf-8"))
+    csv_rows = list(csv.DictReader((p2a_dir / "exp4b_p2a_results.csv").read_text(encoding="utf-8").splitlines()))
 
     # 1. Manifest hash & counts
-    msha = sha256_file(MANIFEST_PATH)
-    assert msha == data["manifest_sha256"], "Manifest SHA-256 mismatch"
+    m_mode = sha256_manifest_flex(manifest_path, data["manifest_sha256"])
     records = data["records"]
     exec_log = data["execution_log"]
     assert len(records) == 27 and len(csv_rows) == 27 and len(exec_log) == 405
+    assert manifest["config_count"] == 27
 
     # 2. Complete 15 interleaved rounds
     rounds: dict[int, list[str]] = {}
@@ -190,29 +214,34 @@ def main() -> int:
 
     assert inversions == 11
     print(f"\n[AUDIT SUMMARY]")
-    print(f"  27 configs, 405 raw RT + 405 raw NFE obs, 15 rounds, CSV/JSON parity OK, manifest SHA OK.")
+    print(f"  27 configs, 405 raw RT + 405 raw NFE obs, 15 rounds, CSV/JSON parity OK, manifest={m_mode}.")
     print(f"  Complete 3-solver ranking agreements: {full_agree}/9 (disagreements: {9-full_agree}/9)")
     print(f"  Min-NFE fastest-solver selections correct: {fastest_correct}/9 (incorrect: {9-fastest_correct}/9)")
     print(f"  Pairwise inversions (raw): {inversions}/27")
     print(f"  Post-hoc practical-equivalence inversions (>1%/>2%/>5%): {equiv_inversions}")
     print(f"  Penalties: max={max(penalties):.2f}%, mean_all9={statistics.mean(penalties):.2f}%, mean_inc3={statistics.mean(incorrect_penalties):.2f}%, med={statistics.median(penalties):.2f}%")
 
-    OUT_JSON.write_text(json.dumps({
-        "bootstrap_seed": BOOTSTRAP_SEED,
-        "bootstrap_b": BOOTSTRAP_B,
-        "full_3solver_agreements": full_agree,
-        "full_3solver_disagreements": 9 - full_agree,
-        "min_nfe_fastest_correct": fastest_correct,
-        "min_nfe_fastest_incorrect": 9 - fastest_correct,
-        "pairwise_inversions_raw": inversions,
-        "posthoc_equiv_inversions": equiv_inversions,
-        "penalties_pct": penalties,
-        "max_penalty_pct": max(penalties),
-        "mean_penalty_all9_pct": statistics.mean(penalties),
-        "mean_penalty_incorrect3_pct": statistics.mean(incorrect_penalties),
-        "median_penalty_pct": statistics.median(penalties),
-        "pairwise_comparisons": pairwise_out,
-    }, indent=2) + "\n", encoding="utf-8")
+    if args.output_dir is not None:
+        out_dir = args.output_dir.resolve()
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_json = out_dir / "p2a_independent_audit_and_uncertainty.json"
+        out_json.write_text(json.dumps({
+            "bootstrap_seed": BOOTSTRAP_SEED,
+            "bootstrap_b": BOOTSTRAP_B,
+            "full_3solver_agreements": full_agree,
+            "full_3solver_disagreements": 9 - full_agree,
+            "min_nfe_fastest_correct": fastest_correct,
+            "min_nfe_fastest_incorrect": 9 - fastest_correct,
+            "pairwise_inversions_raw": inversions,
+            "posthoc_equiv_inversions": equiv_inversions,
+            "penalties_pct": penalties,
+            "max_penalty_pct": max(penalties),
+            "mean_penalty_all9_pct": statistics.mean(penalties),
+            "mean_penalty_incorrect3_pct": statistics.mean(incorrect_penalties),
+            "median_penalty_pct": statistics.median(penalties),
+            "pairwise_comparisons": pairwise_out,
+        }, indent=2) + "\n", encoding="utf-8")
+        print(f"  Wrote summary JSON to {out_json}")
     print("Exp 4B Phase 2A independent audit PASSED.")
     return 0
 
