@@ -47,7 +47,7 @@ We chose [five key references](literature/README.md#why-these-five) to guide our
 
 We expected that more calls would take more time **within the same setup**, but each solver might have a different time cost per call.
 
-We tested this by changing the workload first (1A–1C), the solver second (2A), and network width in the completed [Experiment 3A final multi-seed study](docs/experiments/exp3a/README.md) (`15` trained models, `11` validated, `330` measured solves). Depth scaling (Exp 3B) and tolerance/matched-accuracy studies (Exp 4) remain pending.
+We tested this by changing the workload first (1A–1C), the solver second (2A), network width in [Experiment 3A](docs/experiments/exp3a/README.md), and numerical tolerance & precision in [Experiment 4A](docs/experiments/exp4a/README.md) (`float64` primary + separate `float32` sensitivity, `20` configs, `300` measured solves). Matched-accuracy solver comparison (Exp 4B) and depth scaling (Exp 3B) remain pending.
 
 [Research plan and scope](docs/research/approved_scope.md)
 
@@ -104,7 +104,8 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [1A and 1B](docs/experiments/exp1/README.md) | Asked Dopri5 to simulate longer periods for LV and FHN. It chose its own step sizes. | Calls and time rose together. Would they still track each other if we chose the steps ourselves? |
 | [1C](docs/experiments/exp1/README.md) | Used RK4 with 25 to 800 steps over the same time interval. | Each extra call added less time on average. We wanted to compare solvers on the same task. |
 | [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
-| [3A · width scaling done](docs/experiments/exp3a/README.md) | `5 × 3` fresh LV models (`11` validated, `22` configs, `330` solves): `+6.73%` RK4 runtime at fixed `800` NFE (`W64→W256`), `11/11` Dopri5/RK4 inversions (`1.66×–1.80×`). | **Final multi-seed width study completed.** Exp 3B (depth) & Exp 4 pending. |
+| [3A · width scaling done](docs/experiments/exp3a/README.md) | `5 × 3` fresh LV models (`11` validated, `22` configs, `330` solves): `+6.73%` RK4 runtime at fixed `800` NFE (`W64→W256`), `11/11` Dopri5/RK4 inversions (`1.66×–1.80×`). | **Final multi-seed width study completed.** Exp 3B (depth) planned. |
+| [4A · tolerance done](docs/experiments/exp4a/README.md) | `Dopri5` `T1–T5` on LV & FHN (`float64` primary + separate `float32`, `300` solves): `R² > 0.9997` within precision, `LV T1` blow-up, `float32 T5` `2.1×–3.9×` slower with `613×–1,171×` worse error. | **Exp 4A completed.** Exp 4B (matched accuracy) pending. |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
@@ -140,7 +141,8 @@ We also used one CPU setup. In the longer simulations we asked for more output p
 - **Experiment 3A width scaling:** **`FINAL MULTI-SEED STUDY COMPLETED`** (`15` fresh models trained, `11` validated, `22` configs, `330` interleaved solves, `0` high-variability flags; pilot `seed = 42` reproduced bit-for-bit).
 - **Experiment 3B depth scaling:** **`PLANNED / NOT EXECUTED`**.
 - **Failed-model diagnostic benchmarking (`W16 / W32 s42`):** **`OPTIONAL / NOT EXECUTED`**.
-- **Experiment 4 (tolerance & matched-accuracy comparison):** **`PENDING`**.
+- **Experiment 4A (tolerance & precision sensitivity):** **`COMPLETED & AUDITED`** (`float64` primary + separate `float32` sensitivity, `20` configs, `300` measured solves, `0` high-variability flags).
+- **Experiment 4B (matched-accuracy solver comparison):** **`PENDING`**.
 
 [Current progress](docs/STATUS.md) · [Experiment 3A results](docs/experiments/exp3a/README.md) · [Width study protocol](docs/experiments/phase1_exp3_model_complexity_protocol.md)
 

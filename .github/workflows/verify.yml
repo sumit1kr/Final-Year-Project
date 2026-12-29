@@ -2,7 +2,7 @@ name: Verify evidence and regression tests
 
 on:
   push:
-    branches: [main, "phase0/**", "exp3a/**"]
+    branches: [main, "phase0/**", "exp3a/**", "exp4a/**"]
   pull_request:
     branches: [main]
 
@@ -27,3 +27,7 @@ jobs:
         run: python -B -m unittest -v tests/test_exp3a_correctness.py
       - name: Run Exp 3A final independent audit
         run: python -B experiments/audit_exp3a_final.py
+      - name: Run Exp 4A correctness regression tests
+        run: python -B -m unittest -v tests/test_exp4a_correctness.py
+      - name: Run Exp 4A independent audit
+        run: python -B experiments/audit_exp4a.py

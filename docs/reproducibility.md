@@ -72,7 +72,20 @@ python -B experiments/stage1_exp3a_runner.py --mode final --group primary --repo
 python -B experiments/stage1_exp3a_runner.py --mode pilot --group diagnostic --execute-exp3a
 ```
 
-Current status: Exp 3A width scaling **FINAL MULTI-SEED COMPLETED** (`15` trained, `11` validated, `330` solves), Exp 3B depth scaling **PLANNED / NOT EXECUTED**, `W16/W32` diagnostic benchmarking **OPTIONAL / NOT EXECUTED**, Experiment 4 **PENDING**.
+Current status: Exp 3A width scaling **FINAL MULTI-SEED COMPLETED**, Exp 4A tolerance & precision sensitivity **COMPLETED (`float64` primary + separate `float32`)**, Exp 4B matched-accuracy **PENDING**, Exp 3B depth scaling **PLANNED / NOT EXECUTED**, `W16/W32` diagnostic benchmarking **OPTIONAL / NOT EXECUTED**.
+
+## Experiment 4A (COMPLETED & AUDITED)
+
+### Read-only audit & plots (no benchmarking executed)
+
+```sh
+python -B experiments/audit_exp4a.py
+python -B experiments/exp4a_plots.py
+python -B -m unittest -v tests/test_exp4a_correctness.py
+python -B experiments/stage1_exp4a_runner.py --precision float64 --system both --dry-run
+```
+
+`audit_exp4a.py` uses only the Python standard library to verify all `20` configs, `300` raw measured observations, `CSV/JSON` parity, checkpoint hashes, `DOP853` reference convergence, `LV float32 T3 NFE = 698`, and both `LV T1` blow-up diagnostics.
 
 ## Future authorized execution only
 
