@@ -4,7 +4,7 @@
 
 **Status:** **`COMPLETED — INDEPENDENTLY AUDITED`** (`experiments/audit_exp4a.py`).  
 **Primary study:** `float64` (`10` configs, `150` measured solves, `0` flags) · **Separate sensitivity study:** `float32` (`10` configs, `150` measured solves, `0` flags).  
-*Scope note:* **Experiment 4B (matched-accuracy solver comparison)** has **NOT** started yet.
+*Scope note:* **Experiment 4B (matched-accuracy solver comparison)** is **`COMPLETED & MERGED`** ([Exp 4B](../exp4b/README.md), PR #10).
 
 ---
 
@@ -113,7 +113,7 @@ Experiment 4A supports NFE as a useful **within-configuration** runtime proxy (`
 
 ## 18. Why Experiment 4B Is Needed Next
 
-Now that we know the feasible `Dopri5` numerical accuracy spectrum (`~1e-9` to `~9e-2` on stable runs), **Experiment 4B** (not yet started) can compare `RK4`, `Dopri5`, and `Dopri8` at **matched achieved numerical accuracy** rather than arbitrary fixed step sizes or tolerances.
+Now that we know the feasible `Dopri5` numerical accuracy spectrum (`~1e-9` to `~9e-2` on stable runs), [Experiment 4B](../exp4b/README.md) (completed and merged in PR #10) subsequently compared `RK4`, `Dopri5`, and `Dopri8` at **matched achieved numerical accuracy** (`Method A`) and **common error budgets** (`Method B`).
 
 ## 19. Reproduction Instructions
 

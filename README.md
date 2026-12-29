@@ -49,7 +49,7 @@ We chose [five key references](literature/README.md#why-these-five) to guide our
 
 We expected that more calls would take more time **within the same setup**, but each solver might have a different time cost per call.
 
-We tested this by changing the workload first (1A–1C), the solver second (2A), network width in [Experiment 3A](docs/experiments/exp3a/README.md), numerical tolerance & precision in [Experiment 4A](docs/experiments/exp4a/README.md) (`float64` primary + separate `float32`, `300` solves), and matched-accuracy solver comparison in [Experiment 4B](docs/experiments/exp4b/README.md) (`Method A`: `2/9` full agreement, `11/27` inversions; `Method B`: `5/10` full agreement, `9/30` inversions). Depth scaling (Exp 3B) and stiffness studies (Exp 5/6) remain pending.
+We tested this by changing the workload first (1A–1C), the solver second (2A), network width in [Experiment 3A](docs/experiments/exp3a/README.md), numerical tolerance and precision in [Experiment 4A](docs/experiments/exp4a/README.md), and matched-accuracy solver comparison in [Experiment 4B](docs/experiments/exp4b/README.md). Depth scaling (Exp 3B) and stiffness studies (Exp 5/6) are planned next.
 
 [Research plan and scope](docs/research/approved_scope.md)
 
@@ -57,7 +57,7 @@ We tested this by changing the workload first (1A–1C), the solver second (2A),
 
 For each test, we recorded the number of calls and the time the CPU took to finish the simulation. We excluded the time spent training the network.
 
-After 20 warm-up runs, we timed 15 runs per setting. Sorting these times and taking the middle one gives the **median**. One unusually slow run has little effect on it.
+After 20 warm-up runs, we timed 15 runs per setting. Sorting these times and taking the middle one gives the **median**. One unusually slow run has little effect on it. *(In [Experiment 4B](docs/experiments/exp4b/README.md), the larger preliminary screening step used 10 warm-ups and 7 measured solves per candidate; both main comparison runs used 20 warm-ups and 15 measured solves.)*
 
 ![Workflow from the research question through model training and timing to the completed network width study](docs/figures/D01.png)
 
@@ -108,7 +108,7 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
 | [3A · width scaling done](docs/experiments/exp3a/README.md) | `5 × 3` fresh LV models (`11` validated, `22` configs, `330` solves): `+6.73%` RK4 runtime at fixed `800` NFE (`W64→W256`), `11/11` Dopri5/RK4 inversions (`1.66×–1.80×`). | **Final multi-seed width study completed.** Exp 3B (depth) planned. |
 | [4A · tolerance done](docs/experiments/exp4a/README.md) | `Dopri5` `T1–T5` on LV & FHN (`float64` primary + separate `float32`, `300` solves): `R² > 0.9997` within precision, `LV T1` blow-up, `float32 T5` `2.1×–3.9×` slower with `613×–1,171×` worse error. | **Exp 4A completed.** |
-| [4B · matched accuracy done](docs/experiments/exp4b/README.md) | `RK4` (cubic), `Dopri5`, `Dopri8` in `float64` (`135` calib; `3,850` timed-study solves): **Method A** `2/9` full agreement (`11/27` inversions, max `+19.96%`); **Method B** `5/10` (`9/30` inversions, max `+66.73%`). | **Exp 4B completed & audited.** Next: Exp 3B / Exp 5–6. |
+| [4B · matched accuracy done](docs/experiments/exp4b/README.md) | `RK4` (cubic), `Dopri5`, `Dopri8` in `float64` (`135` calibration configs; `2,230` warm-ups + `1,620` recorded measured solves): **Method A** `2/9` full agreement (`11/27` inversions); **Method B** `5/10` (`9/30` inversions). | **Exp 4B completed & merged (PR #10).** Next: Exp 3B / Exp 5–6. |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
@@ -129,24 +129,34 @@ Read each plot from left to right. Moving right means more calls. Moving up mean
 
 RK4 made 102 more calls and still finished sooner. Its 200 steps each required four calls. The total time includes everything the solver did between calls, so counting calls alone misses part of the work.
 
-[All seven solvers](docs/experiments/exp2a.md) · [Exp 3A final multi-seed](docs/experiments/exp3a/README.md) · [Evidence inventory](docs/EVIDENCE_INDEX.md)
+### Consolidated findings at a glance
+
+| Experiment | Central question | Main observation | Evidence |
+|---|---|---|---|
+| **1A–1C** | Does time rise with call count in one fixed setup? | Yes — very closely (straight-line fit above 0.994 in all three series). | [1A–1C](docs/experiments/exp1/README.md) |
+| **2A** | Does call count stay reliable when changing solvers? | No — cost per call varied strongly, and `RK4` beat `Dopri5` despite more calls. | [2A](docs/experiments/exp2a.md) |
+| **3A** | Does a wider network take longer at the same call count? | Yes — runtime rose with width even when call count was locked at 800. | [3A](docs/experiments/exp3a/README.md) |
+| **4A** | How do accuracy tolerance and number precision affect cost? | Tighter tolerances raised calls and time; single precision lost accuracy and speed at strict settings. | [4A](docs/experiments/exp4a/README.md) |
+| **4B · Method A** | When solvers hit similar error, does fewer calls mean faster? | No — full ranking disagreed in 7 of 9 groups (`2/9` agreed; `11/27` pairwise inversions). | [4B Method A](docs/experiments/exp4b/method_a.md) |
+| **4B · Method B** | Under one maximum error limit, is the lowest-call solver fastest? | No — full ranking disagreed in 5 of 10 budgets (`5/10` agreed; worst penalty `+66.73%`). | [4B Method B](docs/experiments/exp4b/method_b.md) |
+
+[All seven solvers](docs/experiments/exp2a.md) · [Exp 3A final multi-seed](docs/experiments/exp3a/README.md) · [Exp 4A](docs/experiments/exp4a/README.md) · [Exp 4B](docs/experiments/exp4b/README.md) · [Evidence inventory](docs/EVIDENCE_INDEX.md)
 
 ## 11. Limitations and corrections
 
-A faster answer can also be less accurate. The solvers used different settings, and the original Experiment 2A report lists errors that disagree with the saved data. We can compare the recorded times, but we cannot say which solver is fastest at a required accuracy.
+A faster answer can also be less accurate. In **Experiment 2A**, the solvers were not matched for achieved accuracy, and the original report listed errors that disagreed with the saved data. **[Experiment 4B](docs/experiments/exp4b/README.md)** subsequently addressed that accuracy gap within the tested `float64` configurations (`RK4` cubic, `Dopri5`, and `Dopri8` on LV and FHN), confirming that lower call count still did not reliably mean faster CPU runtime.
 
-We also used one CPU setup. In the longer simulations we asked for more output points, which added work.
+Remaining limitations stay open: all completed runs used one CPU machine, two non-stiff 2D systems, and one solver library (`torchdiffeq 0.2.5`). Longer simulations also requested more output points, which added work, and `T_net`/`T_res` breakdowns are derived estimates rather than direct internal profiler timings.
 
 [Check the discrepancies and their impact](docs/CORRECTIONS.md)
 
 ## 12. Current progress and future work
 
-- **Experiment 3A width scaling:** **`FINAL MULTI-SEED STUDY COMPLETED`** (`15` fresh models trained, `11` validated, `22` configs, `330` interleaved solves, `0` high-variability flags; pilot `seed = 42` reproduced bit-for-bit).
-- **Experiment 3B depth scaling:** **`PLANNED / NOT EXECUTED`**.
-- **Failed-model diagnostic benchmarking (`W16 / W32 s42`):** **`OPTIONAL / NOT EXECUTED`**.
-- **Experiment 4A (tolerance & precision sensitivity):** **`COMPLETED & AUDITED`** (`float64` primary + separate `float32` sensitivity, `20` configs, `300` measured solves, `0` high-variability flags).
-- **Experiment 4B (matched-accuracy solver comparison):** **`COMPLETED & INDEPENDENTLY AUDITED`** (`135` separate calibration configs; `2,230` warmups + `1,620` measured = `3,850` total timed-study solves; `0` high-variability flags; **Method A** `2/9` full agreement / `11/27` inversions; **Method B** `5/10` / `9/30` inversions).
-- **Next roadmap:** **Exp 3B** (depth scaling), **Exp 5A/5B** (Van der Pol stiffness), **Exp 6A/6B** (Robertson stress test), and optional `W16/W32` diagnostic benchmarking.
+- **Experiments 1A–1C & 2A (baselines & solver algorithms):** **`COMPLETED & MERGED`** (`33` configs, `495` recorded measured solves; see [COR-005](docs/CORRECTIONS.md)).
+- **Experiment 3A width scaling:** **`COMPLETED & MERGED`** (PR #8; `15` fresh models trained, `11` validated, `22` configs, `330` recorded measured solves, `0` flags).
+- **Experiment 4A tolerance & precision sensitivity:** **`COMPLETED & MERGED`** (PR #9; `float64` primary + separate `float32` sensitivity, `20` configs, `300` recorded measured solves, `0` flags).
+- **Experiment 4B matched-accuracy solver comparison:** **`COMPLETED & MERGED`** (PR #10; `135` separate calibration configs; `2,230` warm-up solves + `1,620` recorded measured solves = `3,850` total benchmark executions including warm-ups; `0` flags).
+- **Next roadmap:** **Exp 3B** (depth scaling — planned, not started), **Exp 5A/5B** (Van der Pol stiffness), **Exp 6A/6B** (Robertson stress test), and optional `W16/W32` diagnostic benchmarking.
 
 [Current progress](docs/STATUS.md) · [Experiment 3A results](docs/experiments/exp3a/README.md) · [Width study protocol](docs/experiments/phase1_exp3_model_complexity_protocol.md)
 

@@ -3,7 +3,7 @@
 [Experiment index](../README.md) · [Home](../../../README.md) · [Previous · 2A](../exp2a.md) · [Protocol](../phase1_exp3_model_complexity_protocol.md) · [Pilot details](pilot.md) · [Final multi-seed results](final.md)
 
 **Status:** **`EXP 3A WIDTH SCALING: FINAL MULTI-SEED STUDY COMPLETED`** (`15` fresh models trained, `11` validated, `22` benchmark configs, `330` measured solves, `0` high-variability flags).  
-*Scope note:* **Exp 3B (depth scaling):** `PLANNED / NOT EXECUTED` · **Failed-model diagnostic benchmarking (`W16/W32 s42`):** `OPTIONAL / NOT EXECUTED` · **Exp 4 (tolerance & matched accuracy):** `PENDING`.
+*Scope note:* **Exp 3B (depth scaling):** `PLANNED / NOT EXECUTED` · **Failed-model diagnostic benchmarking (`W16/W32 s42`):** `OPTIONAL / NOT EXECUTED` · **Exp 4A & 4B (tolerance & matched accuracy):** `COMPLETED & MERGED` ([Exp 4A](../exp4a/README.md), PR #9 · [Exp 4B](../exp4b/README.md), PR #10).
 
 ---
 
@@ -96,7 +96,7 @@ Learned weights between pilot and final `seed = 42` checkpoints are **bit-for-bi
 
 ## 19. Connection to Experiment 4
 
-In the tested Lotka–Volterra single-CPU configurations, Experiment 3A provides empirical evidence that NFE alone misses both **solver-specific work** and **model-size cost**. Next, **Experiment 4** (pending) will sweep adaptive tolerances (`4A`) and compare solvers at **matched numerical accuracy** (`4B`) to test whether lower NFE is faster when accuracy is held equal. **Experiment 3B (depth scaling)** remains planned separately.
+In the tested Lotka–Volterra single-CPU configurations, Experiment 3A provides empirical evidence that NFE alone misses both **solver-specific work** and **model-size cost**. Following this study, [Experiment 4A](../exp4a/README.md) (PR #9) swept adaptive tolerances across `float64` and `float32`, and [Experiment 4B](../exp4b/README.md) (PR #10) compared `RK4`, `Dopri5`, and `Dopri8` at matched numerical accuracy. **Experiment 3B (depth scaling)** remains planned separately.
 
 ## 20. Evidence & Reproduction Links
 

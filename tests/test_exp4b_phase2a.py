@@ -11,14 +11,13 @@ if str(ROOT_DIR) not in sys.path:
 import experiments.stage1_exp4b_bench as bench
 import experiments.stage1_exp4b_calibrate as p1
 
-MANIFEST_PATH = ROOT_DIR / "runs" / "exp4b_phase2a" / "locked_method_a_manifest.json"
-BFIX_PATH = ROOT_DIR / "runs" / "exp4b_phase2a" / "method_b_endpoint_correction.json"
+MANIFEST_PATH = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2a" / "locked_method_a_manifest.json"
+BFIX_PATH = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2a" / "method_b_endpoint_correction.json"
 
 
 class TestExp4BPhase2A(unittest.TestCase):
     def test_locked_manifest_has_9_groups_27_configs(self):
-        if not MANIFEST_PATH.is_file():
-            self.skipTest("Local manifest not generated")
+        self.assertTrue(MANIFEST_PATH.is_file(), f"Missing published manifest: {MANIFEST_PATH}")
         m = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         self.assertEqual(m["group_count"], 9)
         self.assertEqual(m["config_count"], 27)
@@ -28,8 +27,7 @@ class TestExp4BPhase2A(unittest.TestCase):
         self.assertEqual(m["excluded_unmatched_groups"][0]["group_id"], "lv_T3")
 
     def test_method_b_endpoint_ulp_fix_restores_dopri8(self):
-        if not BFIX_PATH.is_file():
-            self.skipTest("Local Method B fix report not generated")
+        self.assertTrue(BFIX_PATH.is_file(), f"Missing published endpoint fix report: {BFIX_PATH}")
         rep = json.loads(BFIX_PATH.read_text(encoding="utf-8"))
         for skey in ("lv", "fhn"):
             self.assertEqual(rep[skey]["orig_b0_counts"]["dopri8"], 0)
@@ -38,8 +36,8 @@ class TestExp4BPhase2A(unittest.TestCase):
 
     def test_phase2a_guard_and_dry_run(self):
         self.assertEqual(bench.main(["--execute-phase2a"]), 2)
-        if MANIFEST_PATH.is_file():
-            self.assertEqual(bench.main(["--dry-run"]), 0)
+        self.assertTrue(MANIFEST_PATH.is_file(), f"Missing published manifest: {MANIFEST_PATH}")
+        self.assertEqual(bench.main(["--manifest", str(MANIFEST_PATH), "--dry-run"]), 0)
 
 
 if __name__ == "__main__":
