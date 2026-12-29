@@ -29,9 +29,16 @@ Computers store decimal numbers with finite precision:
 - **`float32` (single precision):** ~7 decimal digits (`eps ≈ 1.19e-7`). Historical benchmarks used `float32` for network weights and states.
 - **`float64` (double precision):** ~15–16 decimal digits (`eps ≈ 2.22e-16`). Reducing roundoff is essential when testing strict tolerances like `T4 (1e-7/1e-9)` and `T5 (1e-9/1e-11)`.
 
-Inspecting installed `torchdiffeq 0.2.5` (`_impl/dopri5.py` and `_impl/rk_common.py`) and verifying runtime tensor dtypes via a 1-step untimed check shows exact mixed-precision behavior:
-- **Under `float32`:** `y0`, `f0`, and `f1` (inside stage buffer `k`) are **`torch.float32`**; `t0` and `dt` are **`torch.float64`** (cast to `y0.abs().dtype` inside `_runge_kutta_step`); **`y1`, `y1_error` (state error estimate, *not* a timelike object), and `err_ratio` are promoted to `torch.float64`**.
-- **Under `float64`:** All of `y0`, `f0`, `t0`, `dt`, `y1`, `f1`, `y1_error`, and `err_ratio` are **`torch.float64`**.
+Inspecting installed `torchdiffeq==0.2.5` (`_impl/dopri5.py`, `_impl/rk_common.py`) and instrumenting the **actual `torchdiffeq.odeint(..., method="dopri5")` execution path** (where `RKAdaptiveStepsizeODESolver.__init__` converts tableau coefficients to `y0.dtype`) yields:
+
+| Tensor | `float32` Run | `float64` Run |
+|---|---|---|
+| `y0`, `f0`, `f1`, `k` | `torch.float32` | `torch.float64` |
+| `tableau` (`alpha`, `beta`, `c_sol`, `c_error`) | `torch.float32` | `torch.float64` |
+| `t0`, `dt` *(cast to `y0.abs().dtype` inside `_runge_kutta_step`)* | `torch.float64` | `torch.float64` |
+| `y1`, `y1_error`, `error_ratio`, returned `sol` | `torch.float32` | `torch.float64` |
+
+*(Correction note: an earlier direct-helper check passing the unconverted `_DORMAND_PRINCE_SHAMPINE_TABLEAU` artificially promoted `y1`, `y1_error`, and `error_ratio` to `float64`; actual `odeint` converts the tableau to `y0.dtype`, keeping all state/error-control tensors in `float32` during the `float32` study.)*
 
 **We keep `float64` as the primary study and `float32` as a strictly separate sensitivity study.**
 

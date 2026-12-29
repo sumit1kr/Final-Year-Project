@@ -86,21 +86,53 @@ class TestExp4ACorrectness(unittest.TestCase):
         audit4a.main()
 
     def test_dopri5_runtime_dtypes(self):
-        import torchdiffeq._impl.dopri5 as dp5
-        import torchdiffeq._impl.misc as misc
+        import torchdiffeq
         import torchdiffeq._impl.rk_common as rkc
-        y0_32 = torch.tensor([1.0, 0.5], dtype=torch.float32)
-        t0 = torch.tensor(0.0, dtype=torch.float64)
-        step = torch.tensor(0.01, dtype=torch.float64)
-        f_fn = lambda t, y, perturb=None: torch.stack([y[1], -y[0]])
-        f0_32 = f_fn(t0, y0_32)
-        y1, f1, y1_err, _ = rkc._runge_kutta_step(f_fn, y0_32, f0_32, t0, step, t0 + step, dp5._DORMAND_PRINCE_SHAMPINE_TABLEAU)
-        er = rkc._compute_error_ratio(y1_err, rtol=1e-5, atol=1e-7, y0=y0_32, y1=y1, norm=misc._rms_norm)
-        self.assertEqual(y0_32.dtype, torch.float32)
-        self.assertEqual(f1.dtype, torch.float32)
-        self.assertEqual(y1.dtype, torch.float64)
-        self.assertEqual(y1_err.dtype, torch.float64)
-        self.assertEqual(er.dtype, torch.float64)
+
+        orig_rk = rkc._runge_kutta_step
+        orig_err = rkc._compute_error_ratio
+
+        for expected_state_dtype in (torch.float32, torch.float64):
+            seen = {}
+
+            def wrap_rk(func, y0, f0, t0, step, t1, tableau):
+                y1, f1, y1_error, k = orig_rk(func, y0, f0, t0, step, t1, tableau)
+                if "rk" not in seen:
+                    seen["rk"] = {
+                        "y0": y0.dtype, "f0": f0.dtype, "t0": t0.dtype, "dt": step.dtype,
+                        "tableau_alpha0": tableau.alpha[0].dtype, "tableau_beta0": tableau.beta[0].dtype,
+                        "tableau_c_sol": tableau.c_sol.dtype, "tableau_c_error": tableau.c_error.dtype,
+                        "y1": y1.dtype, "f1": f1.dtype, "y1_error": y1_error.dtype, "k": k.dtype,
+                    }
+                return y1, f1, y1_error, k
+
+            def wrap_err(error_estimate, rtol, atol, y0, y1, norm):
+                er = orig_err(error_estimate, rtol, atol, y0, y1, norm)
+                if "err" not in seen:
+                    seen["err"] = {"error_estimate_in": error_estimate.dtype, "error_ratio": er.dtype}
+                return er
+
+            rkc._runge_kutta_step = wrap_rk
+            rkc._compute_error_ratio = wrap_err
+            try:
+                y0 = torch.tensor([1.0, 0.5], dtype=expected_state_dtype)
+                t_eval = torch.tensor([0.0, 0.1], dtype=expected_state_dtype)
+                sol = torchdiffeq.odeint(
+                    lambda t, y: torch.stack([y[1], -y[0]]), y0, t_eval,
+                    method="dopri5", rtol=1e-5, atol=1e-7,
+                )
+            finally:
+                rkc._runge_kutta_step = orig_rk
+                rkc._compute_error_ratio = orig_err
+
+            rk = seen["rk"]
+            for field in ("y0", "f0", "tableau_alpha0", "tableau_beta0", "tableau_c_sol", "tableau_c_error", "y1", "f1", "y1_error", "k"):
+                self.assertEqual(rk[field], expected_state_dtype, f"{expected_state_dtype}: {field}")
+            self.assertEqual(rk["t0"], torch.float64)
+            self.assertEqual(rk["dt"], torch.float64)
+            self.assertEqual(seen["err"]["error_estimate_in"], expected_state_dtype)
+            self.assertEqual(seen["err"]["error_ratio"], expected_state_dtype)
+            self.assertEqual(sol.dtype, expected_state_dtype)
 
     def test_linear_ols_helper(self):
         import experiments.audit_exp4a as audit4a
