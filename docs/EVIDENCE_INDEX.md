@@ -17,6 +17,7 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Historical `lv_h64.pt` baseline reproduced NFE & accuracy; 3 interleaved sessions tight (`IQR < 4.1%`) | Measurement | Initial bimodal run + 3-session follow-up preserved | [Runner](../experiments/stage1_exp3a_runner.py) · [Public JSON](../experiments/logs/exp3a_pilot/historical_baseline_public.json) · [CSV](../experiments/logs/exp3a_pilot/historical_baseline.csv) · [3-session diag](../experiments/logs/exp3a_pilot/historical_timing_diag_3sessions.json) |
 | Exp 3A primary pilot benchmarked `W64/128/256` (`6` configs, `90` solves, `0` flags); `14.97×` params → `+12.4%` `T_f` | Measurement & derived | Single seed (`42`); confirmed by final 3-seed study | [Pilot details](experiments/exp3a/pilot.md) · [Public JSON](../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results_public.json) · [CSV](../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results.csv) · [Audit](../experiments/audit_exp3a_primary.py) |
 | Exp 3A final multi-seed trained `15` models (`11` validated, `4` failed) & benchmarked `22` configs (`330` solves, `0` flags) | Measurement & derived | Independently audited; `11/11` solver inversions | [Final results](experiments/exp3a/final.md) · [Train logs](../experiments/logs/exp3a_final/train/) · [Bench JSON](../experiments/logs/exp3a_final/bench/exp3a_final_primary_results_public.json) · [Bench CSV](../experiments/logs/exp3a_final/bench/exp3a_final_primary_results.csv) · [Audit](../experiments/audit_exp3a_final.py) · [Checkpoints](../models/checkpoints/exp3a/final/) |
+| Exp 4A `float64` primary (`10` configs, `150` solves) & separate `float32` sensitivity (`10` configs, `150` solves) | Measurement & derived | Independently audited; `LV T1` blow-up & `float32 T5` degradation verified | [Exp 4A hub](experiments/exp4a/README.md) · [Results](experiments/exp4a/results.md) · [Logs](../experiments/logs/exp4a/) · [Audit](../experiments/audit_exp4a.py) · [Runner](../experiments/stage1_exp4a_runner.py) |
 
 ## Research inventory (separated, no double-counting)
 
@@ -27,6 +28,8 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Historical `lv_h64.pt` baseline diag | `1` (`lv_h64`, reused) | `2` × `4` sessions | `120` | `1` initial Dec + `3` interleaved follow-up sessions |
 | Exp 3A pilot (`seed = 42`) | `5` trained (`3` validated) | `6` | `90` | Same `seed = 42` weights as final (not an extra independent seed) |
 | Exp 3A final multi-seed (`42, 100, 2026`) | `15` trained (`11` validated) | `22` | `330` | `165` RK4 (`NFE=800`) + `165` Dopri5 |
+| Exp 4A primary (`float64`) | `2` (`lv_h64`, `fhn_h64`, reused) | `10` | `150` | `T1–T5` × `LV/FHN` (`LV T1` diverged) |
+| Exp 4A sensitivity (`float32`, separate) | `2` (`lv_h64`, `fhn_h64`, reused) | `10` | `150` | `T1–T5` × `LV/FHN` (`LV T3` reproduced `698` NFE) |
 
 [Data and model inputs](methods.md) · [All checkpoints](../models/checkpoints/) · [Spectral code](../experiments/phase1_spectral_diagnostics.py) · [Spectral results](../experiments/logs/phase1_spectral_diagnostics.json) · [Figure code](../analysis/figures.py)
 

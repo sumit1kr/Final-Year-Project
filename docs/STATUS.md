@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [All 13 subdivisions](experiments/README.md) · [Corrections](CORRECTIONS.md)
 
-**December 2026 review.** **Experiment 3A width scaling (final multi-seed study):** **`COMPLETED`** (`15` fresh models trained across seeds `42, 100, 2026`; `11` validated, `4` failed Tier 2; `22` configs, `330` interleaved solves, `0` high-variability flags; independently audited). **Experiment 3B (depth scaling):** `PLANNED / NOT EXECUTED`. **`W16/W32` diagnostic benchmarking:** `OPTIONAL / NOT EXECUTED`. **Experiment 4 (tolerance & matched accuracy):** `PENDING`. Supervisor decisions beyond the original statement remain unconfirmed unless supported by a dated record.
+**December 2026 review.** **Experiment 4A (`Dopri5` tolerance & precision sensitivity):** **`COMPLETED & AUDITED`** (`float64` primary: `10` configs, `150` solves; separate `float32` sensitivity: `10` configs, `150` solves; `0` high-variability flags; `LV T1` blow-up documented in both precisions). **Experiment 3A width scaling:** **`COMPLETED & MERGED`** (PR #8). **Experiment 4B (matched-accuracy comparison):** `PENDING`. **Experiment 3B (depth scaling):** `PLANNED / NOT EXECUTED`. **`W16/W32` diagnostic benchmarking:** `OPTIONAL / NOT EXECUTED`.
 
 | Period | Research progression and original sources |
 |---|---|
@@ -10,7 +10,7 @@
 | 7–15 September | [Spectral diagnostics](phases/phase_1_spectral.md), [surrogate screening](phases/phase_2_surrogate.md), [claim review](phases/phase_3_evidence_audit.md) and [benchmark freeze](phases/phase_4_benchmark_freeze.md). Git records the phase commits on 15 September. |
 | 16 September | [Architecture reconciliation](architecture_decision_record.md) and [three baseline series](experiments/exp1/README.md). |
 | 17 September | [Solver comparison](experiments/exp2a.md) and [width proposal](experiments/phase1_exp3_model_complexity_protocol.md). |
-| December review | Preserved September files, fixed Tier-1 component-wise `R²` gate and `best_train_loss` naming, added CI/tests, verified historical `lv_h64.pt` baseline (1 anomalous + 3 stable sessions), and completed [Exp 3A pilot & final multi-seed width scaling](experiments/exp3a/README.md) (`15` trained, `11` validated, `330` final solves, `0` flags). |
+| December review | Completed [Exp 3A pilot & final multi-seed width scaling](experiments/exp3a/README.md) (`15` trained, `11` validated, `330` solves, PR #8) and [Exp 4A tolerance & precision sensitivity](experiments/exp4a/README.md) (`float64` primary + separate `float32`, `20` configs, `300` solves, `0` flags). |
 
 ## Open questions
 

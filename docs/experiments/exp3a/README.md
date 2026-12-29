@@ -96,7 +96,7 @@ Learned weights between pilot and final `seed = 42` checkpoints are **bit-for-bi
 
 ## 19. Connection to Experiment 4
 
-Experiment 3A proves that NFE alone misses both **solver-specific work** and **model-size cost**. Next, **Experiment 4** (pending) will sweep adaptive tolerances (`4A`) and compare solvers at **matched numerical accuracy** (`4B`) to test whether lower NFE is faster when accuracy is held equal. **Experiment 3B (depth scaling)** remains planned separately.
+In the tested Lotka–Volterra single-CPU configurations, Experiment 3A provides empirical evidence that NFE alone misses both **solver-specific work** and **model-size cost**. Next, **Experiment 4** (pending) will sweep adaptive tolerances (`4A`) and compare solvers at **matched numerical accuracy** (`4B`) to test whether lower NFE is faster when accuracy is held equal. **Experiment 3B (depth scaling)** remains planned separately.
 
 ## 20. Evidence & Reproduction Links
 
