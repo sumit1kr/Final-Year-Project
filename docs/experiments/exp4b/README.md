@@ -2,7 +2,7 @@
 
 [Experiment index](../README.md) · [Home](../../../README.md) · [Previous · 4A](../exp4a/README.md) · [Status](../../STATUS.md) · [Evidence](../../EVIDENCE_INDEX.md)
 
-**Status:** **`COMPLETED & INDEPENDENTLY AUDITED`** (Phases 1A, 1B, 2A, 2B, and 2C executed on CPU-only `float64`; `3,850` total timed-study solves including warmups; `135` separate calibration configurations; `0` high-variability flags).
+**Status:** **`COMPLETED & MERGED`** (PR #10, `c6c5253`; Phases 1A, 1B, 2A, 2B, and 2C executed on CPU-only `float64`; `135` separate calibration configs; `2,230` warmup solves + `1,620` recorded measured solves = `3,850` total benchmark executions including warmups; `0` high-variability flags).
 
 ---
 
@@ -35,7 +35,7 @@ Earlier experiments (**Exp 2A** and **Exp 3A**) showed `Dopri5` using fewer func
 | **[2A · Method A Benchmark](method_a.md)** | Primary matched achieved numerical error (`±10%`), `20` warmups + `15` interleaved rounds | `27` configs, `540` warmups, **`405` measured** | [`p2a/`](../../../experiments/logs/exp4b/p2a/) · `10` PNGs |
 | **[2B · Method B Screening](method_b.md)** | Preliminary runtime screening across all eligible primary candidates | `105` (`LV 55`, `FHN 50`), `1,050` warmups, **`735` measured** | [`p2b/`](../../../experiments/logs/exp4b/p2b/) |
 | **[2C · Method B Final Evaluation](method_b.md)** | Fresh interleaved evaluation of locked `30` primary + `2` supplementary min-NFE candidates | `32` unique, `640` warmups, **`480` measured** | [`p2c/`](../../../experiments/logs/exp4b/p2c/) · `12` PNGs |
-| **Timed-study total (excl. calibration)** | Phases 2A + 2B + 2C | **`2,230` warmups + `1,620` measured** | **`3,850` total timed-study solves** |
+| **Timed-study total (excl. calibration)** | Phases 2A + 2B + 2C (`2B`: `10` warmups / `7` measured; `2A, 2C`: `20` warmups / `15` measured) | **`2,230` warmup solves + `1,620` recorded measured solves** | **`3,850` total benchmark executions (incl. warmups)** |
 
 *(Calibration runs are untimed accuracy/NFE evaluations and are kept separate from timed-study totals.)*
 
