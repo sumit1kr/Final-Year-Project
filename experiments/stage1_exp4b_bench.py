@@ -54,9 +54,9 @@ if str(ROOT_DIR) not in sys.path:
 
 import experiments.stage1_exp4b_calibrate as p1
 
-DEFAULT_MANIFEST = ROOT_DIR / "runs" / "exp4b_phase2a" / "locked_method_a_manifest.json"
+DEFAULT_MANIFEST = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2a" / "locked_method_a_manifest.json"
 DEFAULT_OUTPUT_DIR = ROOT_DIR / "runs" / "exp4b_phase2a"
-REF_DIR = ROOT_DIR / "runs" / "exp4b_calib" / "20261229T051359Z_exp4b_calib" / "trajectories"
+REF_DIR = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p1a" / "trajectories"
 
 WARMUP_RUNS = 20
 MEASURED_RUNS = 15
@@ -345,12 +345,15 @@ def execute_phase2a(manifest_path: Path, output_dir: Path) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global REF_DIR
     p = argparse.ArgumentParser(description="Experiment 4B Phase 2A: Primary Method A matched-accuracy benchmark.")
     p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    p.add_argument("--ref-dir", type=Path, default=REF_DIR)
     p.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--execute-phase2a", action="store_true")
     args = p.parse_args(argv)
+    REF_DIR = args.ref_dir.resolve()
 
     if args.dry_run:
         p1.enforce_cpu_single_thread()

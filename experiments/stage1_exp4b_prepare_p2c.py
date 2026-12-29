@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-P2B_DIR = ROOT / "runs" / "exp4b_phase2b" / "20261229T061519Z_exp4b_p2b"
+P2B_DIR = ROOT / "experiments" / "logs" / "exp4b" / "p2b"
 ELIG_PATH = P2B_DIR / "frozen_method_b_eligibility_manifest.json"
 P2B_RES_PATH = P2B_DIR / "exp4b_p2b_prelim_results.json"
 ORIG_P2C_PATH = P2B_DIR / "locked_phase2c_manifest.json"
@@ -192,5 +192,31 @@ def prepare() -> None:
     print(f"[PROTOCOL] Frozen -> {proto_path} (SHA-256: {sha256_file(proto_path)[:12]}...)")
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    global P2B_DIR, ELIG_PATH, P2B_RES_PATH, ORIG_P2C_PATH, OUT_DIR
+    ap = argparse.ArgumentParser(description="Prepare Experiment 4B Phase 2C manifests.")
+    ap.add_argument("--p2b-dir", type=Path, default=P2B_DIR)
+    ap.add_argument("--output-dir", type=Path, default=OUT_DIR)
+    ap.add_argument("--dry-run", action="store_true", help="Verify Phase 2B inputs without writing manifests.")
+    args = ap.parse_args(argv)
+    P2B_DIR = args.p2b_dir.resolve()
+    ELIG_PATH = P2B_DIR / "frozen_method_b_eligibility_manifest.json"
+    P2B_RES_PATH = P2B_DIR / "exp4b_p2b_prelim_results.json"
+    ORIG_P2C_PATH = P2B_DIR / "locked_phase2c_manifest.json"
+    OUT_DIR = args.output_dir.resolve()
+    if args.dry_run:
+        orig_p2c = json.loads(ORIG_P2C_PATH.read_text(encoding="utf-8"))
+        p2b_res = json.loads(P2B_RES_PATH.read_text(encoding="utf-8"))
+        print(json.dumps({
+            "dry_run": True,
+            "p2b_candidate_count": p2b_res["candidate_count"],
+            "locked_p2c_config_count": len(orig_p2c["configs"]),
+        }, indent=2))
+        return 0
     prepare()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

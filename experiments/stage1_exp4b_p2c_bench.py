@@ -52,9 +52,9 @@ if str(ROOT_DIR) not in sys.path:
 
 import experiments.stage1_exp4b_calibrate as p1
 
-ORIG_P2C_PATH = ROOT_DIR / "runs" / "exp4b_phase2b" / "20261229T061519Z_exp4b_p2b" / "locked_phase2c_manifest.json"
-SUPP_PATH = ROOT_DIR / "runs" / "exp4b_phase2c" / "supplementary_min_nfe_manifest.json"
-REF_DIR = ROOT_DIR / "runs" / "exp4b_calib" / "20261229T051359Z_exp4b_calib" / "trajectories"
+ORIG_P2C_PATH = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2b" / "locked_phase2c_manifest.json"
+SUPP_PATH = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2c" / "supplementary_min_nfe_manifest.json"
+REF_DIR = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p1a" / "trajectories"
 OUT_ROOT = ROOT_DIR / "runs" / "exp4b_phase2c"
 
 WARMUP_RUNS = 20
@@ -309,11 +309,20 @@ def execute_p2c() -> Path:
     return run_dir
 
 
-def main() -> int:
-    p = argparse.ArgumentParser()
+def main(argv: list[str] | None = None) -> int:
+    global ORIG_P2C_PATH, SUPP_PATH, REF_DIR, OUT_ROOT
+    p = argparse.ArgumentParser(description="Experiment 4B Phase 2C: Independent final Method B benchmark.")
+    p.add_argument("--manifest", type=Path, default=ORIG_P2C_PATH)
+    p.add_argument("--supp-manifest", type=Path, default=SUPP_PATH)
+    p.add_argument("--ref-dir", type=Path, default=REF_DIR)
+    p.add_argument("--output-dir", type=Path, default=OUT_ROOT)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--execute-p2c", action="store_true")
-    args = p.parse_args()
+    args = p.parse_args(argv)
+    ORIG_P2C_PATH = args.manifest.resolve()
+    SUPP_PATH = args.supp_manifest.resolve()
+    REF_DIR = args.ref_dir.resolve()
+    OUT_ROOT = args.output_dir.resolve()
     if args.dry_run:
         configs, shas = build_combined_unique_workload()
         print(json.dumps({"unique_configs": len(configs), "warmups": len(configs)*20, "measured": len(configs)*15, "hashes": shas}, indent=2))

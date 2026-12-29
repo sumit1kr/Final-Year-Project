@@ -59,7 +59,7 @@ For each test, we recorded the number of calls and the time the CPU took to fini
 
 After 20 warm-up runs, we timed 15 runs per setting. Sorting these times and taking the middle one gives the **median**. One unusually slow run has little effect on it. *(In [Experiment 4B](docs/experiments/exp4b/README.md), the larger preliminary screening step used 10 warm-ups and 7 measured solves per candidate; both main comparison runs used 20 warm-ups and 15 measured solves.)*
 
-![Workflow from the research question through model training and timing to the completed network width study](docs/figures/D01.png)
+![Complete research workflow from problem statement through completed Experiments 1A–4B to planned future work](docs/figures/D01.png)
 
 [What the timer includes](docs/methods.md#what-the-clock-measures)
 
@@ -137,8 +137,22 @@ RK4 made 102 more calls and still finished sooner. Its 200 steps each required f
 | **2A** | Does call count stay reliable when changing solvers? | No — cost per call varied strongly, and `RK4` beat `Dopri5` despite more calls. | [2A](docs/experiments/exp2a.md) |
 | **3A** | Does a wider network take longer at the same call count? | Yes — runtime rose with width even when call count was locked at 800. | [3A](docs/experiments/exp3a/README.md) |
 | **4A** | How do accuracy tolerance and number precision affect cost? | Tighter tolerances raised calls and time; single precision lost accuracy and speed at strict settings. | [4A](docs/experiments/exp4a/README.md) |
-| **4B · Method A** | When solvers hit similar error, does fewer calls mean faster? | No — full ranking disagreed in 7 of 9 groups (`2/9` agreed; `11/27` pairwise inversions). | [4B Method A](docs/experiments/exp4b/method_a.md) |
-| **4B · Method B** | Under one maximum error limit, is the lowest-call solver fastest? | No — full ranking disagreed in 5 of 10 budgets (`5/10` agreed; worst penalty `+66.73%`). | [4B Method B](docs/experiments/exp4b/method_b.md) |
+| **4B · Method A** | When solvers hit similar error, does fewer calls mean faster? | Full ranking agreed `2/9`; min-NFE picked fastest `6/9` (`3/9` wrong, max penalty `19.96%`). | [4B Method A](docs/experiments/exp4b/method_a.md) |
+| **4B · Method B** | Under one maximum error limit, is the lowest-call solver fastest? | Full ranking agreed `5/10`; min-NFE picked fastest `5/10` (max penalty `66.73%`). | [4B Method B](docs/experiments/exp4b/method_b.md) |
+
+*Note:* **Full ranking agreement** checks whether all three solvers (`RK4`, `Dopri5`, `Dopri8`) appear in the exact same order by call count and by runtime. **Fastest-solver selection** checks only whether the single lowest-call solver is also the fastest. Neither result should be generalized to GPUs, other ODE libraries, or stiff systems.
+
+### Key terms (plain English)
+
+| Term | Simple meaning |
+|---|---|
+| **Neural ODE** | A neural network that learns the rate of change rule, then uses a solver to predict a timeline. |
+| **Solver** | The numerical step-by-step algorithm (`RK4`, `Dopri5`, `Dopri8`) that moves the prediction forward in time. |
+| **NFE** | Number of Function Evaluations — how many times the solver called the neural network. |
+| **Runtime** | Actual wall-clock time (in milliseconds) the CPU took to finish the simulation. |
+| **Tolerance** | Error limits (`rtol`, `atol`) given to an adaptive solver to decide how small each step must be. |
+| **Numerical error** | How far a solver's answer is from a very accurate solution of the *same* learned network. |
+| **Physical prediction error** | How far the neural network's answer is from the *true* equations of the system. |
 
 [All seven solvers](docs/experiments/exp2a.md) · [Exp 3A final multi-seed](docs/experiments/exp3a/README.md) · [Exp 4A](docs/experiments/exp4a/README.md) · [Exp 4B](docs/experiments/exp4b/README.md) · [Evidence inventory](docs/EVIDENCE_INDEX.md)
 

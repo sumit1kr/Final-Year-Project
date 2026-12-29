@@ -12,10 +12,17 @@ import numpy as np
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT_DIR / "experiments" / "logs" / "exp3a_pilot_primary" / "exp3a_pilot_primary_results_public.json"
-PLOT_DIR = ROOT_DIR / "docs" / "figures" / "exp3a_bench"
+DEFAULT_PLOT_DIR = ROOT_DIR / "runs" / "regenerated_figures" / "exp3a_pilot_bench"
+PLOT_DIR = DEFAULT_PLOT_DIR
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    global PLOT_DIR
+    ap = argparse.ArgumentParser(description="Regenerate Exp 3A primary pilot benchmark plots from published JSON.")
+    ap.add_argument("--output-dir", type=Path, default=DEFAULT_PLOT_DIR)
+    args = ap.parse_args(argv)
+    PLOT_DIR = args.output_dir.resolve()
     PLOT_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     recs = data["records"]

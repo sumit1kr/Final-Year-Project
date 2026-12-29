@@ -17,9 +17,12 @@ if str(ROOT) not in sys.path:
 
 import experiments.stage1_exp4b_calibrate as p1
 
-ORIG_DIR = ROOT / "runs" / "exp4b_calib" / "20261229T051359Z_exp4b_calib"
-P1B_DIR = ROOT / "runs" / "exp4b_calib_p1b" / "20261229T053600Z_exp4b_p1b"
-OUT_DIR = ROOT / "runs" / "exp4b_phase2a"
+DEFAULT_ORIG_DIR = ROOT / "experiments" / "logs" / "exp4b" / "p1a"
+DEFAULT_P1B_DIR = ROOT / "experiments" / "logs" / "exp4b" / "p1b"
+DEFAULT_OUT_DIR = ROOT / "runs" / "exp4b_phase2a"
+ORIG_DIR = DEFAULT_ORIG_DIR
+P1B_DIR = DEFAULT_P1B_DIR
+OUT_DIR = DEFAULT_OUT_DIR
 
 
 def sha256_file(path: Path) -> str:
@@ -173,8 +176,8 @@ def prepare() -> tuple[Path, Path]:
         "total_measured_solves": 405,
         "total_benchmark_solves": 945,
         "source_evidence": {
-            "phase1_dir": "runs/exp4b_calib/20261229T051359Z_exp4b_calib",
-            "phase1b_dir": "runs/exp4b_calib_p1b/20261229T053600Z_exp4b_p1b",
+            "phase1_dir": ORIG_DIR.as_posix(),
+            "phase1b_dir": P1B_DIR.as_posix(),
             "phase1_json_sha256": sha256_file(ORIG_DIR / "exp4b_calibration_results.json"),
             "phase1b_json_sha256": sha256_file(P1B_DIR / "exp4b_p1b_results.json"),
             "frozen_protocol_sha256": sha256_file(P1B_DIR / "frozen_refinement_protocol.json"),
@@ -193,5 +196,31 @@ def prepare() -> tuple[Path, Path]:
     return manifest_path, b_fix_path
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    global ORIG_DIR, P1B_DIR, OUT_DIR
+    ap = argparse.ArgumentParser(description="Prepare Experiment 4B Phase 2A Method A manifest.")
+    ap.add_argument("--orig-dir", type=Path, default=DEFAULT_ORIG_DIR)
+    ap.add_argument("--p1b-dir", type=Path, default=DEFAULT_P1B_DIR)
+    ap.add_argument("--output-dir", type=Path, default=DEFAULT_OUT_DIR)
+    ap.add_argument("--dry-run", action="store_true", help="Verify input files without writing manifests.")
+    args = ap.parse_args(argv)
+    ORIG_DIR = args.orig_dir.resolve()
+    P1B_DIR = args.p1b_dir.resolve()
+    OUT_DIR = args.output_dir.resolve()
+    if args.dry_run:
+        orig = json.loads((ORIG_DIR / "exp4b_calibration_results.json").read_text(encoding="utf-8"))
+        p1b = json.loads((P1B_DIR / "exp4b_p1b_results.json").read_text(encoding="utf-8"))
+        print(json.dumps({
+            "dry_run": True,
+            "orig_records": len(orig["records"]),
+            "p1b_new_records": len(p1b["new_records"]),
+            "total_primary_pool": p1b["total_primary_pool"],
+        }, indent=2))
+        return 0
     prepare()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

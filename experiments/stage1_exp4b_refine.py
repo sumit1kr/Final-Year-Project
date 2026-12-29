@@ -44,8 +44,10 @@ if str(ROOT_DIR) not in sys.path:
 
 import experiments.stage1_exp4b_calibrate as p1
 
-ORIG_CALIB_DIR = ROOT_DIR / "runs" / "exp4b_calib" / "20261229T051359Z_exp4b_calib"
-OUT_ROOT = ROOT_DIR / "runs" / "exp4b_calib_p1b"
+DEFAULT_ORIG_CALIB_DIR = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p1a"
+DEFAULT_OUT_ROOT = ROOT_DIR / "runs" / "exp4b_calib_p1b"
+ORIG_CALIB_DIR = DEFAULT_ORIG_CALIB_DIR
+OUT_ROOT = DEFAULT_OUT_ROOT
 MAX_EXTRA_PER_PAIR = 12
 PRIMARY_REL_TOL = 0.10
 SECONDARY_REL_TOL = 0.25
@@ -274,25 +276,42 @@ def _propose_next_param(
         return None
 
 
-def main() -> int:
-    p1.enforce_cpu_single_thread()
-    orig_data, orig_recs, refs = verify_original_72(ORIG_CALIB_DIR)
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Experiment 4B Phase 1B: Deterministic accuracy refinement.")
+    ap.add_argument("--orig-dir", type=Path, default=DEFAULT_ORIG_CALIB_DIR, help="Phase 1A calibration directory.")
+    ap.add_argument("--output-dir", type=Path, default=DEFAULT_OUT_ROOT, help="Output root for fresh Phase 1B run.")
+    ap.add_argument("--dry-run", action="store_true", help="Verify Phase 1A inputs without running refinement.")
+    args = ap.parse_args(argv)
+
+    orig_calib_dir = args.orig_dir.resolve()
+    out_root = args.output_dir.resolve()
+    orig_data, orig_recs, refs = verify_original_72(orig_calib_dir)
 
     # Extract exact unrounded original targets
     locked_targets = {
         skey: [float(g["target_rel_l2"]) for g in orig_data["method_a_matches"][skey]["pm_10pct"]]
         for skey in ("lv", "fhn")
     }
+    if args.dry_run:
+        print(json.dumps({
+            "dry_run": True,
+            "orig_dir": str(orig_calib_dir.name),
+            "original_record_count": len(orig_recs),
+            "locked_target_counts": {k: len(v) for k, v in locked_targets.items()},
+        }, indent=2))
+        return 0
 
+    p1.enforce_cpu_single_thread()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_exp4b_p1b"
-    run_dir = OUT_ROOT / run_id
+    run_dir = out_root / run_id
     traj_out_dir = run_dir / "trajectories"
     traj_out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Write frozen protocol BEFORE evaluating any new candidates
     frozen_protocol = {
         "schema_version": "exp4b_p1b_frozen_v1",
-        "original_calibration_dir": "runs/exp4b_calib/20261229T051359Z_exp4b_calib",
+        "original_calibration_dir": orig_calib_dir.as_posix(),
         "original_record_count": len(orig_recs),
         "locked_targets_unrounded": locked_targets,
         "matching_rules": {

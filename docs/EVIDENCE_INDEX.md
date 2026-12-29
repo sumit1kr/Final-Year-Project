@@ -35,6 +35,11 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Exp 4B Phase 2A — Method A (`±10%`) | `2` (`lv_h64`, `fhn_h64`, reused) | `27` | `405` | `540` warmups + `405` measured (`15` rounds) |
 | Exp 4B Phase 2B — Method B screening | `2` (`lv_h64`, `fhn_h64`, reused) | `105` | `735` | `1,050` warmups + `735` measured (`7` each) |
 | Exp 4B Phase 2C — Method B final (+ `2` supp) | `2` (`lv_h64`, `fhn_h64`, reused) | `32` | `480` | `640` warmups + `480` measured (`15` rounds) |
+| **Total recorded timing observations** | — | — | **`2,835`** | Excludes warmups, calibration, and `120` baseline diagnostics |
+
+**Separate counts (not pooled into `2,835`):** `120` historical `lv_h64.pt` baseline diagnostic observations (`1` initial + `3` follow-up sessions); `135` untimed Exp 4B calibration configs (`115` primary + `20` `RK4 linear` diagnostic); `2,230` Exp 4B warmup solves.
+
+**Literature inventory:** `15` unique PDFs (`01`–`15`: Group A `6`, Group B `3`, Group C `6`). The `5` key references (`02, 04, 06, 10, 15`) are a strict subset of those `15`. No historical screening count is invented.
 
 [Data and model inputs](methods.md) · [All checkpoints](../models/checkpoints/) · [Spectral code](../experiments/phase1_spectral_diagnostics.py) · [Spectral results](../experiments/logs/phase1_spectral_diagnostics.json) · [Figure code](../analysis/figures.py)
 

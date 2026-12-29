@@ -111,7 +111,7 @@ Among the tested tolerances, **`T3 (1e-5, 1e-7)`** is an observed saturation reg
 
 Experiment 4A supports NFE as a useful **within-configuration** runtime proxy (`R² > 0.9997`), while demonstrating that **NFE alone cannot assess achieved numerical accuracy, numerical stability (`LV T1`), precision-limited efficiency (`float32 T5`), or diminishing physical returns**.
 
-## 18. Why Experiment 4B Is Needed Next
+## 18. How Experiment 4A Led to Experiment 4B
 
 Now that we know the feasible `Dopri5` numerical accuracy spectrum (`~1e-9` to `~9e-2` on stable runs), [Experiment 4B](../exp4b/README.md) (completed and merged in PR #10) subsequently compared `RK4`, `Dopri5`, and `Dopri8` at **matched achieved numerical accuracy** (`Method A`) and **common error budgets** (`Method B`).
 

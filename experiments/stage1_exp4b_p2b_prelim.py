@@ -48,9 +48,9 @@ if str(ROOT_DIR) not in sys.path:
 
 import experiments.stage1_exp4b_calibrate as p1
 
-ORIG_DIR = ROOT_DIR / "runs" / "exp4b_calib" / "20261229T051359Z_exp4b_calib"
-P1B_DIR = ROOT_DIR / "runs" / "exp4b_calib_p1b" / "20261229T053600Z_exp4b_p1b"
-BFIX_PATH = ROOT_DIR / "runs" / "exp4b_phase2a" / "method_b_endpoint_correction.json"
+ORIG_DIR = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p1a"
+P1B_DIR = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p1b"
+BFIX_PATH = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2a" / "method_b_endpoint_correction.json"
 OUT_ROOT = ROOT_DIR / "runs" / "exp4b_phase2b"
 
 WARMUP_RUNS = 10
@@ -329,11 +329,20 @@ def execute_p2b() -> Path:
     return run_dir
 
 
-def main() -> int:
-    p = argparse.ArgumentParser()
+def main(argv: list[str] | None = None) -> int:
+    global ORIG_DIR, P1B_DIR, BFIX_PATH, OUT_ROOT
+    p = argparse.ArgumentParser(description="Experiment 4B Phase 2B: Preliminary Method B screening.")
+    p.add_argument("--orig-dir", type=Path, default=ORIG_DIR)
+    p.add_argument("--p1b-dir", type=Path, default=P1B_DIR)
+    p.add_argument("--bfix", type=Path, default=BFIX_PATH)
+    p.add_argument("--output-dir", type=Path, default=OUT_ROOT)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--execute-p2b", action="store_true")
-    args = p.parse_args()
+    args = p.parse_args(argv)
+    ORIG_DIR = args.orig_dir.resolve()
+    P1B_DIR = args.p1b_dir.resolve()
+    BFIX_PATH = args.bfix.resolve()
+    OUT_ROOT = args.output_dir.resolve()
     if args.dry_run:
         elig = build_dedup_eligibility_manifest()
         print(json.dumps({k: elig[k] for k in ("unique_candidate_count", "total_planned_warmups", "total_planned_measured", "total_planned_solves")}, indent=2))
