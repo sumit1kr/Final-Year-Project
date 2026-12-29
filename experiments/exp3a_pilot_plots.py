@@ -12,13 +12,20 @@ import numpy as np
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 EVIDENCE_DIR = ROOT_DIR / "experiments" / "logs" / "exp3a_pilot"
-PLOT_DIR = ROOT_DIR / "docs" / "figures" / "exp3a"
+DEFAULT_PLOT_DIR = ROOT_DIR / "runs" / "regenerated_figures" / "exp3a_pilot_train"
+PLOT_DIR = DEFAULT_PLOT_DIR
 
 WIDTHS = [16, 32, 64, 128, 256]
 COLORS = {16: "#d62728", 32: "#ff7f0e", 64: "#1f77b4", 128: "#2ca02c", 256: "#9467bd"}
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    global PLOT_DIR
+    ap = argparse.ArgumentParser(description="Regenerate Exp 3A pilot training plots from published JSON.")
+    ap.add_argument("--output-dir", type=Path, default=DEFAULT_PLOT_DIR)
+    args = ap.parse_args(argv)
+    PLOT_DIR = args.output_dir.resolve()
     PLOT_DIR.mkdir(parents=True, exist_ok=True)
     diags = json.loads((EVIDENCE_DIR / "diagnostics.json").read_text(encoding="utf-8"))
     trajs = json.loads((EVIDENCE_DIR / "trajectories_diag.json").read_text(encoding="utf-8"))

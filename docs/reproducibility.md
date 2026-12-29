@@ -25,7 +25,7 @@ The [checker](../analysis/verify.py) parses source and text records, reads file 
 
 ## Rebuild the nine figures
 
-With NumPy and Matplotlib installed, run `python -B analysis/figures.py`. This replaces only the nine derived PNGs in [figures](figures/). The [script](../analysis/figures.py) reads saved JSON and CSV, fits separate straight lines to medians and plots interquartile ranges or raw timings. It uses no trained model.
+With NumPy and Matplotlib installed, run `python -B analysis/figures.py --output-dir <empty_output_dir>`. By default it writes to `runs/regenerated_figures/main` so normal reproduction runs never overwrite tracked checksummed figures under `docs/figures/`. To explicitly replace tracked figures (only when authorized), pass `--output-dir docs/figures`. Use `--only D01` to regenerate only the workflow diagram. The [script](../analysis/figures.py) reads saved JSON and CSV, fits separate straight lines to medians and plots interquartile ranges or raw timings. It uses no trained model.
 
 ## Historical environment
 

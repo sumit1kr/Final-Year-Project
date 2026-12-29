@@ -52,9 +52,9 @@ if str(ROOT_DIR) not in sys.path:
 
 import experiments.stage1_exp4b_calibrate as p1
 
-ORIG_P2C_PATH = ROOT_DIR / "runs" / "exp4b_phase2b" / "20261229T061519Z_exp4b_p2b" / "locked_phase2c_manifest.json"
-SUPP_PATH = ROOT_DIR / "runs" / "exp4b_phase2c" / "supplementary_min_nfe_manifest.json"
-REF_DIR = ROOT_DIR / "runs" / "exp4b_calib" / "20261229T051359Z_exp4b_calib" / "trajectories"
+ORIG_P2C_PATH = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2b" / "locked_phase2c_manifest.json"
+SUPP_PATH = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p2c" / "supplementary_min_nfe_manifest.json"
+REF_DIR = ROOT_DIR / "experiments" / "logs" / "exp4b" / "p1a" / "trajectories"
 OUT_ROOT = ROOT_DIR / "runs" / "exp4b_phase2c"
 
 WARMUP_RUNS = 20
@@ -127,15 +127,16 @@ def build_combined_unique_workload() -> tuple[list[dict[str, Any]], dict[str, st
     return list(workload.values()), shas
 
 
-def _worker(configs: list[dict[str, Any]], out_q: mp.Queue) -> None:
+def _worker(configs: list[dict[str, Any]], out_q: mp.Queue, ref_dir_str: str) -> None:
     try:
+        ref_dir = Path(ref_dir_str)
         p1.enforce_cpu_single_thread()
         models, t_evals, y0s, refs, tfs = {}, {}, {}, {}, {}
         for skey in ("lv", "fhn"):
             scfg = p1.SYSTEM_CONFIGS[skey]
             vf64, sha = p1.load_model_f64(scfg)
             assert sha == scfg["expected_sha256"]
-            npz = np.load(REF_DIR / f"ref_{skey}_float64.npz")
+            npz = np.load(ref_dir / f"ref_{skey}_float64.npz")
             refs[skey] = {"t_eval": npz["t_eval"], "y_phys": npz["y_phys"], "y_neural": npz["y_neural"]}
             tfs[skey] = measure_isolated_tf_f64(vf64, refs[skey]["y_neural"])
             models[skey] = p1.CalibrationFunc(vf64)
@@ -254,7 +255,7 @@ def execute_p2c() -> Path:
     configs, shas = build_combined_unique_workload()
     ctx = mp.get_context("spawn")
     out_q = ctx.Queue()
-    proc = ctx.Process(target=_worker, args=(configs, out_q))
+    proc = ctx.Process(target=_worker, args=(configs, out_q, str(REF_DIR.resolve())))
     proc.start()
     try:
         msg = out_q.get(timeout=SESSION_WATCHDOG_S)
@@ -309,11 +310,20 @@ def execute_p2c() -> Path:
     return run_dir
 
 
-def main() -> int:
-    p = argparse.ArgumentParser()
+def main(argv: list[str] | None = None) -> int:
+    global ORIG_P2C_PATH, SUPP_PATH, REF_DIR, OUT_ROOT
+    p = argparse.ArgumentParser(description="Experiment 4B Phase 2C: Independent final Method B benchmark.")
+    p.add_argument("--manifest", type=Path, default=ORIG_P2C_PATH)
+    p.add_argument("--supp-manifest", type=Path, default=SUPP_PATH)
+    p.add_argument("--ref-dir", type=Path, default=REF_DIR)
+    p.add_argument("--output-dir", type=Path, default=OUT_ROOT)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--execute-p2c", action="store_true")
-    args = p.parse_args()
+    args = p.parse_args(argv)
+    ORIG_P2C_PATH = args.manifest.resolve()
+    SUPP_PATH = args.supp_manifest.resolve()
+    REF_DIR = args.ref_dir.resolve()
+    OUT_ROOT = args.output_dir.resolve()
     if args.dry_run:
         configs, shas = build_combined_unique_workload()
         print(json.dumps({"unique_configs": len(configs), "warmups": len(configs)*20, "measured": len(configs)*15, "hashes": shas}, indent=2))

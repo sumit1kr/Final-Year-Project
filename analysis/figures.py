@@ -1,4 +1,10 @@
-"""Build the nine report figures from saved text files only. Run from repo root."""
+"""Build the nine report figures from saved text files only. Run from repo root.
+
+By default writes to runs/regenerated_figures/main so normal reproduction runs
+never overwrite tracked, checksummed figures under docs/figures/. Pass
+--output-dir docs/figures only when explicitly updating tracked figures.
+"""
+import argparse
 import json
 from pathlib import Path
 
@@ -8,8 +14,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyBboxPatch
 
-out = Path("docs/figures")
-out.mkdir(exist_ok=True)
+ap = argparse.ArgumentParser(description="Regenerate main report figures from saved text files.")
+ap.add_argument("--output-dir", type=Path, default=Path("runs/regenerated_figures/main"))
+ap.add_argument("--only", choices=["all", "D01"], default="all", help="Generate all 9 figures or only D01.")
+args = ap.parse_args()
+
+out = args.output_dir
+out.mkdir(parents=True, exist_ok=True)
 logs = Path("experiments/logs")
 one = json.loads((logs/"stage1_exp1_results.json").read_text())["records"]
 two = json.loads((logs/"stage1_exp2a_public.json").read_text())["records"]
@@ -32,6 +43,8 @@ def grid(ax):
     ax.grid(axis="y", color="#dfe7ed", lw=.8)
 
 for kind in ("F01", "F02", "F03"):
+    if args.only == "D01":
+        break
     fig, axes = plt.subplots(1, 3, figsize=(12, 4.7))
     for ax, letter, label, color in zip(axes, "ABC", ["LV · Dopri5", "FHN · Dopri5", "LV · RK4"], colors):
         group = [r for r in one if r["series_id"] == "Series_1"+letter]
@@ -65,6 +78,8 @@ for kind in ("F01", "F02", "F03"):
     save(fig, kind, title, note)
 
 for kind in ("F07", "F08"):
+    if args.only == "D01":
+        break
     fig, ax = plt.subplots(figsize=(10.8, 5.6))
     grid(ax)
     for i, r in enumerate(two):
@@ -93,34 +108,35 @@ for kind in ("F07", "F08"):
         title = "RK4 used more evaluations than Dopri5 but finished sooner"
     save(fig, kind, title, "LV W64 on CPU · 15 timings per solver · Blue adaptive, green fixed step · Settings differ in accuracy.")
 
-fig, ax = plt.subplots(figsize=(11, 6.5))
-for i, (model, record) in enumerate(validation.items()):
-    v = record["validation_stats"]
-    a, b = v["tier1_derivative_r2"], min(v["per_component_r2"])
-    ax.plot([a, b], [i, i], color=rust if (a>=.95)!=(b>=.95) else "#bccad5", lw=2)
-    ax.scatter(a, i, color=blue, label="Pooled" if i==0 else None)
-    ax.scatter(b, i, color=rust, marker="x", label="Lowest component" if i==0 else None)
-ax.set_yticks(range(len(validation)), list(validation))
-ax.axvline(.95, ls="--", lw=1, color=ink)
-ax.legend(loc="center left", bbox_to_anchor=(0, .54), frameon=False)
-ax.set_xlabel("Derivative R²   ·   dashed line at 0.95")
-save(fig, "F11", "Three Tier 1 decisions depend on the scoring rule",
-     "14 saved validation records. Red segments cross the threshold. Only the W128 fallback also passed tiers 2–4.")
+if args.only != "D01":
+    fig, ax = plt.subplots(figsize=(11, 6.5))
+    for i, (model, record) in enumerate(validation.items()):
+        v = record["validation_stats"]
+        a, b = v["tier1_derivative_r2"], min(v["per_component_r2"])
+        ax.plot([a, b], [i, i], color=rust if (a>=.95)!=(b>=.95) else "#bccad5", lw=2)
+        ax.scatter(a, i, color=blue, label="Pooled" if i==0 else None)
+        ax.scatter(b, i, color=rust, marker="x", label="Lowest component" if i==0 else None)
+    ax.set_yticks(range(len(validation)), list(validation))
+    ax.axvline(.95, ls="--", lw=1, color=ink)
+    ax.legend(loc="center left", bbox_to_anchor=(0, .54), frameon=False)
+    ax.set_xlabel("Derivative R²   ·   dashed line at 0.95")
+    save(fig, "F11", "Three Tier 1 decisions depend on the scoring rule",
+         "14 saved validation records. Red segments cross the threshold. Only the W128 fallback also passed tiers 2–4.")
 
-fig, axes = plt.subplots(2, 2, figsize=(11, 6.6))
-for ax, path in zip(axes.flat, sorted(Path("data/trajectories").glob("*.csv"))):
-    t, *states = np.loadtxt(path, delimiter=",", skiprows=1).T
-    for i, state in enumerate(states):
-        ax.plot(t, state, color=colors[i], label=f"y{i+1}")
-    if len(states)==3:
-        ax.set_xscale("log")
-        ax.set_yscale("log")
-    grid(ax)
-    label = path.stem.split("_")[0].title().replace("Vanderpol", "Van der Pol (μ = 10)")
-    ax.set(title=f"{label} · {len(t)} samples", xlabel="Model time", ylabel="State (model units)")
-    ax.legend(loc="center left", bbox_to_anchor=(1, .5), frameon=False, fontsize=8)
-save(fig, "F14", "Reference trajectories for four analytical systems",
-     "Saved Radau reference samples. Robertson uses log axes. Its initial zero concentrations are omitted on the log scale.")
+    fig, axes = plt.subplots(2, 2, figsize=(11, 6.6))
+    for ax, path in zip(axes.flat, sorted(Path("data/trajectories").glob("*.csv"))):
+        t, *states = np.loadtxt(path, delimiter=",", skiprows=1).T
+        for i, state in enumerate(states):
+            ax.plot(t, state, color=colors[i], label=f"y{i+1}")
+        if len(states)==3:
+            ax.set_xscale("log")
+            ax.set_yscale("log")
+        grid(ax)
+        label = path.stem.split("_")[0].title().replace("Vanderpol", "Van der Pol (μ = 10)")
+        ax.set(title=f"{label} · {len(t)} samples", xlabel="Model time", ylabel="State (model units)")
+        ax.legend(loc="center left", bbox_to_anchor=(1, .5), frameon=False, fontsize=8)
+    save(fig, "F14", "Reference trajectories for four analytical systems",
+         "Saved Radau reference samples. Robertson uses log axes. Its initial zero concentrations are omitted on the log scale.")
 
 def diagram(name, title, rows, note):
     fig, ax = plt.subplots(figsize=(12, 4.2))
@@ -139,10 +155,56 @@ def diagram(name, title, rows, note):
                 ax.annotate("", (x-1.76,y), (x-2.24,y), arrowprops=dict(arrowstyle="->", color=ink))
     save(fig, name, title, note)
 
-diagram("D01", "From a cost question to a controlled comparison", [
-    [("1   Define the question", "When does NFE track time?"), ("2   Build references", "Solve analytical systems"), ("3   Fit and screen", "Learn derivatives · check fidelity")],
-    [("4   Vary the workload", "1A–1C · horizons and steps"), ("5   Change the solver", "2A · one learned LV field"), ("6   Next question", "3A · vary width (planned)")]],
-    "Read each row from left to right. The second row uses screened LV and FHN checkpoints.")
+def diagram_workflow(name, title, rows, note):
+    fig, ax = plt.subplots(figsize=(13.2, 5.2))
+    ax.set(xlim=(0, 14), ylim=(0, 5.4))
+    ax.axis("off")
+    palette = [blue, green, rust]
+    fills = ["#eef5fc", "#edf8f5", "#fdf2ee"]
+    for j, row in enumerate(rows):
+        y = 4.45 - j * 1.75
+        n = len(row)
+        xs = np.linspace(1.5, 12.5, n) if n > 1 else [7.0]
+        bw = min(2.35, 10.6 / max(n, 1))
+        for i, (head, desc) in enumerate(row):
+            x = xs[i]
+            color = palette[j]
+            ax.add_patch(FancyBboxPatch((x - bw / 2, y - 0.56), bw, 1.12,
+                                        boxstyle="round,pad=0.04,rounding_size=.10",
+                                        edgecolor=color, facecolor=fills[j], lw=1.3))
+            ax.text(x, y + 0.19, head, weight="bold", ha="center", color=color, fontsize=8.8)
+            ax.text(x, y - 0.21, desc, ha="center", va="center", fontsize=7.6)
+            if i:
+                ax.annotate("", (x - bw / 2 - 0.05, y), (xs[i - 1] + bw / 2 + 0.05, y),
+                            arrowprops=dict(arrowstyle="->", color=ink, lw=1.2))
+        if j < len(rows) - 1:
+            next_n = len(rows[j + 1])
+            next_xs = np.linspace(1.5, 12.5, next_n) if next_n > 1 else [7.0]
+            next_bw = min(2.35, 10.6 / max(next_n, 1))
+            y_bot = y - 0.56
+            y_next_top = (4.45 - (j + 1) * 1.75) + 0.56
+            y_mid = 0.5 * (y_bot + y_next_top)
+            x_start = xs[-1]
+            x_end = next_xs[0]
+            ax.plot([x_start, x_start, x_end], [y_bot - 0.02, y_mid, y_mid], color=ink, lw=1.2, ls="--")
+            ax.annotate("", (x_end, y_next_top + 0.03), (x_end, y_mid),
+                        arrowprops=dict(arrowstyle="->", color=ink, lw=1.2, ls="--"))
+    save(fig, name, title, note)
+
+diagram_workflow("D01", "Complete Neural ODE research workflow (completed & planned)", [
+    [("Problem", "Does NFE predict\nCPU runtime?"), ("Literature", "15 references\n5 key papers"),
+     ("Research Gap", "Cross-solver &\naccuracy gaps"), ("Hypotheses", "Solver, model &\ntolerance effects"),
+     ("Dataset", "LV, FHN, VdP,\nRobertson refs")],
+    [("Training", "Autonomous MLP\nSoftplus, CPU"), ("Validation", "4-tier gate\n(component R²)"),
+     ("Exp 1A–1C", "Within-series\nNFE vs time"), ("Exp 2A", "7 solvers on\nfixed LV net"),
+     ("Exp 3A", "Width scaling\n15 models (3 seeds)")],
+    [("Exp 4A", "Tolerance &\nfloat32/float64"), ("Exp 4B", "Matched accuracy\nMethods A & B"),
+     ("Findings", "Lower NFE ≠\nfaster CPU time"), ("Future Work", "Exp 3B depth,\nExp 5–6 stiff")]],
+    "Read each row left to right; dashed arrows connect each row's end to the next row's start. Completed: Exp 1A–1C, 2A, 3A, 4A, 4B (merged). Planned/Deferred: Exp 2B, 2C, 3B, 5–6.")
+
+if args.only == "D01":
+    raise SystemExit(0)
+
 diagram("D02", "The learned vector field and the integration timer", [
     [("State z", "Two inputs · LV or FHN"), ("Neural vector field", "64 Softplus → 64 Softplus"), ("Derivative dz/dt", "Two linear outputs")],
     [("Initial state and grid", "Fixed weights for each solve"), ("Numerical solver", "Calls the field repeatedly"), ("Trajectory and cost", "Output states · NFE · elapsed ms")]],

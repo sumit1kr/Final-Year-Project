@@ -15,10 +15,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 FINAL_JSON = ROOT / "experiments" / "logs" / "exp3a_final" / "bench" / "exp3a_final_primary_results_public.json"
 PILOT_JSON = ROOT / "experiments" / "logs" / "exp3a_pilot_primary" / "exp3a_pilot_primary_results_public.json"
-PLOTS_DIR = ROOT / "docs" / "figures" / "exp3a_final_bench"
+DEFAULT_OUT_DIR = ROOT / "runs" / "regenerated_figures" / "exp3a_final_bench"
 
 
-def generate_plots(final_json: Path = FINAL_JSON, pilot_json: Path = PILOT_JSON, plots_dir: Path = PLOTS_DIR) -> int:
+def generate_plots(final_json: Path = FINAL_JSON, pilot_json: Path = PILOT_JSON, plots_dir: Path = DEFAULT_OUT_DIR) -> int:
     plots_dir.mkdir(parents=True, exist_ok=True)
     data = json.loads(final_json.read_text(encoding="utf-8"))
     pilot = json.loads(pilot_json.read_text(encoding="utf-8"))
@@ -267,5 +267,9 @@ def generate_plots(final_json: Path = FINAL_JSON, pilot_json: Path = PILOT_JSON,
 
 
 if __name__ == "__main__":
-    n = generate_plots()
-    print(f"Regenerated {n} figures in {PLOTS_DIR}")
+    import argparse
+    ap = argparse.ArgumentParser(description="Regenerate Exp 3A final benchmark plots from published JSON.")
+    ap.add_argument("--output-dir", type=Path, default=DEFAULT_OUT_DIR)
+    args = ap.parse_args()
+    n = generate_plots(plots_dir=args.output_dir.resolve())
+    print(f"Regenerated {n} figures in {args.output_dir.resolve()}")
