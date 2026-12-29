@@ -135,8 +135,9 @@ def _solve_once(cf: p1.CalibrationFunc, y0: torch.Tensor, t_eval: torch.Tensor, 
     )
 
 
-def _interleaved_worker(manifest: dict[str, Any], out_q: mp.Queue) -> None:
+def _interleaved_worker(manifest: dict[str, Any], out_q: mp.Queue, ref_dir_str: str) -> None:
     try:
+        ref_dir = Path(ref_dir_str)
         p1.enforce_cpu_single_thread()
         configs = manifest["configs"]
         # Load models & references once outside timed intervals
@@ -150,7 +151,7 @@ def _interleaved_worker(manifest: dict[str, Any], out_q: mp.Queue) -> None:
             scfg = p1.SYSTEM_CONFIGS[skey]
             vf64, sha = p1.load_model_f64(scfg)
             assert sha == scfg["expected_sha256"]
-            npz = np.load(REF_DIR / f"ref_{skey}_float64.npz")
+            npz = np.load(ref_dir / f"ref_{skey}_float64.npz")
             refs[skey] = {"t_eval": npz["t_eval"], "y_phys": npz["y_phys"], "y_neural": npz["y_neural"]}
             tfs[skey] = measure_isolated_tf_f64(vf64, refs[skey]["y_neural"])
             models[skey] = p1.CalibrationFunc(vf64)
@@ -286,7 +287,7 @@ def execute_phase2a(manifest_path: Path, output_dir: Path) -> Path:
 
     ctx = mp.get_context("spawn")
     out_q = ctx.Queue()
-    proc = ctx.Process(target=_interleaved_worker, args=(manifest, out_q))
+    proc = ctx.Process(target=_interleaved_worker, args=(manifest, out_q, str(REF_DIR.resolve())))
     proc.start()
     try:
         msg = out_q.get(timeout=SESSION_WATCHDOG_S)
@@ -356,6 +357,11 @@ def main(argv: list[str] | None = None) -> int:
     REF_DIR = args.ref_dir.resolve()
 
     if args.dry_run:
+        for skey in ("lv", "fhn"):
+            rp = REF_DIR / f"ref_{skey}_float64.npz"
+            if not rp.is_file():
+                print(f"ERROR: missing reference file: {rp}")
+                return 2
         p1.enforce_cpu_single_thread()
         m = json.loads(args.manifest.read_text(encoding="utf-8"))
         print(json.dumps({

@@ -109,8 +109,8 @@ def generate_plots(train_dir: Path = TRAIN_DIR, out_dir: Path = DEFAULT_OUT_DIR)
     fig.savefig(out_dir / "trajectories_multiseed.png", bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
-    # 4. trajectories_multiseed_zoomed.png (complementary zoomed view, failed models noted)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), sharex=True)
+    # 4. trajectories_multiseed_zoomed.png (complementary zoomed view, failed models noted, legend outside)
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.4), sharex=True)
     gt_min = float(np.min(gt))
     gt_max = float(np.max(gt))
     y_lo = gt_min - 0.35
@@ -129,11 +129,13 @@ def generate_plots(train_dir: Path = TRAIN_DIR, out_dir: Path = DEFAULT_OUT_DIR)
         ax.set_title(f"{'Prey (x)' if comp == 0 else 'Predator (y)'} — Zoomed View")
         ax.set_xlabel("Simulation time t (model units)")
         ax.set_ylabel("Population state (model units)")
-    axes[0].legend(fontsize=6.5, ncol=2, frameon=True, loc="upper right")
-    fig.suptitle("Exp 3A Multi-Seed Trajectories — Zoomed View (11 Validated PASS, 4 Failed Clipped at Y-Limits)", fontweight="bold")
-    fig.text(0.5, 0.005, "Complementary view to trajectories_multiseed.png. Failed models (W16 s42/s100/s2026, W32 s42) remain plotted; out-of-range excursions clip at y-limits.",
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.045),
+               ncol=4, fontsize=7.5, frameon=True)
+    fig.suptitle("Exp 3A Multi-Seed Trajectories — Zoomed View (11 Validated PASS, 4 Failed Clipped at Y-Limits)", fontweight="bold", y=0.97)
+    fig.text(0.5, 0.008, "Complementary view to trajectories_multiseed.png. Failed models (W16 s42/s100/s2026, W32 s42) remain plotted; out-of-range excursions clip at y-limits.",
              ha="center", fontsize=8.0, color="#444444")
-    fig.tight_layout(rect=(0, 0.03, 1, 0.96))
+    fig.tight_layout(rect=(0, 0.16, 1, 0.94))
     fig.savefig(out_dir / "trajectories_multiseed_zoomed.png", facecolor="white")
     plt.close(fig)
 

@@ -178,7 +178,16 @@ def diagram_workflow(name, title, rows, note):
                 ax.annotate("", (x - bw / 2 - 0.05, y), (xs[i - 1] + bw / 2 + 0.05, y),
                             arrowprops=dict(arrowstyle="->", color=ink, lw=1.2))
         if j < len(rows) - 1:
-            ax.annotate("", (7.0, y - 1.18), (7.0, y - 0.60),
+            next_n = len(rows[j + 1])
+            next_xs = np.linspace(1.5, 12.5, next_n) if next_n > 1 else [7.0]
+            next_bw = min(2.35, 10.6 / max(next_n, 1))
+            y_bot = y - 0.56
+            y_next_top = (4.45 - (j + 1) * 1.75) + 0.56
+            y_mid = 0.5 * (y_bot + y_next_top)
+            x_start = xs[-1]
+            x_end = next_xs[0]
+            ax.plot([x_start, x_start, x_end], [y_bot - 0.02, y_mid, y_mid], color=ink, lw=1.2, ls="--")
+            ax.annotate("", (x_end, y_next_top + 0.03), (x_end, y_mid),
                         arrowprops=dict(arrowstyle="->", color=ink, lw=1.2, ls="--"))
     save(fig, name, title, note)
 
@@ -191,7 +200,7 @@ diagram_workflow("D01", "Complete Neural ODE research workflow (completed & plan
      ("Exp 3A", "Width scaling\n15 models (3 seeds)")],
     [("Exp 4A", "Tolerance &\nfloat32/float64"), ("Exp 4B", "Matched accuracy\nMethods A & B"),
      ("Findings", "Lower NFE ≠\nfaster CPU time"), ("Future Work", "Exp 3B depth,\nExp 5–6 stiff")]],
-    "Read each row left to right. Dashed arrows continue to the next row. Completed: Exp 1A–4B (merged). Planned: Exp 3B and Exp 5–6.")
+    "Read each row left to right; dashed arrows connect each row's end to the next row's start. Completed: Exp 1A–1C, 2A, 3A, 4A, 4B (merged). Planned/Deferred: Exp 2B, 2C, 3B, 5–6.")
 
 if args.only == "D01":
     raise SystemExit(0)

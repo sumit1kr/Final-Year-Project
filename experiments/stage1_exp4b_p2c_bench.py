@@ -127,15 +127,16 @@ def build_combined_unique_workload() -> tuple[list[dict[str, Any]], dict[str, st
     return list(workload.values()), shas
 
 
-def _worker(configs: list[dict[str, Any]], out_q: mp.Queue) -> None:
+def _worker(configs: list[dict[str, Any]], out_q: mp.Queue, ref_dir_str: str) -> None:
     try:
+        ref_dir = Path(ref_dir_str)
         p1.enforce_cpu_single_thread()
         models, t_evals, y0s, refs, tfs = {}, {}, {}, {}, {}
         for skey in ("lv", "fhn"):
             scfg = p1.SYSTEM_CONFIGS[skey]
             vf64, sha = p1.load_model_f64(scfg)
             assert sha == scfg["expected_sha256"]
-            npz = np.load(REF_DIR / f"ref_{skey}_float64.npz")
+            npz = np.load(ref_dir / f"ref_{skey}_float64.npz")
             refs[skey] = {"t_eval": npz["t_eval"], "y_phys": npz["y_phys"], "y_neural": npz["y_neural"]}
             tfs[skey] = measure_isolated_tf_f64(vf64, refs[skey]["y_neural"])
             models[skey] = p1.CalibrationFunc(vf64)
@@ -254,7 +255,7 @@ def execute_p2c() -> Path:
     configs, shas = build_combined_unique_workload()
     ctx = mp.get_context("spawn")
     out_q = ctx.Queue()
-    proc = ctx.Process(target=_worker, args=(configs, out_q))
+    proc = ctx.Process(target=_worker, args=(configs, out_q, str(REF_DIR.resolve())))
     proc.start()
     try:
         msg = out_q.get(timeout=SESSION_WATCHDOG_S)

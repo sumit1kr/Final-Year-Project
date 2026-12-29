@@ -153,8 +153,9 @@ def _solve_once(cf: p1.CalibrationFunc, y0: torch.Tensor, t_eval: torch.Tensor, 
     )
 
 
-def _prelim_worker(elig: dict[str, Any], out_q: mp.Queue) -> None:
+def _prelim_worker(elig: dict[str, Any], out_q: mp.Queue, ref_dir_str: str) -> None:
     try:
+        ref_dir = Path(ref_dir_str)
         p1.enforce_cpu_single_thread()
         cands = elig["unique_candidates"]
         models = {}
@@ -165,7 +166,7 @@ def _prelim_worker(elig: dict[str, Any], out_q: mp.Queue) -> None:
             scfg = p1.SYSTEM_CONFIGS[skey]
             vf64, sha = p1.load_model_f64(scfg)
             assert sha == scfg["expected_sha256"]
-            npz = np.load(ORIG_DIR / "trajectories" / f"ref_{skey}_float64.npz")
+            npz = np.load(ref_dir / f"ref_{skey}_float64.npz")
             refs[skey] = {"t_eval": npz["t_eval"], "y_neural": npz["y_neural"]}
             models[skey] = p1.CalibrationFunc(vf64)
             t_evals[skey] = torch.tensor(refs[skey]["t_eval"], dtype=torch.float64)
@@ -233,7 +234,7 @@ def execute_p2b() -> Path:
 
     ctx = mp.get_context("spawn")
     out_q = ctx.Queue()
-    proc = ctx.Process(target=_prelim_worker, args=(elig, out_q))
+    proc = ctx.Process(target=_prelim_worker, args=(elig, out_q, str((ORIG_DIR / "trajectories").resolve())))
     proc.start()
     try:
         msg = out_q.get(timeout=SESSION_WATCHDOG_S)

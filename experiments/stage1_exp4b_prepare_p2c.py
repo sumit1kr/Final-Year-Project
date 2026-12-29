@@ -35,23 +35,62 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def prepare() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    # 1. Verify original locked manifest SHA-256 unchanged
-    actual_sha = sha256_file(ORIG_P2C_PATH)
-    assert actual_sha == EXPECTED_ORIG_SHA, f"Manifest SHA mismatch: {actual_sha} != {EXPECTED_ORIG_SHA}"
+def _read_sha256_sidecar(sidecar_path: Path) -> str:
+    if not sidecar_path.is_file():
+        raise FileNotFoundError(f"Missing required SHA-256 sidecar for fresh mode: {sidecar_path}")
+    text = sidecar_path.read_text(encoding="utf-8").strip()
+    if not text:
+        raise ValueError(f"Empty SHA-256 sidecar: {sidecar_path}")
+    sha = text.split()[0].lower()
+    if len(sha) != 64 or any(c not in "0123456789abcdef" for c in sha):
+        raise ValueError(f"Invalid SHA-256 digest in sidecar {sidecar_path}: {sha!r}")
+    return sha
 
-    elig = json.loads(ELIG_PATH.read_text(encoding="utf-8"))
-    p2b = json.loads(P2B_RES_PATH.read_text(encoding="utf-8"))
-    orig_p2c = json.loads(ORIG_P2C_PATH.read_text(encoding="utf-8"))
 
-    # 2. Audit Phase 2B evidence
+def validate_inputs(
+    p2b_dir: Path,
+    mode: str = "historical",
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], str]:
+    elig_path = p2b_dir / "frozen_method_b_eligibility_manifest.json"
+    p2b_res_path = p2b_dir / "exp4b_p2b_prelim_results.json"
+    orig_p2c_path = p2b_dir / "locked_phase2c_manifest.json"
+    sidecar_path = p2b_dir / "locked_phase2c_manifest.sha256"
+
+    for req in (elig_path, p2b_res_path, orig_p2c_path):
+        if not req.is_file():
+            raise FileNotFoundError(f"Missing required Phase 2B input: {req}")
+
+    actual_sha = sha256_file(orig_p2c_path)
+    if mode == "historical":
+        assert actual_sha == EXPECTED_ORIG_SHA, f"Manifest SHA mismatch: {actual_sha} != {EXPECTED_ORIG_SHA}"
+    elif mode == "fresh":
+        expected_fresh_sha = _read_sha256_sidecar(sidecar_path)
+        assert actual_sha == expected_fresh_sha, (
+            f"Fresh manifest SHA mismatch vs sidecar: {actual_sha} != {expected_fresh_sha}"
+        )
+    else:
+        raise ValueError(f"Invalid mode: {mode!r} (expected 'historical' or 'fresh')")
+
+    elig = json.loads(elig_path.read_text(encoding="utf-8"))
+    p2b = json.loads(p2b_res_path.read_text(encoding="utf-8"))
+    orig_p2c = json.loads(orig_p2c_path.read_text(encoding="utf-8"))
+
+    # Check source_p2b_run_id provenance match
+    assert orig_p2c.get("source_p2b_run_id") == p2b.get("run_id"), (
+        f"Manifest source_p2b_run_id mismatch: {orig_p2c.get('source_p2b_run_id')!r} != {p2b.get('run_id')!r}"
+    )
+
+    # Audit Phase 2B evidence records
     recs = p2b["records"]
-    assert len(recs) == 105, f"Expected 105, got {len(recs)}"
-    lv_cnt = sum(1 for r in recs if r["system_key"] == "lv")
-    fhn_cnt = sum(1 for r in recs if r["system_key"] == "fhn")
-    assert lv_cnt == 55 and fhn_cnt == 50, f"Expected LV=55 FHN=50, got LV={lv_cnt} FHN={fhn_cnt}"
-    assert len({r["candidate_id"] for r in recs}) == 105
+    assert len(recs) > 0, "Empty Phase 2B record list"
+    assert len(recs) == int(p2b["candidate_count"]), "candidate_count mismatch"
+    assert len({r["candidate_id"] for r in recs}) == len(recs), "Duplicate candidate_id in Phase 2B records"
+    if mode == "historical":
+        assert len(recs) == 105, f"Expected 105, got {len(recs)}"
+        lv_cnt = sum(1 for r in recs if r["system_key"] == "lv")
+        fhn_cnt = sum(1 for r in recs if r["system_key"] == "fhn")
+        assert lv_cnt == 55 and fhn_cnt == 50, f"Expected LV=55 FHN=50, got LV={lv_cnt} FHN={fhn_cnt}"
+
     total_obs = 0
     for r in recs:
         assert r["status"] == "SUCCESS"
@@ -59,14 +98,19 @@ def prepare() -> None:
         assert len(set(r["raw_nfes"])) == 1
         assert math.isclose(statistics.median(r["raw_runtimes_ms"]), r["prelim_runtime_ms_median"], abs_tol=1e-4)
         total_obs += 7
-    assert total_obs == 735
-    assert elig["total_planned_warmups"] == 1050
+    assert total_obs == len(recs) * 7
+    if mode == "historical":
+        assert total_obs == 735
+        assert elig["total_planned_warmups"] == 1050
 
     rec_by_id = {r["candidate_id"]: r for r in recs}
 
-    # Verify original 30-config manifest matches min prelim median RT per (system, solver, budget)
-    assert orig_p2c["config_count"] == 30
-    assert orig_p2c["unique_selected_candidates"] == 30
+    # Verify manifest matches min prelim median RT per (system, solver, budget)
+    expected_cfg_count = int(orig_p2c["config_count"])
+    assert len(orig_p2c["configs"]) == expected_cfg_count
+    if mode == "historical":
+        assert expected_cfg_count == 30
+        assert orig_p2c["unique_selected_candidates"] == 30
     for skey in ("lv", "fhn"):
         for bmeta in elig["budgets_meta"][skey]:
             bidx = bmeta["budget_idx"]
@@ -79,7 +123,17 @@ def prepare() -> None:
                 man_sel = orig_p2c["selections"][skey][bidx]["selected"][sv]["candidate_id"]
                 assert man_sel == best["candidate_id"], f"Mismatch {skey} B{bidx} {sv}: {man_sel} != {best['candidate_id']}"
 
-    print(f"[AUDIT P2B] 105 unique (LV={lv_cnt}, FHN={fhn_cnt}), 1050 warmups, 735 obs, SHA={actual_sha[:12]}... PASSED.")
+    return elig, p2b, orig_p2c, actual_sha
+
+
+def prepare(mode: str = "historical") -> None:
+    elig, p2b, orig_p2c, actual_sha = validate_inputs(P2B_DIR, mode=mode)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    recs = p2b["records"]
+    lv_cnt = sum(1 for r in recs if r["system_key"] == "lv")
+    fhn_cnt = sum(1 for r in recs if r["system_key"] == "fhn")
+    rec_by_id = {r["candidate_id"]: r for r in recs}
+    print(f"[AUDIT P2B ({mode})] {len(recs)} unique (LV={lv_cnt}, FHN={fhn_cnt}), {len(recs)*7} obs, SHA={actual_sha[:12]}... PASSED.")
 
     # 3. Supplementary minimum-total-NFE selection comparison (post-P2B, pre-P2C)
     orig_ids = {c["candidate_id"] for c in orig_p2c["configs"]}
@@ -198,7 +252,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Prepare Experiment 4B Phase 2C manifests.")
     ap.add_argument("--p2b-dir", type=Path, default=P2B_DIR)
     ap.add_argument("--output-dir", type=Path, default=OUT_DIR)
-    ap.add_argument("--dry-run", action="store_true", help="Verify Phase 2B inputs without writing manifests.")
+    ap.add_argument("--mode", choices=["historical", "fresh"], default="historical",
+                    help="historical checks locked published SHA-256; fresh verifies local .sha256 sidecar.")
+    ap.add_argument("--dry-run", action="store_true", help="Run full input validation without writing files.")
     args = ap.parse_args(argv)
     P2B_DIR = args.p2b_dir.resolve()
     ELIG_PATH = P2B_DIR / "frozen_method_b_eligibility_manifest.json"
@@ -206,15 +262,16 @@ def main(argv: list[str] | None = None) -> int:
     ORIG_P2C_PATH = P2B_DIR / "locked_phase2c_manifest.json"
     OUT_DIR = args.output_dir.resolve()
     if args.dry_run:
-        orig_p2c = json.loads(ORIG_P2C_PATH.read_text(encoding="utf-8"))
-        p2b_res = json.loads(P2B_RES_PATH.read_text(encoding="utf-8"))
+        _, p2b_res, orig_p2c, actual_sha = validate_inputs(P2B_DIR, mode=args.mode)
         print(json.dumps({
             "dry_run": True,
+            "mode": args.mode,
+            "manifest_sha256": actual_sha,
             "p2b_candidate_count": p2b_res["candidate_count"],
             "locked_p2c_config_count": len(orig_p2c["configs"]),
         }, indent=2))
         return 0
-    prepare()
+    prepare(mode=args.mode)
     return 0
 
 
