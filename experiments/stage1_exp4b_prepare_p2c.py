@@ -106,22 +106,72 @@ def validate_inputs(
     rec_by_id = {r["candidate_id"]: r for r in recs}
 
     # Verify manifest matches min prelim median RT per (system, solver, budget)
-    expected_cfg_count = int(orig_p2c["config_count"])
-    assert len(orig_p2c["configs"]) == expected_cfg_count
-    if mode == "historical":
-        assert expected_cfg_count == 30
-        assert orig_p2c["unique_selected_candidates"] == 30
+    expected_map: dict[tuple[str, int, str], tuple[float, dict[str, Any]]] = {}
     for skey in ("lv", "fhn"):
         for bmeta in elig["budgets_meta"][skey]:
-            bidx = bmeta["budget_idx"]
-            budget = bmeta["error_budget"]
+            bidx = int(bmeta["budget_idx"])
+            budget = float(bmeta["error_budget"])
             for sv in ("rk4", "dopri5", "dopri8"):
                 pool = [rec_by_id[cid] for cid in bmeta["eligible_by_solver"][sv]]
                 for r in pool:
                     assert r["calib_num_rel_l2"] <= budget, f"{r['candidate_id']} exceeds budget {budget}"
                 best = min(pool, key=lambda r: (r["prelim_runtime_ms_median"], r["calib_num_rel_l2"], r["candidate_id"]))
-                man_sel = orig_p2c["selections"][skey][bidx]["selected"][sv]["candidate_id"]
-                assert man_sel == best["candidate_id"], f"Mismatch {skey} B{bidx} {sv}: {man_sel} != {best['candidate_id']}"
+                man_sel = orig_p2c["selections"][skey][bidx]["selected"][sv]
+                assert man_sel["candidate_id"] == best["candidate_id"], (
+                    f"Mismatch {skey} B{bidx} {sv}: {man_sel['candidate_id']} != {best['candidate_id']}"
+                )
+                assert int(man_sel["nfe"]) == int(best["calib_total_nfe"]), (
+                    f"Selection NFE mismatch {skey} B{bidx} {sv}"
+                )
+                assert math.isclose(float(man_sel["num_rel_l2"]), float(best["calib_num_rel_l2"]), rel_tol=1e-12, abs_tol=1e-18), (
+                    f"Selection error mismatch {skey} B{bidx} {sv}"
+                )
+                expected_map[(skey, bidx, sv)] = (budget, best)
+
+    # Cross-check executable configs[] against reconstructed expected_map
+    configs = orig_p2c["configs"]
+    expected_cfg_count = int(orig_p2c["config_count"])
+    assert len(configs) == expected_cfg_count, f"config_count {expected_cfg_count} != len(configs) {len(configs)}"
+    assert len(configs) == len(expected_map), f"len(configs) {len(configs)} != expected groups {len(expected_map)}"
+    if mode == "historical":
+        assert expected_cfg_count == 30
+        assert orig_p2c["unique_selected_candidates"] == 30
+
+    seen_config_ids: set[str] = set()
+    seen_groups: dict[tuple[str, int, str], dict[str, Any]] = {}
+    for cfg in configs:
+        cid_cfg = str(cfg["config_id"])
+        assert cid_cfg not in seen_config_ids, f"Duplicate config_id in manifest: {cid_cfg}"
+        seen_config_ids.add(cid_cfg)
+
+        gkey = (str(cfg["system_key"]), int(cfg["budget_idx"]), str(cfg["solver_name"]))
+        assert gkey in expected_map, f"Unexpected/extra config group in manifest: {gkey}"
+        assert gkey not in seen_groups, f"Duplicate config group in manifest: {gkey}"
+        seen_groups[gkey] = cfg
+
+        budget, best = expected_map[gkey]
+        assert cfg["candidate_id"] == best["candidate_id"], (
+            f"Config candidate_id mismatch for {gkey}: {cfg['candidate_id']} != {best['candidate_id']}"
+        )
+        assert math.isclose(float(cfg["error_budget"]), budget, rel_tol=1e-12, abs_tol=1e-18), (
+            f"Config error_budget mismatch for {gkey}"
+        )
+        assert cfg.get("interp") == best.get("interp"), f"Config interp mismatch for {gkey}"
+        assert cfg.get("step_size") == best.get("step_size"), f"Config step_size mismatch for {gkey}"
+        assert cfg.get("rtol") == best.get("rtol"), f"Config rtol mismatch for {gkey}"
+        assert cfg.get("atol") == best.get("atol"), f"Config atol mismatch for {gkey}"
+        assert cfg["checkpoint_path"] == best["checkpoint_path"], f"Config checkpoint_path mismatch for {gkey}"
+        assert cfg["checkpoint_sha256"] == best["checkpoint_sha256"], f"Config checkpoint_sha256 mismatch for {gkey}"
+        assert int(cfg["calib_total_nfe"]) == int(best["calib_total_nfe"]), f"Config NFE mismatch for {gkey}"
+        assert math.isclose(float(cfg["calib_num_rel_l2"]), float(best["calib_num_rel_l2"]), rel_tol=1e-12, abs_tol=1e-18), (
+            f"Config calib_num_rel_l2 mismatch for {gkey}"
+        )
+        assert math.isclose(float(cfg["prelim_median_ms"]), float(best["prelim_runtime_ms_median"]), rel_tol=0.0, abs_tol=1e-4), (
+            f"Config prelim_median_ms mismatch for {gkey}"
+        )
+
+    missing_groups = set(expected_map.keys()) - set(seen_groups.keys())
+    assert not missing_groups, f"Missing config group(s) in manifest: {sorted(missing_groups)}"
 
     return elig, p2b, orig_p2c, actual_sha
 
