@@ -1,0 +1,5657 @@
+{
+  "schema_version": "exp4b_p2b_results_v1",
+  "run_id": "20261229T061519Z_exp4b_p2b",
+  "order_seed": 2026,
+  "warmup_runs": 10,
+  "measured_runs": 7,
+  "candidate_count": 105,
+  "records": [
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol1.655329e-06_atol1.655329e-08",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1.655329e-06,
+      "atol": 1.655329e-08,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.271471548312024e-06,
+      "calib_total_nfe": 734,
+      "calib_origin": "p1b_ref_fhn_dopri5_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        65.0839,
+        63.7477,
+        63.1589,
+        67.3841,
+        66.3675,
+        66.8888,
+        65.5727
+      ],
+      "raw_nfes": [
+        734,
+        734,
+        734,
+        734,
+        734,
+        734,
+        734
+      ],
+      "prelim_nfe_median": 734,
+      "prelim_runtime_ms_median": 65.5727,
+      "prelim_runtime_ms_iqr": 2.21235,
+      "prelim_iqr_ratio": 0.033739,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol1e-05_atol1e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.442516302446468e-05,
+      "calib_total_nfe": 548,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        51.9005,
+        49.2835,
+        48.372,
+        49.9487,
+        50.5426,
+        51.3083,
+        49.3547
+      ],
+      "raw_nfes": [
+        548,
+        548,
+        548,
+        548,
+        548,
+        548,
+        548
+      ],
+      "prelim_nfe_median": 548,
+      "prelim_runtime_ms_median": 49.9487,
+      "prelim_runtime_ms_iqr": 1.60635,
+      "prelim_iqr_ratio": 0.03216,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol1e-06_atol1e-08",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-06,
+      "atol": 1e-08,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 2.8934943742645445e-06,
+      "calib_total_nfe": 788,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        70.8011,
+        73.1222,
+        70.7244,
+        70.8176,
+        70.7134,
+        69.9689,
+        73.0141
+      ],
+      "raw_nfes": [
+        788,
+        788,
+        788,
+        788,
+        788,
+        788,
+        788
+      ],
+      "prelim_nfe_median": 788,
+      "prelim_runtime_ms_median": 70.8011,
+      "prelim_runtime_ms_iqr": 1.19695,
+      "prelim_iqr_ratio": 0.016906,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol1e-07_atol1e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-07,
+      "atol": 1e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.5923674507233215e-07,
+      "calib_total_nfe": 1220,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        107.3108,
+        104.0781,
+        103.5538,
+        104.0274,
+        106.1656,
+        108.4709,
+        104.6195
+      ],
+      "raw_nfes": [
+        1220,
+        1220,
+        1220,
+        1220,
+        1220,
+        1220,
+        1220
+      ],
+      "prelim_nfe_median": 1220,
+      "prelim_runtime_ms_median": 104.6195,
+      "prelim_runtime_ms_iqr": 2.68545,
+      "prelim_iqr_ratio": 0.025669,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol1e-08_atol1e-10",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.1353128909495766e-08,
+      "calib_total_nfe": 1844,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        159.4298,
+        157.9727,
+        156.1349,
+        159.8941,
+        155.1479,
+        160.753,
+        156.5461
+      ],
+      "raw_nfes": [
+        1844,
+        1844,
+        1844,
+        1844,
+        1844,
+        1844,
+        1844
+      ],
+      "prelim_nfe_median": 1844,
+      "prelim_runtime_ms_median": 157.9727,
+      "prelim_runtime_ms_iqr": 3.32145,
+      "prelim_iqr_ratio": 0.021025,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol1e-09_atol1e-11",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-09,
+      "atol": 1e-11,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.2986428606458633e-09,
+      "calib_total_nfe": 2780,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        233.1011,
+        234.0415,
+        232.474,
+        236.9276,
+        238.7716,
+        234.1079,
+        235.6096
+      ],
+      "raw_nfes": [
+        2780,
+        2780,
+        2780,
+        2780,
+        2780,
+        2780,
+        2780
+      ],
+      "prelim_nfe_median": 2780,
+      "prelim_runtime_ms_median": 234.1079,
+      "prelim_runtime_ms_iqr": 2.6973,
+      "prelim_iqr_ratio": 0.011522,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol1e-10_atol1e-12",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.2582880871569047e-10,
+      "calib_total_nfe": 4220,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        360.5083,
+        353.3308,
+        346.4,
+        354.0232,
+        357.5252,
+        360.4314,
+        351.5295
+      ],
+      "raw_nfes": [
+        4220,
+        4220,
+        4220,
+        4220,
+        4220,
+        4220,
+        4220
+      ],
+      "prelim_nfe_median": 4220,
+      "prelim_runtime_ms_median": 354.0232,
+      "prelim_runtime_ms_iqr": 6.54815,
+      "prelim_iqr_ratio": 0.018496,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol2.569822e-07_atol2.569822e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.569822e-07,
+      "atol": 2.569822e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.007996032601412e-07,
+      "calib_total_nfe": 1016,
+      "calib_origin": "p1b_ref_fhn_dopri5_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        86.0928,
+        87.4751,
+        89.8842,
+        93.35,
+        92.5449,
+        90.5985,
+        92.4358
+      ],
+      "raw_nfes": [
+        1016,
+        1016,
+        1016,
+        1016,
+        1016,
+        1016,
+        1016
+      ],
+      "prelim_nfe_median": 1016,
+      "prelim_runtime_ms_median": 90.5985,
+      "prelim_runtime_ms_iqr": 3.8107,
+      "prelim_iqr_ratio": 0.042061,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol3.621860e-08_atol3.621860e-10",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.62186e-08,
+      "atol": 3.62186e-10,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.2518733329611836e-08,
+      "calib_total_nfe": 1466,
+      "calib_origin": "p1b_ref_fhn_dopri5_target0",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        125.695,
+        123.4694,
+        126.4575,
+        126.964,
+        126.6025,
+        130.9254,
+        125.1515
+      ],
+      "raw_nfes": [
+        1466,
+        1466,
+        1466,
+        1466,
+        1466,
+        1466,
+        1466
+      ],
+      "prelim_nfe_median": 1466,
+      "prelim_runtime_ms_median": 126.4575,
+      "prelim_runtime_ms_iqr": 1.36,
+      "prelim_iqr_ratio": 0.010755,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol3.827736e-08_atol3.827736e-10",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.827736e-08,
+      "atol": 3.827736e-10,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.3203230188719725e-08,
+      "calib_total_nfe": 1454,
+      "calib_origin": "p1b_ref_fhn_dopri5_target0",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        127.3636,
+        122.3448,
+        123.7622,
+        123.5416,
+        130.4023,
+        124.4056,
+        125.3861
+      ],
+      "raw_nfes": [
+        1454,
+        1454,
+        1454,
+        1454,
+        1454,
+        1454,
+        1454
+      ],
+      "prelim_nfe_median": 1454,
+      "prelim_runtime_ms_median": 124.4056,
+      "prelim_runtime_ms_iqr": 2.72295,
+      "prelim_iqr_ratio": 0.021888,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol4.217858e-08_atol4.217858e-10",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.217858e-08,
+      "atol": 4.217858e-10,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 6.528638935663814e-08,
+      "calib_total_nfe": 1412,
+      "calib_origin": "p1b_ref_fhn_dopri5_target0",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        119.818,
+        119.7584,
+        119.3352,
+        119.2247,
+        121.5843,
+        121.2818,
+        123.1853
+      ],
+      "raw_nfes": [
+        1412,
+        1412,
+        1412,
+        1412,
+        1412,
+        1412,
+        1412
+      ],
+      "prelim_nfe_median": 1412,
+      "prelim_runtime_ms_median": 119.818,
+      "prelim_runtime_ms_iqr": 1.88625,
+      "prelim_iqr_ratio": 0.015743,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri5_rtol7.079458e-05_atol7.079458e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.079458e-05,
+      "atol": 7.079458e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 0.0004911834672604533,
+      "calib_total_nfe": 404,
+      "calib_origin": "p1b_ref_fhn_dopri5_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        36.4166,
+        36.0463,
+        37.1705,
+        37.6828,
+        38.1325,
+        40.3127,
+        39.3048
+      ],
+      "raw_nfes": [
+        404,
+        404,
+        404,
+        404,
+        404,
+        404,
+        404
+      ],
+      "prelim_nfe_median": 404,
+      "prelim_runtime_ms_median": 37.6828,
+      "prelim_runtime_ms_iqr": 1.9251,
+      "prelim_iqr_ratio": 0.051087,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-03_atol1e-05",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 0.001,
+      "atol": 1e-05,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 0.0006089162716273912,
+      "calib_total_nfe": 418,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        29.8288,
+        31.5287,
+        32.0948,
+        32.6567,
+        31.2942,
+        32.6173,
+        33.5997
+      ],
+      "raw_nfes": [
+        418,
+        418,
+        418,
+        418,
+        418,
+        418,
+        418
+      ],
+      "prelim_nfe_median": 418,
+      "prelim_runtime_ms_median": 32.0948,
+      "prelim_runtime_ms_iqr": 1.22555,
+      "prelim_iqr_ratio": 0.038185,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-04_atol1e-06",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 0.0001,
+      "atol": 1e-06,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 9.305833141335375e-05,
+      "calib_total_nfe": 587,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        42.6612,
+        45.1412,
+        42.7788,
+        43.6918,
+        45.2725,
+        44.6128,
+        44.5256
+      ],
+      "raw_nfes": [
+        587,
+        587,
+        587,
+        587,
+        587,
+        587,
+        587
+      ],
+      "prelim_nfe_median": 587,
+      "prelim_runtime_ms_median": 44.5256,
+      "prelim_runtime_ms_iqr": 1.6417,
+      "prelim_iqr_ratio": 0.036871,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-05_atol1e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 2.2554704612587208e-05,
+      "calib_total_nfe": 704,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        52.556,
+        50.0325,
+        49.5518,
+        51.6134,
+        52.0895,
+        51.1433,
+        51.7197
+      ],
+      "raw_nfes": [
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704
+      ],
+      "prelim_nfe_median": 704,
+      "prelim_runtime_ms_median": 51.6134,
+      "prelim_runtime_ms_iqr": 1.3167,
+      "prelim_iqr_ratio": 0.025511,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-06_atol1e-08",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-06,
+      "atol": 1e-08,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.6892056499936918e-05,
+      "calib_total_nfe": 808,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        57.2604,
+        58.4355,
+        57.2534,
+        60.2099,
+        61.4337,
+        60.2335,
+        58.4543
+      ],
+      "raw_nfes": [
+        808,
+        808,
+        808,
+        808,
+        808,
+        808,
+        808
+      ],
+      "prelim_nfe_median": 808,
+      "prelim_runtime_ms_median": 58.4543,
+      "prelim_runtime_ms_iqr": 2.37375,
+      "prelim_iqr_ratio": 0.040609,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-07_atol1e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-07,
+      "atol": 1e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 3.2860997825793227e-06,
+      "calib_total_nfe": 1081,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        76.4943,
+        74.6088,
+        76.6445,
+        77.959,
+        78.8134,
+        78.4793,
+        77.1343
+      ],
+      "raw_nfes": [
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081
+      ],
+      "prelim_nfe_median": 1081,
+      "prelim_runtime_ms_median": 77.1343,
+      "prelim_runtime_ms_iqr": 1.64975,
+      "prelim_iqr_ratio": 0.021388,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-08_atol1e-10",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.0045876841177597e-06,
+      "calib_total_nfe": 1341,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        91.7068,
+        91.1534,
+        93.5312,
+        92.3359,
+        97.3599,
+        96.2512,
+        95.2638
+      ],
+      "raw_nfes": [
+        1341,
+        1341,
+        1341,
+        1341,
+        1341,
+        1341,
+        1341
+      ],
+      "prelim_nfe_median": 1341,
+      "prelim_runtime_ms_median": 93.5312,
+      "prelim_runtime_ms_iqr": 3.73615,
+      "prelim_iqr_ratio": 0.039945,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-09_atol1e-11",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-09,
+      "atol": 1e-11,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 2.1904489703625622e-07,
+      "calib_total_nfe": 1744,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        118.2775,
+        117.8542,
+        122.9271,
+        118.9995,
+        121.8263,
+        123.7014,
+        118.0292
+      ],
+      "raw_nfes": [
+        1744,
+        1744,
+        1744,
+        1744,
+        1744,
+        1744,
+        1744
+      ],
+      "prelim_nfe_median": 1744,
+      "prelim_runtime_ms_median": 118.9995,
+      "prelim_runtime_ms_iqr": 4.22335,
+      "prelim_iqr_ratio": 0.03549,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-10_atol1e-12",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.9678645480832566e-08,
+      "calib_total_nfe": 2212,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        156.9247,
+        151.2726,
+        150.9234,
+        150.9318,
+        151.8009,
+        152.2349,
+        149.0803
+      ],
+      "raw_nfes": [
+        2212,
+        2212,
+        2212,
+        2212,
+        2212,
+        2212,
+        2212
+      ],
+      "prelim_nfe_median": 2212,
+      "prelim_runtime_ms_median": 151.2726,
+      "prelim_runtime_ms_iqr": 1.0903,
+      "prelim_iqr_ratio": 0.007208,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol2.063490e-07_atol2.063490e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.06349e-07,
+      "atol": 2.06349e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.897972968015743e-06,
+      "calib_total_nfe": 990,
+      "calib_origin": "p1b_ref_fhn_dopri8_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        72.2238,
+        70.0829,
+        69.4512,
+        68.2889,
+        71.2096,
+        70.4268,
+        70.657
+      ],
+      "raw_nfes": [
+        990,
+        990,
+        990,
+        990,
+        990,
+        990,
+        990
+      ],
+      "prelim_nfe_median": 990,
+      "prelim_runtime_ms_median": 70.4268,
+      "prelim_runtime_ms_iqr": 1.16625,
+      "prelim_iqr_ratio": 0.01656,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol2.249951e-07_atol2.249951e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.249951e-07,
+      "atol": 2.249951e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.891862621334929e-06,
+      "calib_total_nfe": 977,
+      "calib_origin": "p1b_ref_fhn_dopri8_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        71.6448,
+        68.5073,
+        68.3475,
+        68.41,
+        68.4206,
+        68.1687,
+        70.519
+      ],
+      "raw_nfes": [
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977
+      ],
+      "prelim_nfe_median": 977,
+      "prelim_runtime_ms_median": 68.4206,
+      "prelim_runtime_ms_iqr": 1.1344,
+      "prelim_iqr_ratio": 0.01658,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol2.268755e-07_atol2.268755e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.268755e-07,
+      "atol": 2.268755e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.695371681513439e-06,
+      "calib_total_nfe": 977,
+      "calib_origin": "p1b_ref_fhn_dopri8_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        72.6822,
+        68.3558,
+        68.9769,
+        69.2941,
+        70.5834,
+        72.4369,
+        67.2627
+      ],
+      "raw_nfes": [
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977
+      ],
+      "prelim_nfe_median": 977,
+      "prelim_runtime_ms_median": 69.2941,
+      "prelim_runtime_ms_iqr": 2.8438,
+      "prelim_iqr_ratio": 0.04104,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol2.289416e-07_atol2.289416e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.289416e-07,
+      "atol": 2.289416e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.1767802213557075e-06,
+      "calib_total_nfe": 977,
+      "calib_origin": "p1b_ref_fhn_dopri8_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        71.0596,
+        68.3568,
+        70.123,
+        68.0236,
+        76.1252,
+        70.7812,
+        69.6171
+      ],
+      "raw_nfes": [
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977
+      ],
+      "prelim_nfe_median": 977,
+      "prelim_runtime_ms_median": 70.123,
+      "prelim_runtime_ms_iqr": 1.93345,
+      "prelim_iqr_ratio": 0.027572,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol2.377805e-07_atol2.377805e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.377805e-07,
+      "atol": 2.377805e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.0651529286601413e-05,
+      "calib_total_nfe": 977,
+      "calib_origin": "p1b_ref_fhn_dopri8_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        71.0791,
+        67.0948,
+        68.4116,
+        69.0271,
+        67.9706,
+        68.9306,
+        68.4203
+      ],
+      "raw_nfes": [
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977
+      ],
+      "prelim_nfe_median": 977,
+      "prelim_runtime_ms_median": 68.4203,
+      "prelim_runtime_ms_iqr": 0.78775,
+      "prelim_iqr_ratio": 0.011513,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol2.614641e-07_atol2.614641e-09",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.614641e-07,
+      "atol": 2.6146410000000003e-09,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 6.726489356306835e-06,
+      "calib_total_nfe": 964,
+      "calib_origin": "p1b_ref_fhn_dopri8_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        66.2728,
+        66.8667,
+        68.9166,
+        68.0106,
+        69.0439,
+        69.5675,
+        70.4827
+      ],
+      "raw_nfes": [
+        964,
+        964,
+        964,
+        964,
+        964,
+        964,
+        964
+      ],
+      "prelim_nfe_median": 964,
+      "prelim_runtime_ms_median": 68.9166,
+      "prelim_runtime_ms_iqr": 1.86705,
+      "prelim_iqr_ratio": 0.027091,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol3.057773e-09_atol3.057773e-11",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.057773e-09,
+      "atol": 3.057773e-11,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.497944328370588e-07,
+      "calib_total_nfe": 1536,
+      "calib_origin": "p1b_ref_fhn_dopri8_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        107.2356,
+        103.5191,
+        102.1503,
+        102.993,
+        111.4227,
+        106.2972,
+        105.1085
+      ],
+      "raw_nfes": [
+        1536,
+        1536,
+        1536,
+        1536,
+        1536,
+        1536,
+        1536
+      ],
+      "prelim_nfe_median": 1536,
+      "prelim_runtime_ms_median": 105.1085,
+      "prelim_runtime_ms_iqr": 3.51035,
+      "prelim_iqr_ratio": 0.033397,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol3.410825e-09_atol3.410825e-11",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.410825e-09,
+      "atol": 3.4108250000000003e-11,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.961169745587227e-07,
+      "calib_total_nfe": 1497,
+      "calib_origin": "p1b_ref_fhn_dopri8_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        103.5463,
+        101.4569,
+        103.658,
+        108.0147,
+        105.898,
+        101.4388,
+        104.8506
+      ],
+      "raw_nfes": [
+        1497,
+        1497,
+        1497,
+        1497,
+        1497,
+        1497,
+        1497
+      ],
+      "prelim_nfe_median": 1497,
+      "prelim_runtime_ms_median": 103.658,
+      "prelim_runtime_ms_iqr": 2.8727,
+      "prelim_iqr_ratio": 0.027713,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol3.673816e-05_atol3.673816e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.673816e-05,
+      "atol": 3.673816e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 3.162996817454281e-05,
+      "calib_total_nfe": 639,
+      "calib_origin": "p1b_ref_fhn_dopri8_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        46.0264,
+        46.2584,
+        46.4459,
+        46.0575,
+        46.5089,
+        45.2101,
+        46.3211
+      ],
+      "raw_nfes": [
+        639,
+        639,
+        639,
+        639,
+        639,
+        639,
+        639
+      ],
+      "prelim_nfe_median": 639,
+      "prelim_runtime_ms_median": 46.2584,
+      "prelim_runtime_ms_iqr": 0.34155,
+      "prelim_iqr_ratio": 0.007384,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol3.724474e-09_atol3.724474e-11",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.724474e-09,
+      "atol": 3.724474e-11,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.89931835816283e-07,
+      "calib_total_nfe": 1497,
+      "calib_origin": "p1b_ref_fhn_dopri8_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        107.8404,
+        101.5809,
+        102.4061,
+        102.0427,
+        107.0042,
+        105.1249,
+        104.9849
+      ],
+      "raw_nfes": [
+        1497,
+        1497,
+        1497,
+        1497,
+        1497,
+        1497,
+        1497
+      ],
+      "prelim_nfe_median": 1497,
+      "prelim_runtime_ms_median": 104.9849,
+      "prelim_runtime_ms_iqr": 3.84015,
+      "prelim_iqr_ratio": 0.036578,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol4.325268e-05_atol4.325268e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.325268e-05,
+      "atol": 4.325268e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 2.6635816595257205e-05,
+      "calib_total_nfe": 639,
+      "calib_origin": "p1b_ref_fhn_dopri8_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        48.5085,
+        45.6534,
+        46.2536,
+        47.6066,
+        47.3534,
+        47.6014,
+        48.3746
+      ],
+      "raw_nfes": [
+        639,
+        639,
+        639,
+        639,
+        639,
+        639,
+        639
+      ],
+      "prelim_nfe_median": 639,
+      "prelim_runtime_ms_median": 47.6014,
+      "prelim_runtime_ms_iqr": 1.1871,
+      "prelim_iqr_ratio": 0.024938,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol4.407621e-05_atol4.407621e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.407621e-05,
+      "atol": 4.407621e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 3.649407979510104e-05,
+      "calib_total_nfe": 639,
+      "calib_origin": "p1b_ref_fhn_dopri8_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        45.072,
+        48.0987,
+        48.1504,
+        47.0407,
+        47.3201,
+        46.8108,
+        45.8509
+      ],
+      "raw_nfes": [
+        639,
+        639,
+        639,
+        639,
+        639,
+        639,
+        639
+      ],
+      "prelim_nfe_median": 639,
+      "prelim_runtime_ms_median": 47.0407,
+      "prelim_runtime_ms_iqr": 1.37855,
+      "prelim_iqr_ratio": 0.029305,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol4.427107e-05_atol4.427107e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.427107e-05,
+      "atol": 4.427107e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.7307873925357827e-05,
+      "calib_total_nfe": 626,
+      "calib_origin": "p1b_ref_fhn_dopri8_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        48.6893,
+        46.2294,
+        46.4384,
+        46.9247,
+        46.9757,
+        45.8221,
+        46.0775
+      ],
+      "raw_nfes": [
+        626,
+        626,
+        626,
+        626,
+        626,
+        626,
+        626
+      ],
+      "prelim_nfe_median": 626,
+      "prelim_runtime_ms_median": 46.4384,
+      "prelim_runtime_ms_iqr": 0.79675,
+      "prelim_iqr_ratio": 0.017157,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol4.439802e-05_atol4.439802e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.439802e-05,
+      "atol": 4.439802e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 7.806157197520137e-05,
+      "calib_total_nfe": 626,
+      "calib_origin": "p1b_ref_fhn_dopri8_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        46.3492,
+        45.7515,
+        45.2732,
+        45.168,
+        46.1858,
+        46.5467,
+        44.7693
+      ],
+      "raw_nfes": [
+        626,
+        626,
+        626,
+        626,
+        626,
+        626,
+        626
+      ],
+      "prelim_nfe_median": 626,
+      "prelim_runtime_ms_median": 45.7515,
+      "prelim_runtime_ms_iqr": 1.0469,
+      "prelim_iqr_ratio": 0.022882,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol4.460326e-05_atol4.460326e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.460326e-05,
+      "atol": 4.460326e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 6.484524394942967e-05,
+      "calib_total_nfe": 613,
+      "calib_origin": "p1b_ref_fhn_dopri8_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        44.1748,
+        43.9863,
+        45.7317,
+        43.9416,
+        44.6038,
+        46.8906,
+        44.7134
+      ],
+      "raw_nfes": [
+        613,
+        613,
+        613,
+        613,
+        613,
+        613,
+        613
+      ],
+      "prelim_nfe_median": 613,
+      "prelim_runtime_ms_median": 44.6038,
+      "prelim_runtime_ms_iqr": 1.142,
+      "prelim_iqr_ratio": 0.025603,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_dopri8_rtol4.622149e-05_atol4.622149e-07",
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.622149e-05,
+      "atol": 4.622149e-07,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 6.466342277378624e-05,
+      "calib_total_nfe": 626,
+      "calib_origin": "p1b_ref_fhn_dopri8_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        45.4407,
+        45.478,
+        47.1385,
+        45.161,
+        46.8465,
+        45.8201,
+        47.7457
+      ],
+      "raw_nfes": [
+        626,
+        626,
+        626,
+        626,
+        626,
+        626,
+        626
+      ],
+      "prelim_nfe_median": 626,
+      "prelim_runtime_ms_median": 45.8201,
+      "prelim_runtime_ms_iqr": 1.53315,
+      "prelim_iqr_ratio": 0.03346,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n1012",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 1012,
+      "actual_internal_steps": 1012,
+      "step_size": 0.04940711462450593,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.920869337169276e-08,
+      "calib_total_nfe": 4247,
+      "calib_origin": "p1b_ref_fhn_rk4_target0",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        168.8568,
+        173.4265,
+        172.4513,
+        207.0665,
+        175.8233,
+        177.9762,
+        171.8823
+      ],
+      "raw_nfes": [
+        4247,
+        4247,
+        4247,
+        4247,
+        4247,
+        4247,
+        4247
+      ],
+      "prelim_nfe_median": 4247,
+      "prelim_runtime_ms_median": 173.4265,
+      "prelim_runtime_ms_iqr": 4.73295,
+      "prelim_iqr_ratio": 0.027291,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n118",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 118,
+      "actual_internal_steps": 118,
+      "step_size": 0.423728813559322,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 0.0005727270511815842,
+      "calib_total_nfe": 671,
+      "calib_origin": "p1b_ref_fhn_rk4_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        35.1364,
+        35.2799,
+        36.215,
+        35.8453,
+        37.4893,
+        35.9187,
+        36.2231
+      ],
+      "raw_nfes": [
+        671,
+        671,
+        671,
+        671,
+        671,
+        671,
+        671
+      ],
+      "prelim_nfe_median": 671,
+      "prelim_runtime_ms_median": 35.9187,
+      "prelim_runtime_ms_iqr": 0.65645,
+      "prelim_iqr_ratio": 0.018276,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n1200",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 1200,
+      "actual_internal_steps": 1200,
+      "step_size": 0.041666666666666664,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 2.535825367700215e-08,
+      "calib_total_nfe": 4999,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        207.8812,
+        202.3301,
+        201.2401,
+        203.0134,
+        203.2938,
+        203.6808,
+        202.8021
+      ],
+      "raw_nfes": [
+        4999,
+        4999,
+        4999,
+        4999,
+        4999,
+        4999,
+        4999
+      ],
+      "prelim_nfe_median": 4999,
+      "prelim_runtime_ms_median": 203.0134,
+      "prelim_runtime_ms_iqr": 0.9212,
+      "prelim_iqr_ratio": 0.004538,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n150",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 150,
+      "actual_internal_steps": 150,
+      "step_size": 0.3333333333333333,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 0.00017878275310056547,
+      "calib_total_nfe": 799,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        40.6787,
+        41.3897,
+        39.8321,
+        40.5893,
+        41.6518,
+        42.1238,
+        40.0503
+      ],
+      "raw_nfes": [
+        799,
+        799,
+        799,
+        799,
+        799,
+        799,
+        799
+      ],
+      "prelim_nfe_median": 799,
+      "prelim_runtime_ms_median": 40.6787,
+      "prelim_runtime_ms_iqr": 1.20095,
+      "prelim_iqr_ratio": 0.029523,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n1600",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 1600,
+      "actual_internal_steps": 1600,
+      "step_size": 0.03125,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 7.4458463494498355e-09,
+      "calib_total_nfe": 6599,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        262.4093,
+        263.2511,
+        261.6017,
+        265.8744,
+        269.709,
+        268.358,
+        268.1168
+      ],
+      "raw_nfes": [
+        6599,
+        6599,
+        6599,
+        6599,
+        6599,
+        6599,
+        6599
+      ],
+      "prelim_nfe_median": 6599,
+      "prelim_runtime_ms_median": 265.8744,
+      "prelim_runtime_ms_iqr": 5.4072,
+      "prelim_iqr_ratio": 0.020337,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n192",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 192,
+      "actual_internal_steps": 192,
+      "step_size": 0.2604166666666667,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.8325321872269e-05,
+      "calib_total_nfe": 967,
+      "calib_origin": "p1b_ref_fhn_rk4_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        46.9702,
+        47.1766,
+        47.0989,
+        47.2187,
+        47.3999,
+        46.1951,
+        46.1355
+      ],
+      "raw_nfes": [
+        967,
+        967,
+        967,
+        967,
+        967,
+        967,
+        967
+      ],
+      "prelim_nfe_median": 967,
+      "prelim_runtime_ms_median": 47.0989,
+      "prelim_runtime_ms_iqr": 0.615,
+      "prelim_iqr_ratio": 0.013058,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n200",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 200,
+      "actual_internal_steps": 200,
+      "step_size": 0.25,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.024056207296155e-05,
+      "calib_total_nfe": 999,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        49.3588,
+        48.7847,
+        48.6157,
+        48.1541,
+        48.4969,
+        48.2017,
+        47.9294
+      ],
+      "raw_nfes": [
+        999,
+        999,
+        999,
+        999,
+        999,
+        999,
+        999
+      ],
+      "prelim_nfe_median": 999,
+      "prelim_runtime_ms_median": 48.4969,
+      "prelim_runtime_ms_iqr": 0.5223,
+      "prelim_iqr_ratio": 0.01077,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n2400",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 2400,
+      "actual_internal_steps": 2400,
+      "step_size": 0.020833333333333332,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.4823276259572066e-09,
+      "calib_total_nfe": 9799,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 4.9678645480832566e-08
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        395.2694,
+        384.19,
+        390.0973,
+        388.5562,
+        395.6099,
+        395.5977,
+        387.4508
+      ],
+      "raw_nfes": [
+        9799,
+        9799,
+        9799,
+        9799,
+        9799,
+        9799,
+        9799
+      ],
+      "prelim_nfe_median": 9799,
+      "prelim_runtime_ms_median": 390.0973,
+      "prelim_runtime_ms_iqr": 7.43005,
+      "prelim_iqr_ratio": 0.019047,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n300",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 300,
+      "actual_internal_steps": 300,
+      "step_size": 0.16666666666666666,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 8.047996337031227e-06,
+      "calib_total_nfe": 1399,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        66.8127,
+        63.6092,
+        62.8614,
+        64.3307,
+        64.8824,
+        64.6143,
+        65.4318
+      ],
+      "raw_nfes": [
+        1399,
+        1399,
+        1399,
+        1399,
+        1399,
+        1399,
+        1399
+      ],
+      "prelim_nfe_median": 1399,
+      "prelim_runtime_ms_median": 64.6143,
+      "prelim_runtime_ms_iqr": 1.18715,
+      "prelim_iqr_ratio": 0.018373,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n328",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 328,
+      "actual_internal_steps": 328,
+      "step_size": 0.1524390243902439,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.533213350816732e-06,
+      "calib_total_nfe": 1511,
+      "calib_origin": "p1b_ref_fhn_rk4_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        69.0727,
+        67.3633,
+        67.461,
+        67.909,
+        69.9155,
+        67.4255,
+        67.6426
+      ],
+      "raw_nfes": [
+        1511,
+        1511,
+        1511,
+        1511,
+        1511,
+        1511,
+        1511
+      ],
+      "prelim_nfe_median": 1511,
+      "prelim_runtime_ms_median": 67.6426,
+      "prelim_runtime_ms_iqr": 1.0476,
+      "prelim_iqr_ratio": 0.015487,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n400",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 400,
+      "actual_internal_steps": 400,
+      "step_size": 0.125,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 2.4034677652462793e-06,
+      "calib_total_nfe": 1799,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        77.8125,
+        78.9939,
+        78.0052,
+        80.6107,
+        82.4863,
+        80.9443,
+        78.42
+      ],
+      "raw_nfes": [
+        1799,
+        1799,
+        1799,
+        1799,
+        1799,
+        1799,
+        1799
+      ],
+      "prelim_nfe_median": 1799,
+      "prelim_runtime_ms_median": 78.9939,
+      "prelim_runtime_ms_iqr": 2.5649,
+      "prelim_iqr_ratio": 0.03247,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n565",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 565,
+      "actual_internal_steps": 565,
+      "step_size": 0.08849557522123894,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 5.377661507320912e-07,
+      "calib_total_nfe": 2459,
+      "calib_origin": "p1b_ref_fhn_rk4_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        105.2885,
+        103.1498,
+        104.2876,
+        104.1275,
+        107.414,
+        107.0625,
+        107.3927
+      ],
+      "raw_nfes": [
+        2459,
+        2459,
+        2459,
+        2459,
+        2459,
+        2459,
+        2459
+      ],
+      "prelim_nfe_median": 2459,
+      "prelim_runtime_ms_median": 105.2885,
+      "prelim_runtime_ms_iqr": 3.02005,
+      "prelim_iqr_ratio": 0.028684,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n600",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 600,
+      "actual_internal_steps": 600,
+      "step_size": 0.08333333333333333,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 4.318759025156087e-07,
+      "calib_total_nfe": 2599,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        112.0435,
+        108.0799,
+        111.9243,
+        111.708,
+        114.7469,
+        114.0133,
+        113.5351
+      ],
+      "raw_nfes": [
+        2599,
+        2599,
+        2599,
+        2599,
+        2599,
+        2599,
+        2599
+      ],
+      "prelim_nfe_median": 2599,
+      "prelim_runtime_ms_median": 112.0435,
+      "prelim_runtime_ms_iqr": 1.95805,
+      "prelim_iqr_ratio": 0.017476,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_fhn_rk4_cubic_n800",
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 800,
+      "actual_internal_steps": 800,
+      "step_size": 0.0625,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac",
+      "calib_num_rel_l2": 1.2562875972909117e-07,
+      "calib_total_nfe": 3399,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 5.227170960294545e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 5.500012325957782e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 5.7870951257318304e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006089162716273912
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        144.8102,
+        139.4411,
+        141.1863,
+        138.9118,
+        144.4159,
+        143.8834,
+        141.1697
+      ],
+      "raw_nfes": [
+        3399,
+        3399,
+        3399,
+        3399,
+        3399,
+        3399,
+        3399
+      ],
+      "prelim_nfe_median": 3399,
+      "prelim_runtime_ms_median": 141.1863,
+      "prelim_runtime_ms_iqr": 3.84425,
+      "prelim_iqr_ratio": 0.027228,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1.054128e-07_atol1.054128e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1.054128e-07,
+      "atol": 1.054128e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 6.871097584549062e-07,
+      "calib_total_nfe": 1478,
+      "calib_origin": "p1b_ref_lv_dopri5_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        127.7986,
+        123.8958,
+        128.6554,
+        121.2911,
+        128.3056,
+        128.7805,
+        126.0032
+      ],
+      "raw_nfes": [
+        1478,
+        1478,
+        1478,
+        1478,
+        1478,
+        1478,
+        1478
+      ],
+      "prelim_nfe_median": 1478,
+      "prelim_runtime_ms_median": 127.7986,
+      "prelim_runtime_ms_iqr": 3.531,
+      "prelim_iqr_ratio": 0.027629,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1.103704e-07_atol1.103704e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1.103704e-07,
+      "atol": 1.103704e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.953424908963112e-07,
+      "calib_total_nfe": 1484,
+      "calib_origin": "p1b_ref_lv_dopri5_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        125.8194,
+        125.6449,
+        123.9754,
+        129.712,
+        125.7692,
+        126.7026,
+        121.9738
+      ],
+      "raw_nfes": [
+        1484,
+        1484,
+        1484,
+        1484,
+        1484,
+        1484,
+        1484
+      ],
+      "prelim_nfe_median": 1484,
+      "prelim_runtime_ms_median": 125.7692,
+      "prelim_runtime_ms_iqr": 1.45085,
+      "prelim_iqr_ratio": 0.011536,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1.164661e-07_atol1.164661e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1.164661e-07,
+      "atol": 1.164661e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.3303623740930441e-06,
+      "calib_total_nfe": 1460,
+      "calib_origin": "p1b_ref_lv_dopri5_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        125.7689,
+        121.4322,
+        124.56,
+        125.703,
+        129.7038,
+        122.4071,
+        125.4974
+      ],
+      "raw_nfes": [
+        1460,
+        1460,
+        1460,
+        1460,
+        1460,
+        1460,
+        1460
+      ],
+      "prelim_nfe_median": 1460,
+      "prelim_runtime_ms_median": 125.4974,
+      "prelim_runtime_ms_iqr": 2.2524,
+      "prelim_iqr_ratio": 0.017948,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1.412538e-07_atol1.412538e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1.412538e-07,
+      "atol": 1.412538e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.6795123144640853e-06,
+      "calib_total_nfe": 1418,
+      "calib_origin": "p1b_ref_lv_dopri5_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        121.8743,
+        118.5666,
+        118.2298,
+        121.1219,
+        122.1053,
+        120.6777,
+        119.9824
+      ],
+      "raw_nfes": [
+        1418,
+        1418,
+        1418,
+        1418,
+        1418,
+        1418,
+        1418
+      ],
+      "prelim_nfe_median": 1418,
+      "prelim_runtime_ms_median": 120.6777,
+      "prelim_runtime_ms_iqr": 2.2236,
+      "prelim_iqr_ratio": 0.018426,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1e-05_atol1e-07",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.00010562015052125995,
+      "calib_total_nfe": 674,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        56.8099,
+        58.263,
+        57.7264,
+        57.9065,
+        60.5006,
+        60.5174,
+        57.7098
+      ],
+      "raw_nfes": [
+        674,
+        674,
+        674,
+        674,
+        674,
+        674,
+        674
+      ],
+      "prelim_nfe_median": 674,
+      "prelim_runtime_ms_median": 57.9065,
+      "prelim_runtime_ms_iqr": 1.6637,
+      "prelim_iqr_ratio": 0.028731,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1e-06_atol1e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-06,
+      "atol": 1e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 2.0382487149264557e-05,
+      "calib_total_nfe": 1028,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        89.8259,
+        84.1002,
+        85.5687,
+        86.6284,
+        86.4899,
+        88.2353,
+        86.6108
+      ],
+      "raw_nfes": [
+        1028,
+        1028,
+        1028,
+        1028,
+        1028,
+        1028,
+        1028
+      ],
+      "prelim_nfe_median": 1028,
+      "prelim_runtime_ms_median": 86.6108,
+      "prelim_runtime_ms_iqr": 1.40255,
+      "prelim_iqr_ratio": 0.016194,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1e-07_atol1e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-07,
+      "atol": 1e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.378798390573233e-07,
+      "calib_total_nfe": 1502,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        125.6594,
+        123.634,
+        124.0999,
+        127.7579,
+        128.6635,
+        127.0501,
+        124.7355
+      ],
+      "raw_nfes": [
+        1502,
+        1502,
+        1502,
+        1502,
+        1502,
+        1502,
+        1502
+      ],
+      "prelim_nfe_median": 1502,
+      "prelim_runtime_ms_median": 125.6594,
+      "prelim_runtime_ms_iqr": 2.9863,
+      "prelim_iqr_ratio": 0.023765,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1e-08_atol1e-10",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 3.452966698064096e-08,
+      "calib_total_nfe": 2258,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 1.0768833907511139e-07
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        189.0335,
+        189.5458,
+        186.5534,
+        189.3692,
+        190.5103,
+        191.3913,
+        197.2445
+      ],
+      "raw_nfes": [
+        2258,
+        2258,
+        2258,
+        2258,
+        2258,
+        2258,
+        2258
+      ],
+      "prelim_nfe_median": 2258,
+      "prelim_runtime_ms_median": 189.5458,
+      "prelim_runtime_ms_iqr": 1.74945,
+      "prelim_iqr_ratio": 0.00923,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1e-09_atol1e-11",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-09,
+      "atol": 1e-11,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.8494914418201336e-09,
+      "calib_total_nfe": 3452,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 1.0768833907511139e-07
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        285.0653,
+        284.658,
+        281.3475,
+        285.7155,
+        287.919,
+        290.5922,
+        293.1612
+      ],
+      "raw_nfes": [
+        3452,
+        3452,
+        3452,
+        3452,
+        3452,
+        3452,
+        3452
+      ],
+      "prelim_nfe_median": 3452,
+      "prelim_runtime_ms_median": 285.7155,
+      "prelim_runtime_ms_iqr": 4.39395,
+      "prelim_iqr_ratio": 0.015379,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol1e-10_atol1e-12",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.3440171565119412e-10,
+      "calib_total_nfe": 5258,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 1.0768833907511139e-07
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        446.9671,
+        438.6825,
+        430.5652,
+        440.3239,
+        441.4828,
+        430.7958,
+        448.8098
+      ],
+      "raw_nfes": [
+        5258,
+        5258,
+        5258,
+        5258,
+        5258,
+        5258,
+        5258
+      ],
+      "prelim_nfe_median": 5258,
+      "prelim_runtime_ms_median": 440.3239,
+      "prelim_runtime_ms_iqr": 9.4858,
+      "prelim_iqr_ratio": 0.021543,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol2.273340e-08_atol2.273340e-10",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.27334e-08,
+      "atol": 2.2733400000000001e-10,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.95705002077146e-08,
+      "calib_total_nfe": 1994,
+      "calib_origin": "p1b_ref_lv_dopri5_target0",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 1.0768833907511139e-07
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        163.8278,
+        165.1073,
+        166.2272,
+        166.2387,
+        164.9144,
+        167.0346,
+        166.7973
+      ],
+      "raw_nfes": [
+        1994,
+        1994,
+        1994,
+        1994,
+        1994,
+        1994,
+        1994
+      ],
+      "prelim_nfe_median": 1994,
+      "prelim_runtime_ms_median": 166.2272,
+      "prelim_runtime_ms_iqr": 1.50715,
+      "prelim_iqr_ratio": 0.009067,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol2.838996e-08_atol2.838996e-10",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.838996e-08,
+      "atol": 2.838996e-10,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.1683158983562503e-07,
+      "calib_total_nfe": 1904,
+      "calib_origin": "p1b_ref_lv_dopri5_target0",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        168.8928,
+        156.43,
+        163.5789,
+        157.2668,
+        167.3815,
+        161.6358,
+        160.2334
+      ],
+      "raw_nfes": [
+        1904,
+        1904,
+        1904,
+        1904,
+        1904,
+        1904,
+        1904
+      ],
+      "prelim_nfe_median": 1904,
+      "prelim_runtime_ms_median": 161.6358,
+      "prelim_runtime_ms_iqr": 6.7301,
+      "prelim_iqr_ratio": 0.041637,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol3.176245e-05_atol3.176245e-07",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.176245e-05,
+      "atol": 3.176245e-07,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.0002875589006344968,
+      "calib_total_nfe": 584,
+      "calib_origin": "p1b_ref_lv_dopri5_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        50.5716,
+        49.9999,
+        51.0788,
+        51.9306,
+        51.5506,
+        52.3958,
+        50.308
+      ],
+      "raw_nfes": [
+        584,
+        584,
+        584,
+        584,
+        584,
+        584,
+        584
+      ],
+      "prelim_nfe_median": 584,
+      "prelim_runtime_ms_median": 51.0788,
+      "prelim_runtime_ms_iqr": 1.3008,
+      "prelim_iqr_ratio": 0.025467,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol3.645311e-07_atol3.645311e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.645311e-07,
+      "atol": 3.6453110000000004e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 6.879107527514669e-06,
+      "calib_total_nfe": 1208,
+      "calib_origin": "p1b_ref_lv_dopri5_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        101.7961,
+        100.1669,
+        100.5742,
+        103.0958,
+        103.3725,
+        107.6805,
+        103.0195
+      ],
+      "raw_nfes": [
+        1208,
+        1208,
+        1208,
+        1208,
+        1208,
+        1208,
+        1208
+      ],
+      "prelim_nfe_median": 1208,
+      "prelim_runtime_ms_median": 103.0195,
+      "prelim_runtime_ms_iqr": 2.049,
+      "prelim_iqr_ratio": 0.019889,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol3.915510e-07_atol3.915510e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 3.91551e-07,
+      "atol": 3.91551e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 7.988613906605756e-06,
+      "calib_total_nfe": 1196,
+      "calib_origin": "p1b_ref_lv_dopri5_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        100.4562,
+        98.5081,
+        104.56,
+        99.5534,
+        104.6247,
+        102.2541,
+        103.5157
+      ],
+      "raw_nfes": [
+        1196,
+        1196,
+        1196,
+        1196,
+        1196,
+        1196,
+        1196
+      ],
+      "prelim_nfe_median": 1196,
+      "prelim_runtime_ms_median": 102.2541,
+      "prelim_runtime_ms_iqr": 4.03305,
+      "prelim_iqr_ratio": 0.039441,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol4.196427e-05_atol4.196427e-07",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.196427e-05,
+      "atol": 4.196427e-07,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.0004799438590487991,
+      "calib_total_nfe": 542,
+      "calib_origin": "p1b_ref_lv_dopri5_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        47.312,
+        46.6563,
+        46.3792,
+        47.5118,
+        49.748,
+        48.1938,
+        48.2566
+      ],
+      "raw_nfes": [
+        542,
+        542,
+        542,
+        542,
+        542,
+        542,
+        542
+      ],
+      "prelim_nfe_median": 542,
+      "prelim_runtime_ms_median": 47.5118,
+      "prelim_runtime_ms_iqr": 1.24105,
+      "prelim_iqr_ratio": 0.026121,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol4.355428e-05_atol4.355428e-07",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.355428e-05,
+      "atol": 4.3554280000000004e-07,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.0005424457251623641,
+      "calib_total_nfe": 536,
+      "calib_origin": "p1b_ref_lv_dopri5_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        47.6873,
+        47.5439,
+        45.9298,
+        47.2071,
+        48.6135,
+        46.0718,
+        47.1308
+      ],
+      "raw_nfes": [
+        536,
+        536,
+        536,
+        536,
+        536,
+        536,
+        536
+      ],
+      "prelim_nfe_median": 536,
+      "prelim_runtime_ms_median": 47.2071,
+      "prelim_runtime_ms_iqr": 1.0143,
+      "prelim_iqr_ratio": 0.021486,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol4.402454e-05_atol4.402454e-07",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.402454e-05,
+      "atol": 4.4024540000000003e-07,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.0005864374053901461,
+      "calib_total_nfe": 554,
+      "calib_origin": "p1b_ref_lv_dopri5_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        47.2357,
+        48.3694,
+        48.0776,
+        47.0481,
+        49.6962,
+        49.2197,
+        50.4098
+      ],
+      "raw_nfes": [
+        554,
+        554,
+        554,
+        554,
+        554,
+        554,
+        554
+      ],
+      "prelim_nfe_median": 554,
+      "prelim_runtime_ms_median": 48.3694,
+      "prelim_runtime_ms_iqr": 1.8013,
+      "prelim_iqr_ratio": 0.03724,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol4.831834e-07_atol4.831834e-09",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.831834e-07,
+      "atol": 4.831834e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.2848353726747176e-05,
+      "calib_total_nfe": 1130,
+      "calib_origin": "p1b_ref_lv_dopri5_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        98.8091,
+        94.893,
+        95.674,
+        96.5848,
+        97.5288,
+        95.1581,
+        93.475
+      ],
+      "raw_nfes": [
+        1130,
+        1130,
+        1130,
+        1130,
+        1130,
+        1130,
+        1130
+      ],
+      "prelim_nfe_median": 1130,
+      "prelim_runtime_ms_median": 95.674,
+      "prelim_runtime_ms_iqr": 2.03125,
+      "prelim_iqr_ratio": 0.021231,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol5.593779e-06_atol5.593779e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 5.593779e-06,
+      "atol": 5.593779e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 2.3450406431762243e-05,
+      "calib_total_nfe": 788,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        68.3866,
+        67.7253,
+        68.2768,
+        67.7582,
+        68.5183,
+        69.3523,
+        67.2658
+      ],
+      "raw_nfes": [
+        788,
+        788,
+        788,
+        788,
+        788,
+        788,
+        788
+      ],
+      "prelim_nfe_median": 788,
+      "prelim_runtime_ms_median": 68.2768,
+      "prelim_runtime_ms_iqr": 0.7107,
+      "prelim_iqr_ratio": 0.010409,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.392181e-06_atol7.392181e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.392181e-06,
+      "atol": 7.392181e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 2.71837739108673e-05,
+      "calib_total_nfe": 740,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        63.6474,
+        63.0907,
+        62.6785,
+        63.4794,
+        63.0241,
+        66.6903,
+        63.8125
+      ],
+      "raw_nfes": [
+        740,
+        740,
+        740,
+        740,
+        740,
+        740,
+        740
+      ],
+      "prelim_nfe_median": 740,
+      "prelim_runtime_ms_median": 63.4794,
+      "prelim_runtime_ms_iqr": 0.67255,
+      "prelim_iqr_ratio": 0.010595,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.844598e-06_atol7.844598e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.844598e-06,
+      "atol": 7.844598000000001e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 4.878376435102265e-05,
+      "calib_total_nfe": 722,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        64.7425,
+        61.0839,
+        62.1826,
+        61.5527,
+        63.2366,
+        61.3906,
+        64.2099
+      ],
+      "raw_nfes": [
+        722,
+        722,
+        722,
+        722,
+        722,
+        722,
+        722
+      ],
+      "prelim_nfe_median": 722,
+      "prelim_runtime_ms_median": 62.1826,
+      "prelim_runtime_ms_iqr": 2.2516,
+      "prelim_iqr_ratio": 0.036209,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.855646e-06_atol7.855646e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.855646e-06,
+      "atol": 7.855646e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 4.825216193870609e-05,
+      "calib_total_nfe": 722,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        62.7771,
+        62.3122,
+        61.6124,
+        62.8209,
+        62.1398,
+        64.4728,
+        67.3246
+      ],
+      "raw_nfes": [
+        722,
+        722,
+        722,
+        722,
+        722,
+        722,
+        722
+      ],
+      "prelim_nfe_median": 722,
+      "prelim_runtime_ms_median": 62.7771,
+      "prelim_runtime_ms_iqr": 1.42085,
+      "prelim_iqr_ratio": 0.022633,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.859119e-06_atol7.859119e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.859119e-06,
+      "atol": 7.859118999999999e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 4.807231166459229e-05,
+      "calib_total_nfe": 722,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        65.1162,
+        61.9835,
+        61.449,
+        62.7536,
+        63.8368,
+        62.846,
+        61.5346
+      ],
+      "raw_nfes": [
+        722,
+        722,
+        722,
+        722,
+        722,
+        722,
+        722
+      ],
+      "prelim_nfe_median": 722,
+      "prelim_runtime_ms_median": 62.7536,
+      "prelim_runtime_ms_iqr": 1.58235,
+      "prelim_iqr_ratio": 0.025215,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.860642e-06_atol7.860642e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.860642e-06,
+      "atol": 7.860642000000001e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.195957420664235e-05,
+      "calib_total_nfe": 728,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        64.5077,
+        62.6039,
+        61.0865,
+        59.8352,
+        61.5559,
+        64.1577,
+        62.6458
+      ],
+      "raw_nfes": [
+        728,
+        728,
+        728,
+        728,
+        728,
+        728,
+        728
+      ],
+      "prelim_nfe_median": 728,
+      "prelim_runtime_ms_median": 62.6039,
+      "prelim_runtime_ms_iqr": 2.08055,
+      "prelim_iqr_ratio": 0.033234,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.868119e-06_atol7.868119e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.868119e-06,
+      "atol": 7.868119e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.235823070855214e-05,
+      "calib_total_nfe": 728,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        62.7067,
+        61.6514,
+        63.4792,
+        61.9627,
+        62.9712,
+        63.2151,
+        64.2611
+      ],
+      "raw_nfes": [
+        728,
+        728,
+        728,
+        728,
+        728,
+        728,
+        728
+      ],
+      "prelim_nfe_median": 728,
+      "prelim_runtime_ms_median": 62.9712,
+      "prelim_runtime_ms_iqr": 1.01245,
+      "prelim_iqr_ratio": 0.016078,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.879553e-06_atol7.879553e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.879553e-06,
+      "atol": 7.879553e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.294088395597679e-05,
+      "calib_total_nfe": 728,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        62.7248,
+        63.4749,
+        62.043,
+        63.8027,
+        64.4851,
+        64.7815,
+        64.9771
+      ],
+      "raw_nfes": [
+        728,
+        728,
+        728,
+        728,
+        728,
+        728,
+        728
+      ],
+      "prelim_nfe_median": 728,
+      "prelim_runtime_ms_median": 63.8027,
+      "prelim_runtime_ms_iqr": 1.53345,
+      "prelim_iqr_ratio": 0.024034,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.897564e-06_atol7.897564e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.897564e-06,
+      "atol": 7.897564000000001e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.378935733357749e-05,
+      "calib_total_nfe": 728,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        63.5062,
+        62.1269,
+        61.2552,
+        60.4304,
+        60.9611,
+        61.4042,
+        65.3644
+      ],
+      "raw_nfes": [
+        728,
+        728,
+        728,
+        728,
+        728,
+        728,
+        728
+      ],
+      "prelim_nfe_median": 728,
+      "prelim_runtime_ms_median": 61.4042,
+      "prelim_runtime_ms_iqr": 1.7084,
+      "prelim_iqr_ratio": 0.027822,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.926878e-06_atol7.926878e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.926878e-06,
+      "atol": 7.926878e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.490601934653078e-05,
+      "calib_total_nfe": 728,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        63.1759,
+        62.4278,
+        61.5537,
+        63.0339,
+        64.1517,
+        64.6757,
+        63.0425
+      ],
+      "raw_nfes": [
+        728,
+        728,
+        728,
+        728,
+        728,
+        728,
+        728
+      ],
+      "prelim_nfe_median": 728,
+      "prelim_runtime_ms_median": 63.0425,
+      "prelim_runtime_ms_iqr": 0.93295,
+      "prelim_iqr_ratio": 0.014799,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol7.998533e-06_atol7.998533e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 7.998533e-06,
+      "atol": 7.998533e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 9.491690342954822e-05,
+      "calib_total_nfe": 704,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        62.131,
+        60.3262,
+        61.4325,
+        61.4479,
+        61.0142,
+        60.368,
+        62.6944
+      ],
+      "raw_nfes": [
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704
+      ],
+      "prelim_nfe_median": 704,
+      "prelim_runtime_ms_median": 61.4325,
+      "prelim_runtime_ms_iqr": 1.09835,
+      "prelim_iqr_ratio": 0.017879,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri5_rtol8.519559e-06_atol8.519559e-08",
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 8.519559e-06,
+      "atol": 8.519559e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.04902722790975e-05,
+      "calib_total_nfe": 728,
+      "calib_origin": "p1b_ref_lv_dopri5_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        63.3938,
+        61.4027,
+        61.8564,
+        62.7922,
+        64.1318,
+        60.9422,
+        64.4854
+      ],
+      "raw_nfes": [
+        728,
+        728,
+        728,
+        728,
+        728,
+        728,
+        728
+      ],
+      "prelim_nfe_median": 728,
+      "prelim_runtime_ms_median": 62.7922,
+      "prelim_runtime_ms_iqr": 2.13325,
+      "prelim_iqr_ratio": 0.033973,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1.568050e-04_atol1.568050e-06",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 0.000156805,
+      "atol": 1.56805e-06,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.00047477565963926225,
+      "calib_total_nfe": 678,
+      "calib_origin": "p1b_ref_lv_dopri8_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        48.6558,
+        47.41,
+        47.0958,
+        47.2613,
+        48.4638,
+        49.6158,
+        49.6678
+      ],
+      "raw_nfes": [
+        678,
+        678,
+        678,
+        678,
+        678,
+        678,
+        678
+      ],
+      "prelim_nfe_median": 678,
+      "prelim_runtime_ms_median": 48.4638,
+      "prelim_runtime_ms_iqr": 1.80015,
+      "prelim_iqr_ratio": 0.037144,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1.860996e-04_atol1.860996e-06",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 0.0001860996,
+      "atol": 1.860996e-06,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.0005148282797985327,
+      "calib_total_nfe": 652,
+      "calib_origin": "p1b_ref_lv_dopri8_target4",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        44.9615,
+        45.7248,
+        46.1655,
+        45.9649,
+        49.6962,
+        47.2818,
+        44.6457
+      ],
+      "raw_nfes": [
+        652,
+        652,
+        652,
+        652,
+        652,
+        652,
+        652
+      ],
+      "prelim_nfe_median": 652,
+      "prelim_runtime_ms_median": 45.9649,
+      "prelim_runtime_ms_iqr": 1.3805,
+      "prelim_iqr_ratio": 0.030034,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-04_atol1e-06",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 0.0001,
+      "atol": 1e-06,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.00037198842079643813,
+      "calib_total_nfe": 717,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        50.1822,
+        49.2748,
+        49.496,
+        50.8786,
+        52.6112,
+        51.4691,
+        52.3085
+      ],
+      "raw_nfes": [
+        717,
+        717,
+        717,
+        717,
+        717,
+        717,
+        717
+      ],
+      "prelim_nfe_median": 717,
+      "prelim_runtime_ms_median": 50.8786,
+      "prelim_runtime_ms_iqr": 2.0497,
+      "prelim_iqr_ratio": 0.040286,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-05_atol1e-07",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 7.378603724495667e-05,
+      "calib_total_nfe": 925,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        62.1224,
+        62.2654,
+        63.5119,
+        63.5768,
+        65.536,
+        64.9624,
+        64.2669
+      ],
+      "raw_nfes": [
+        925,
+        925,
+        925,
+        925,
+        925,
+        925,
+        925
+      ],
+      "prelim_nfe_median": 925,
+      "prelim_runtime_ms_median": 63.5768,
+      "prelim_runtime_ms_iqr": 1.726,
+      "prelim_iqr_ratio": 0.027148,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-06_atol1e-08",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-06,
+      "atol": 1e-08,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.866110025528249e-05,
+      "calib_total_nfe": 1198,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        82.3685,
+        81.3098,
+        80.3109,
+        79.3545,
+        79.8461,
+        81.8477,
+        83.1947
+      ],
+      "raw_nfes": [
+        1198,
+        1198,
+        1198,
+        1198,
+        1198,
+        1198,
+        1198
+      ],
+      "prelim_nfe_median": 1198,
+      "prelim_runtime_ms_median": 81.3098,
+      "prelim_runtime_ms_iqr": 2.0296,
+      "prelim_iqr_ratio": 0.024961,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-07_atol1e-09",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-07,
+      "atol": 1e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 4.32187955829051e-06,
+      "calib_total_nfe": 1562,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        109.2145,
+        103.6439,
+        108.5569,
+        106.2254,
+        105.0532,
+        107.3373,
+        105.6108
+      ],
+      "raw_nfes": [
+        1562,
+        1562,
+        1562,
+        1562,
+        1562,
+        1562,
+        1562
+      ],
+      "prelim_nfe_median": 1562,
+      "prelim_runtime_ms_median": 106.2254,
+      "prelim_runtime_ms_iqr": 2.6151,
+      "prelim_iqr_ratio": 0.024618,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-08_atol1e-10",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-08,
+      "atol": 1e-10,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.4091777418083869e-06,
+      "calib_total_nfe": 1978,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        133.9555,
+        130.8698,
+        130.2239,
+        131.0574,
+        133.4704,
+        134.5011,
+        131.5061
+      ],
+      "raw_nfes": [
+        1978,
+        1978,
+        1978,
+        1978,
+        1978,
+        1978,
+        1978
+      ],
+      "prelim_nfe_median": 1978,
+      "prelim_runtime_ms_median": 131.5061,
+      "prelim_runtime_ms_iqr": 2.74935,
+      "prelim_iqr_ratio": 0.020907,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-09_atol1e-11",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-09,
+      "atol": 1e-11,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 4.131363463344057e-07,
+      "calib_total_nfe": 2498,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        171.5008,
+        166.4828,
+        165.3989,
+        167.0558,
+        164.0647,
+        170.1094,
+        165.0371
+      ],
+      "raw_nfes": [
+        2498,
+        2498,
+        2498,
+        2498,
+        2498,
+        2498,
+        2498
+      ],
+      "prelim_nfe_median": 2498,
+      "prelim_runtime_ms_median": 166.4828,
+      "prelim_runtime_ms_iqr": 3.3646,
+      "prelim_iqr_ratio": 0.02021,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-10_atol1e-12",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.0768833907511139e-07,
+      "calib_total_nfe": 3187,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 1.0768833907511139e-07
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        215.923,
+        209.8738,
+        208.4807,
+        208.4384,
+        209.895,
+        206.5195,
+        212.3036
+      ],
+      "raw_nfes": [
+        3187,
+        3187,
+        3187,
+        3187,
+        3187,
+        3187,
+        3187
+      ],
+      "prelim_nfe_median": 3187,
+      "prelim_runtime_ms_median": 209.8738,
+      "prelim_runtime_ms_iqr": 2.63975,
+      "prelim_iqr_ratio": 0.012578,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol2.667672e-07_atol2.667672e-09",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 2.667672e-07,
+      "atol": 2.667672e-09,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 7.448615735428504e-06,
+      "calib_total_nfe": 1419,
+      "calib_origin": "p1b_ref_lv_dopri8_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        95.7461,
+        95.7733,
+        94.755,
+        95.0381,
+        98.1532,
+        97.0024,
+        101.2885
+      ],
+      "raw_nfes": [
+        1419,
+        1419,
+        1419,
+        1419,
+        1419,
+        1419,
+        1419
+      ],
+      "prelim_nfe_median": 1419,
+      "prelim_runtime_ms_median": 95.7733,
+      "prelim_runtime_ms_iqr": 2.1857,
+      "prelim_iqr_ratio": 0.022822,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_dopri8_rtol4.600305e-09_atol4.600305e-11",
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "precision": "float64",
+      "interp": null,
+      "requested_internal_steps": null,
+      "actual_internal_steps": null,
+      "step_size": null,
+      "rtol": 4.600305e-09,
+      "atol": 4.6003050000000006e-11,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 9.182016592420933e-07,
+      "calib_total_nfe": 2121,
+      "calib_origin": "p1b_ref_lv_dopri8_target1",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        148.191,
+        140.1104,
+        142.5991,
+        139.6573,
+        143.5645,
+        141.0781,
+        147.2025
+      ],
+      "raw_nfes": [
+        2121,
+        2121,
+        2121,
+        2121,
+        2121,
+        2121,
+        2121
+      ],
+      "prelim_nfe_median": 2121,
+      "prelim_runtime_ms_median": 142.5991,
+      "prelim_runtime_ms_iqr": 4.78925,
+      "prelim_iqr_ratio": 0.033585,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n100",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 100,
+      "actual_internal_steps": 100,
+      "step_size": 0.15,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.0006033790679308681,
+      "calib_total_nfe": 549,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        28.7489,
+        28.9218,
+        27.7326,
+        28.4674,
+        29.6853,
+        31.1941,
+        28.5251
+      ],
+      "raw_nfes": [
+        549,
+        549,
+        549,
+        549,
+        549,
+        549,
+        549
+      ],
+      "prelim_nfe_median": 549,
+      "prelim_runtime_ms_median": 28.7489,
+      "prelim_runtime_ms_iqr": 0.8073,
+      "prelim_iqr_ratio": 0.028081,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n1200",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 1200,
+      "actual_internal_steps": 1200,
+      "step_size": 0.0125,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 2.0874150310223092e-07,
+      "calib_total_nfe": 4949,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        200.041,
+        198.4897,
+        198.1893,
+        197.1588,
+        199.8741,
+        203.3861,
+        201.0811
+      ],
+      "raw_nfes": [
+        4949,
+        4949,
+        4949,
+        4949,
+        4949,
+        4949,
+        4949
+      ],
+      "prelim_nfe_median": 4949,
+      "prelim_runtime_ms_median": 199.8741,
+      "prelim_runtime_ms_iqr": 2.22155,
+      "prelim_iqr_ratio": 0.011115,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n1422",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 1422,
+      "actual_internal_steps": 1422,
+      "step_size": 0.010548523206751054,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.0817762551650363e-07,
+      "calib_total_nfe": 5837,
+      "calib_origin": "p1b_ref_lv_rk4_target0",
+      "eligible_budgets": [
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        239.8206,
+        224.0061,
+        228.8923,
+        230.1636,
+        238.9881,
+        236.1206,
+        239.6622
+      ],
+      "raw_nfes": [
+        5837,
+        5837,
+        5837,
+        5837,
+        5837,
+        5837,
+        5837
+      ],
+      "prelim_nfe_median": 5837,
+      "prelim_runtime_ms_median": 236.1206,
+      "prelim_runtime_ms_iqr": 9.7972,
+      "prelim_iqr_ratio": 0.041492,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n150",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 150,
+      "actual_internal_steps": 150,
+      "step_size": 0.1,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.00037271946259171047,
+      "calib_total_nfe": 749,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        36.3541,
+        36.8748,
+        36.179,
+        36.0357,
+        37.3065,
+        37.4862,
+        36.6763
+      ],
+      "raw_nfes": [
+        749,
+        749,
+        749,
+        749,
+        749,
+        749,
+        749
+      ],
+      "prelim_nfe_median": 749,
+      "prelim_runtime_ms_median": 36.6763,
+      "prelim_runtime_ms_iqr": 0.8241,
+      "prelim_iqr_ratio": 0.02247,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n1600",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 1600,
+      "actual_internal_steps": 1600,
+      "step_size": 0.009375,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 6.78445456072329e-08,
+      "calib_total_nfe": 6549,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 1.0768833907511139e-07
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        268.0256,
+        257.5243,
+        260.4008,
+        256.9886,
+        264.1954,
+        263.8647,
+        263.0957
+      ],
+      "raw_nfes": [
+        6549,
+        6549,
+        6549,
+        6549,
+        6549,
+        6549,
+        6549
+      ],
+      "prelim_nfe_median": 6549,
+      "prelim_runtime_ms_median": 263.0957,
+      "prelim_runtime_ms_iqr": 5.0675,
+      "prelim_iqr_ratio": 0.019261,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n200",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 200,
+      "actual_internal_steps": 200,
+      "step_size": 0.075,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 0.00015840408721518102,
+      "calib_total_nfe": 949,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        44.7721,
+        43.8193,
+        42.9118,
+        43.0799,
+        46.8482,
+        43.4767,
+        43.3087
+      ],
+      "raw_nfes": [
+        949,
+        949,
+        949,
+        949,
+        949,
+        949,
+        949
+      ],
+      "prelim_nfe_median": 949,
+      "prelim_runtime_ms_median": 43.4767,
+      "prelim_runtime_ms_iqr": 1.1014,
+      "prelim_iqr_ratio": 0.025333,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n2400",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 2400,
+      "actual_internal_steps": 2400,
+      "step_size": 0.00625,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.3442516304593183e-08,
+      "calib_total_nfe": 9749,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 0,
+          "error_budget": 1.0768833907511139e-07
+        },
+        {
+          "budget_idx": 1,
+          "error_budget": 9.316956524948245e-07
+        },
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        385.6554,
+        381.4378,
+        378.8145,
+        392.6695,
+        393.796,
+        382.1635,
+        389.4881
+      ],
+      "raw_nfes": [
+        9749,
+        9749,
+        9749,
+        9749,
+        9749,
+        9749,
+        9749
+      ],
+      "prelim_nfe_median": 9749,
+      "prelim_runtime_ms_median": 385.6554,
+      "prelim_runtime_ms_iqr": 9.27815,
+      "prelim_iqr_ratio": 0.024058,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n255",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 255,
+      "actual_internal_steps": 255,
+      "step_size": 0.058823529411764705,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 7.040085913296844e-05,
+      "calib_total_nfe": 1169,
+      "calib_origin": "p1b_ref_lv_rk4_target3",
+      "eligible_budgets": [
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        52.9655,
+        51.774,
+        52.1347,
+        51.6413,
+        54.9037,
+        52.2976,
+        51.586
+      ],
+      "raw_nfes": [
+        1169,
+        1169,
+        1169,
+        1169,
+        1169,
+        1169,
+        1169
+      ],
+      "prelim_nfe_median": 1169,
+      "prelim_runtime_ms_median": 52.1347,
+      "prelim_runtime_ms_iqr": 0.9239,
+      "prelim_iqr_ratio": 0.017721,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n300",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 300,
+      "actual_internal_steps": 300,
+      "step_size": 0.05,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 3.995186770333302e-05,
+      "calib_total_nfe": 1349,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        61.3901,
+        59.4594,
+        58.6992,
+        60.6824,
+        58.789,
+        58.9008,
+        60.4109
+      ],
+      "raw_nfes": [
+        1349,
+        1349,
+        1349,
+        1349,
+        1349,
+        1349,
+        1349
+      ],
+      "prelim_nfe_median": 1349,
+      "prelim_runtime_ms_median": 59.4594,
+      "prelim_runtime_ms_iqr": 1.70175,
+      "prelim_iqr_ratio": 0.02862,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n400",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 400,
+      "actual_internal_steps": 400,
+      "step_size": 0.0375,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.4290268492775898e-05,
+      "calib_total_nfe": 1749,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        76.6185,
+        67.7566,
+        74.382,
+        74.6364,
+        78.0127,
+        76.4678,
+        75.6771
+      ],
+      "raw_nfes": [
+        1749,
+        1749,
+        1749,
+        1749,
+        1749,
+        1749,
+        1749
+      ],
+      "prelim_nfe_median": 1749,
+      "prelim_runtime_ms_median": 75.6771,
+      "prelim_runtime_ms_iqr": 2.03395,
+      "prelim_iqr_ratio": 0.026877,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n465",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 465,
+      "actual_internal_steps": 465,
+      "step_size": 0.03225806451612903,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 8.086583008000428e-06,
+      "calib_total_nfe": 2009,
+      "calib_origin": "p1b_ref_lv_rk4_target2",
+      "eligible_budgets": [
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        85.182,
+        87.998,
+        84.3266,
+        85.3527,
+        86.3847,
+        85.0582,
+        85.3408
+      ],
+      "raw_nfes": [
+        2009,
+        2009,
+        2009,
+        2009,
+        2009,
+        2009,
+        2009
+      ],
+      "prelim_nfe_median": 2009,
+      "prelim_runtime_ms_median": 85.3408,
+      "prelim_runtime_ms_iqr": 0.7486,
+      "prelim_iqr_ratio": 0.008772,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n600",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 600,
+      "actual_internal_steps": 600,
+      "step_size": 0.025,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 3.060584344594791e-06,
+      "calib_total_nfe": 2549,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        108.1563,
+        106.4089,
+        106.3547,
+        105.5557,
+        105.6715,
+        106.1022,
+        107.333
+      ],
+      "raw_nfes": [
+        2549,
+        2549,
+        2549,
+        2549,
+        2549,
+        2549,
+        2549
+      ],
+      "prelim_nfe_median": 2549,
+      "prelim_runtime_ms_median": 106.3547,
+      "prelim_runtime_ms_iqr": 0.9841,
+      "prelim_iqr_ratio": 0.009253,
+      "high_variability_flag": false
+    },
+    {
+      "candidate_id": "exp4b_lv_rk4_cubic_n800",
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "precision": "float64",
+      "interp": "cubic",
+      "requested_internal_steps": 800,
+      "actual_internal_steps": 800,
+      "step_size": 0.01875,
+      "rtol": null,
+      "atol": null,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf",
+      "calib_num_rel_l2": 1.0241470092288493e-06,
+      "calib_total_nfe": 3349,
+      "calib_origin": "phase1_initial",
+      "eligible_budgets": [
+        {
+          "budget_idx": 2,
+          "error_budget": 8.060824378322853e-06
+        },
+        {
+          "budget_idx": 3,
+          "error_budget": 6.974046673307295e-05
+        },
+        {
+          "budget_idx": 4,
+          "error_budget": 0.0006033790679308681
+        }
+      ],
+      "status": "SUCCESS",
+      "raw_runtimes_ms": [
+        139.3925,
+        136.4969,
+        135.9208,
+        135.6988,
+        138.5894,
+        141.2164,
+        137.792
+      ],
+      "raw_nfes": [
+        3349,
+        3349,
+        3349,
+        3349,
+        3349,
+        3349,
+        3349
+      ],
+      "prelim_nfe_median": 3349,
+      "prelim_runtime_ms_median": 137.792,
+      "prelim_runtime_ms_iqr": 2.7821,
+      "prelim_iqr_ratio": 0.020191,
+      "high_variability_flag": false
+    }
+  ]
+}

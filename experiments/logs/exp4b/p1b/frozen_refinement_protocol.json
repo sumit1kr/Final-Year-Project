@@ -1,0 +1,42 @@
+{
+  "schema_version": "exp4b_p1b_frozen_v1",
+  "original_calibration_dir": "runs/exp4b_calib/20261229T051359Z_exp4b_calib",
+  "original_record_count": 72,
+  "locked_targets_unrounded": {
+    "lv": [
+      1.0768833907511135e-07,
+      9.316956524948245e-07,
+      8.060824378322853e-06,
+      6.974046673307295e-05,
+      0.0006033790679308683
+    ],
+    "fhn": [
+      4.967864548083256e-08,
+      5.227170960294545e-07,
+      5.500012325957782e-06,
+      5.7870951257318304e-05,
+      0.0006089162716273911
+    ]
+  },
+  "matching_rules": {
+    "primary_rel_tol": 0.1,
+    "secondary_rel_tol": 0.25,
+    "exploratory_rel_tol": 0.5,
+    "space": "log10_error_space",
+    "tie_breaking": "(abs(log10(err / target)), err, candidate_id)"
+  },
+  "refinement_limits": {
+    "max_additional_unique_per_system_solver_target": 12,
+    "rk4_bounds": [
+      100,
+      2400
+    ],
+    "adaptive_rtol_bounds": [
+      1e-10,
+      0.001
+    ],
+    "atol_rule": "atol = rtol * 0.01",
+    "accuracy_only_no_runtime_no_nfe_guidance": true
+  },
+  "created_utc": "2026-12-29T05:36:00.682023+00:00"
+}

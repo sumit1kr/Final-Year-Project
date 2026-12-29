@@ -47,7 +47,7 @@ We chose [five key references](literature/README.md#why-these-five) to guide our
 
 We expected that more calls would take more time **within the same setup**, but each solver might have a different time cost per call.
 
-We tested this by changing the workload first (1A–1C), the solver second (2A), network width in [Experiment 3A](docs/experiments/exp3a/README.md), and numerical tolerance & precision in [Experiment 4A](docs/experiments/exp4a/README.md) (`float64` primary + separate `float32` sensitivity, `20` configs, `300` measured solves). Matched-accuracy solver comparison (Exp 4B) and depth scaling (Exp 3B) remain pending.
+We tested this by changing the workload first (1A–1C), the solver second (2A), network width in [Experiment 3A](docs/experiments/exp3a/README.md), numerical tolerance & precision in [Experiment 4A](docs/experiments/exp4a/README.md) (`float64` primary + separate `float32`, `300` solves), and matched-accuracy solver comparison in [Experiment 4B](docs/experiments/exp4b/README.md) (`Method A`: `2/9` full agreement, `11/27` inversions; `Method B`: `5/10` full agreement, `9/30` inversions). Depth scaling (Exp 3B) and stiffness studies (Exp 5/6) remain pending.
 
 [Research plan and scope](docs/research/approved_scope.md)
 
@@ -105,7 +105,8 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [1C](docs/experiments/exp1/README.md) | Used RK4 with 25 to 800 steps over the same time interval. | Each extra call added less time on average. We wanted to compare solvers on the same task. |
 | [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
 | [3A · width scaling done](docs/experiments/exp3a/README.md) | `5 × 3` fresh LV models (`11` validated, `22` configs, `330` solves): `+6.73%` RK4 runtime at fixed `800` NFE (`W64→W256`), `11/11` Dopri5/RK4 inversions (`1.66×–1.80×`). | **Final multi-seed width study completed.** Exp 3B (depth) planned. |
-| [4A · tolerance done](docs/experiments/exp4a/README.md) | `Dopri5` `T1–T5` on LV & FHN (`float64` primary + separate `float32`, `300` solves): `R² > 0.9997` within precision, `LV T1` blow-up, `float32 T5` `2.1×–3.9×` slower with `613×–1,171×` worse error. | **Exp 4A completed.** Exp 4B (matched accuracy) pending. |
+| [4A · tolerance done](docs/experiments/exp4a/README.md) | `Dopri5` `T1–T5` on LV & FHN (`float64` primary + separate `float32`, `300` solves): `R² > 0.9997` within precision, `LV T1` blow-up, `float32 T5` `2.1×–3.9×` slower with `613×–1,171×` worse error. | **Exp 4A completed.** |
+| [4B · matched accuracy done](docs/experiments/exp4b/README.md) | `RK4` (cubic), `Dopri5`, `Dopri8` in `float64` (`135` calib; `3,850` timed-study solves): **Method A** `2/9` full agreement (`11/27` inversions, max `+19.96%`); **Method B** `5/10` (`9/30` inversions, max `+66.73%`). | **Exp 4B completed & audited.** Next: Exp 3B / Exp 5–6. |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
@@ -142,7 +143,8 @@ We also used one CPU setup. In the longer simulations we asked for more output p
 - **Experiment 3B depth scaling:** **`PLANNED / NOT EXECUTED`**.
 - **Failed-model diagnostic benchmarking (`W16 / W32 s42`):** **`OPTIONAL / NOT EXECUTED`**.
 - **Experiment 4A (tolerance & precision sensitivity):** **`COMPLETED & AUDITED`** (`float64` primary + separate `float32` sensitivity, `20` configs, `300` measured solves, `0` high-variability flags).
-- **Experiment 4B (matched-accuracy solver comparison):** **`PENDING`**.
+- **Experiment 4B (matched-accuracy solver comparison):** **`COMPLETED & INDEPENDENTLY AUDITED`** (`135` separate calibration configs; `2,230` warmups + `1,620` measured = `3,850` total timed-study solves; `0` high-variability flags; **Method A** `2/9` full agreement / `11/27` inversions; **Method B** `5/10` / `9/30` inversions).
+- **Next roadmap:** **Exp 3B** (depth scaling), **Exp 5A/5B** (Van der Pol stiffness), **Exp 6A/6B** (Robertson stress test), and optional `W16/W32` diagnostic benchmarking.
 
 [Current progress](docs/STATUS.md) · [Experiment 3A results](docs/experiments/exp3a/README.md) · [Width study protocol](docs/experiments/phase1_exp3_model_complexity_protocol.md)
 

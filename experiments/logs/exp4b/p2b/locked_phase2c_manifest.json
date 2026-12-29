@@ -1,0 +1,799 @@
+{
+  "schema_version": "exp4b_p2c_manifest_v1",
+  "experiment": "STAGE_1_EXP4B_PHASE2C_METHOD_B_FINAL_EVAL",
+  "source_p2b_run_id": "20261229T061519Z_exp4b_p2b",
+  "budget_count_per_system": 5,
+  "total_budget_groups": 10,
+  "config_count": 30,
+  "unique_selected_candidates": 30,
+  "planned_warmups_per_config": 20,
+  "planned_measured_per_config": 15,
+  "selections": {
+    "lv": [
+      {
+        "budget_idx": 0,
+        "error_budget": 1.0768833907511139e-07,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_lv_rk4_cubic_n1600",
+            "prelim_median_ms": 263.0957,
+            "nfe": 6549,
+            "num_rel_l2": 6.78445456072329e-08,
+            "pool_size": 2
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_lv_dopri5_rtol2.273340e-08_atol2.273340e-10",
+            "prelim_median_ms": 166.2272,
+            "nfe": 1994,
+            "num_rel_l2": 8.95705002077146e-08,
+            "pool_size": 4
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_lv_dopri8_rtol1e-10_atol1e-12",
+            "prelim_median_ms": 209.8738,
+            "nfe": 3187,
+            "num_rel_l2": 1.0768833907511139e-07,
+            "pool_size": 1
+          }
+        }
+      },
+      {
+        "budget_idx": 1,
+        "error_budget": 9.316956524948245e-07,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_lv_rk4_cubic_n1200",
+            "prelim_median_ms": 199.8741,
+            "nfe": 4949,
+            "num_rel_l2": 2.0874150310223092e-07,
+            "pool_size": 4
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_lv_dopri5_rtol1e-07_atol1e-09",
+            "prelim_median_ms": 125.6594,
+            "nfe": 1502,
+            "num_rel_l2": 8.378798390573233e-07,
+            "pool_size": 8
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_lv_dopri8_rtol4.600305e-09_atol4.600305e-11",
+            "prelim_median_ms": 142.5991,
+            "nfe": 2121,
+            "num_rel_l2": 9.182016592420933e-07,
+            "pool_size": 3
+          }
+        }
+      },
+      {
+        "budget_idx": 2,
+        "error_budget": 8.060824378322853e-06,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_lv_rk4_cubic_n600",
+            "prelim_median_ms": 106.3547,
+            "nfe": 2549,
+            "num_rel_l2": 3.060584344594791e-06,
+            "pool_size": 6
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_lv_dopri5_rtol3.915510e-07_atol3.915510e-09",
+            "prelim_median_ms": 102.2541,
+            "nfe": 1196,
+            "num_rel_l2": 7.988613906605756e-06,
+            "pool_size": 12
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_lv_dopri8_rtol2.667672e-07_atol2.667672e-09",
+            "prelim_median_ms": 95.7733,
+            "nfe": 1419,
+            "num_rel_l2": 7.448615735428504e-06,
+            "pool_size": 6
+          }
+        }
+      },
+      {
+        "budget_idx": 3,
+        "error_budget": 6.974046673307295e-05,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_lv_rk4_cubic_n300",
+            "prelim_median_ms": 59.4594,
+            "nfe": 1349,
+            "num_rel_l2": 3.995186770333302e-05,
+            "pool_size": 9
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_lv_dopri5_rtol7.844598e-06_atol7.844598e-08",
+            "prelim_median_ms": 62.1826,
+            "nfe": 722,
+            "num_rel_l2": 4.878376435102265e-05,
+            "pool_size": 19
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_lv_dopri8_rtol1e-06_atol1e-08",
+            "prelim_median_ms": 81.3098,
+            "nfe": 1198,
+            "num_rel_l2": 1.866110025528249e-05,
+            "pool_size": 7
+          }
+        }
+      },
+      {
+        "budget_idx": 4,
+        "error_budget": 0.0006033790679308681,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_lv_rk4_cubic_n100",
+            "prelim_median_ms": 28.7489,
+            "nfe": 549,
+            "num_rel_l2": 0.0006033790679308681,
+            "pool_size": 13
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_lv_dopri5_rtol4.355428e-05_atol4.355428e-07",
+            "prelim_median_ms": 47.2071,
+            "nfe": 536,
+            "num_rel_l2": 0.0005424457251623641,
+            "pool_size": 31
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_lv_dopri8_rtol1.860996e-04_atol1.860996e-06",
+            "prelim_median_ms": 45.9649,
+            "nfe": 652,
+            "num_rel_l2": 0.0005148282797985327,
+            "pool_size": 11
+          }
+        }
+      }
+    ],
+    "fhn": [
+      {
+        "budget_idx": 0,
+        "error_budget": 4.9678645480832566e-08,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_fhn_rk4_cubic_n1012",
+            "prelim_median_ms": 173.4265,
+            "nfe": 4247,
+            "num_rel_l2": 4.920869337169276e-08,
+            "pool_size": 4
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_fhn_dopri5_rtol3.621860e-08_atol3.621860e-10",
+            "prelim_median_ms": 126.4575,
+            "nfe": 1466,
+            "num_rel_l2": 4.2518733329611836e-08,
+            "pool_size": 4
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_fhn_dopri8_rtol1e-10_atol1e-12",
+            "prelim_median_ms": 151.2726,
+            "nfe": 2212,
+            "num_rel_l2": 4.9678645480832566e-08,
+            "pool_size": 1
+          }
+        }
+      },
+      {
+        "budget_idx": 1,
+        "error_budget": 5.227170960294545e-07,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_fhn_rk4_cubic_n600",
+            "prelim_median_ms": 112.0435,
+            "nfe": 2599,
+            "num_rel_l2": 4.318759025156087e-07,
+            "pool_size": 6
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_fhn_dopri5_rtol2.569822e-07_atol2.569822e-09",
+            "prelim_median_ms": 90.5985,
+            "nfe": 1016,
+            "num_rel_l2": 5.007996032601412e-07,
+            "pool_size": 8
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_fhn_dopri8_rtol3.410825e-09_atol3.410825e-11",
+            "prelim_median_ms": 103.658,
+            "nfe": 1497,
+            "num_rel_l2": 4.961169745587227e-07,
+            "pool_size": 4
+          }
+        }
+      },
+      {
+        "budget_idx": 2,
+        "error_budget": 5.500012325957782e-06,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_fhn_rk4_cubic_n400",
+            "prelim_median_ms": 78.9939,
+            "nfe": 1799,
+            "num_rel_l2": 2.4034677652462793e-06,
+            "pool_size": 8
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_fhn_dopri5_rtol1.655329e-06_atol1.655329e-08",
+            "prelim_median_ms": 65.5727,
+            "nfe": 734,
+            "num_rel_l2": 5.271471548312024e-06,
+            "pool_size": 10
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_fhn_dopri8_rtol2.249951e-07_atol2.249951e-09",
+            "prelim_median_ms": 68.4206,
+            "nfe": 977,
+            "num_rel_l2": 4.891862621334929e-06,
+            "pool_size": 11
+          }
+        }
+      },
+      {
+        "budget_idx": 3,
+        "error_budget": 5.7870951257318304e-05,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_fhn_rk4_cubic_n200",
+            "prelim_median_ms": 48.4969,
+            "nfe": 999,
+            "num_rel_l2": 5.024056207296155e-05,
+            "pool_size": 11
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_fhn_dopri5_rtol1e-05_atol1e-07",
+            "prelim_median_ms": 49.9487,
+            "nfe": 548,
+            "num_rel_l2": 5.442516302446468e-05,
+            "pool_size": 11
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_fhn_dopri8_rtol3.673816e-05_atol3.673816e-07",
+            "prelim_median_ms": 46.2584,
+            "nfe": 639,
+            "num_rel_l2": 3.162996817454281e-05,
+            "pool_size": 19
+          }
+        }
+      },
+      {
+        "budget_idx": 4,
+        "error_budget": 0.0006089162716273912,
+        "selected": {
+          "rk4": {
+            "candidate_id": "exp4b_fhn_rk4_cubic_n118",
+            "prelim_median_ms": 35.9187,
+            "nfe": 671,
+            "num_rel_l2": 0.0005727270511815842,
+            "pool_size": 14
+          },
+          "dopri5": {
+            "candidate_id": "exp4b_fhn_dopri5_rtol7.079458e-05_atol7.079458e-07",
+            "prelim_median_ms": 37.6828,
+            "nfe": 404,
+            "num_rel_l2": 0.0004911834672604533,
+            "pool_size": 12
+          },
+          "dopri8": {
+            "candidate_id": "exp4b_fhn_dopri8_rtol1e-03_atol1e-05",
+            "prelim_median_ms": 32.0948,
+            "nfe": 418,
+            "num_rel_l2": 0.0006089162716273912,
+            "pool_size": 24
+          }
+        }
+      }
+    ]
+  },
+  "configs": [
+    {
+      "config_id": "p2c_lv_B0_rk4",
+      "budget_idx": 0,
+      "error_budget": 1.0768833907511139e-07,
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_lv_rk4_cubic_n1600",
+      "interp": "cubic",
+      "step_size": 0.009375,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 6.78445456072329e-08,
+      "calib_total_nfe": 6549,
+      "prelim_median_ms": 263.0957,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B0_dopri5",
+      "budget_idx": 0,
+      "error_budget": 1.0768833907511139e-07,
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_lv_dopri5_rtol2.273340e-08_atol2.273340e-10",
+      "interp": null,
+      "step_size": null,
+      "rtol": 2.27334e-08,
+      "atol": 2.2733400000000001e-10,
+      "calib_num_rel_l2": 8.95705002077146e-08,
+      "calib_total_nfe": 1994,
+      "prelim_median_ms": 166.2272,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B0_dopri8",
+      "budget_idx": 0,
+      "error_budget": 1.0768833907511139e-07,
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-10_atol1e-12",
+      "interp": null,
+      "step_size": null,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "calib_num_rel_l2": 1.0768833907511139e-07,
+      "calib_total_nfe": 3187,
+      "prelim_median_ms": 209.8738,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B1_rk4",
+      "budget_idx": 1,
+      "error_budget": 9.316956524948245e-07,
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_lv_rk4_cubic_n1200",
+      "interp": "cubic",
+      "step_size": 0.0125,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 2.0874150310223092e-07,
+      "calib_total_nfe": 4949,
+      "prelim_median_ms": 199.8741,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B1_dopri5",
+      "budget_idx": 1,
+      "error_budget": 9.316956524948245e-07,
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_lv_dopri5_rtol1e-07_atol1e-09",
+      "interp": null,
+      "step_size": null,
+      "rtol": 1e-07,
+      "atol": 1e-09,
+      "calib_num_rel_l2": 8.378798390573233e-07,
+      "calib_total_nfe": 1502,
+      "prelim_median_ms": 125.6594,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B1_dopri8",
+      "budget_idx": 1,
+      "error_budget": 9.316956524948245e-07,
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_lv_dopri8_rtol4.600305e-09_atol4.600305e-11",
+      "interp": null,
+      "step_size": null,
+      "rtol": 4.600305e-09,
+      "atol": 4.6003050000000006e-11,
+      "calib_num_rel_l2": 9.182016592420933e-07,
+      "calib_total_nfe": 2121,
+      "prelim_median_ms": 142.5991,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B2_rk4",
+      "budget_idx": 2,
+      "error_budget": 8.060824378322853e-06,
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_lv_rk4_cubic_n600",
+      "interp": "cubic",
+      "step_size": 0.025,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 3.060584344594791e-06,
+      "calib_total_nfe": 2549,
+      "prelim_median_ms": 106.3547,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B2_dopri5",
+      "budget_idx": 2,
+      "error_budget": 8.060824378322853e-06,
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_lv_dopri5_rtol3.915510e-07_atol3.915510e-09",
+      "interp": null,
+      "step_size": null,
+      "rtol": 3.91551e-07,
+      "atol": 3.91551e-09,
+      "calib_num_rel_l2": 7.988613906605756e-06,
+      "calib_total_nfe": 1196,
+      "prelim_median_ms": 102.2541,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B2_dopri8",
+      "budget_idx": 2,
+      "error_budget": 8.060824378322853e-06,
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_lv_dopri8_rtol2.667672e-07_atol2.667672e-09",
+      "interp": null,
+      "step_size": null,
+      "rtol": 2.667672e-07,
+      "atol": 2.667672e-09,
+      "calib_num_rel_l2": 7.448615735428504e-06,
+      "calib_total_nfe": 1419,
+      "prelim_median_ms": 95.7733,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B3_rk4",
+      "budget_idx": 3,
+      "error_budget": 6.974046673307295e-05,
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_lv_rk4_cubic_n300",
+      "interp": "cubic",
+      "step_size": 0.05,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 3.995186770333302e-05,
+      "calib_total_nfe": 1349,
+      "prelim_median_ms": 59.4594,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B3_dopri5",
+      "budget_idx": 3,
+      "error_budget": 6.974046673307295e-05,
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_lv_dopri5_rtol7.844598e-06_atol7.844598e-08",
+      "interp": null,
+      "step_size": null,
+      "rtol": 7.844598e-06,
+      "atol": 7.844598000000001e-08,
+      "calib_num_rel_l2": 4.878376435102265e-05,
+      "calib_total_nfe": 722,
+      "prelim_median_ms": 62.1826,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B3_dopri8",
+      "budget_idx": 3,
+      "error_budget": 6.974046673307295e-05,
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_lv_dopri8_rtol1e-06_atol1e-08",
+      "interp": null,
+      "step_size": null,
+      "rtol": 1e-06,
+      "atol": 1e-08,
+      "calib_num_rel_l2": 1.866110025528249e-05,
+      "calib_total_nfe": 1198,
+      "prelim_median_ms": 81.3098,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B4_rk4",
+      "budget_idx": 4,
+      "error_budget": 0.0006033790679308681,
+      "system_key": "lv",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_lv_rk4_cubic_n100",
+      "interp": "cubic",
+      "step_size": 0.15,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 0.0006033790679308681,
+      "calib_total_nfe": 549,
+      "prelim_median_ms": 28.7489,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B4_dopri5",
+      "budget_idx": 4,
+      "error_budget": 0.0006033790679308681,
+      "system_key": "lv",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_lv_dopri5_rtol4.355428e-05_atol4.355428e-07",
+      "interp": null,
+      "step_size": null,
+      "rtol": 4.355428e-05,
+      "atol": 4.3554280000000004e-07,
+      "calib_num_rel_l2": 0.0005424457251623641,
+      "calib_total_nfe": 536,
+      "prelim_median_ms": 47.2071,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_lv_B4_dopri8",
+      "budget_idx": 4,
+      "error_budget": 0.0006033790679308681,
+      "system_key": "lv",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_lv_dopri8_rtol1.860996e-04_atol1.860996e-06",
+      "interp": null,
+      "step_size": null,
+      "rtol": 0.0001860996,
+      "atol": 1.860996e-06,
+      "calib_num_rel_l2": 0.0005148282797985327,
+      "calib_total_nfe": 652,
+      "prelim_median_ms": 45.9649,
+      "checkpoint_path": "models/checkpoints/lv_h64.pt",
+      "checkpoint_sha256": "45beee209a40699ad196103d35396f3913154b8902b3954194d3048d147d5bcf"
+    },
+    {
+      "config_id": "p2c_fhn_B0_rk4",
+      "budget_idx": 0,
+      "error_budget": 4.9678645480832566e-08,
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_fhn_rk4_cubic_n1012",
+      "interp": "cubic",
+      "step_size": 0.04940711462450593,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 4.920869337169276e-08,
+      "calib_total_nfe": 4247,
+      "prelim_median_ms": 173.4265,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B0_dopri5",
+      "budget_idx": 0,
+      "error_budget": 4.9678645480832566e-08,
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_fhn_dopri5_rtol3.621860e-08_atol3.621860e-10",
+      "interp": null,
+      "step_size": null,
+      "rtol": 3.62186e-08,
+      "atol": 3.62186e-10,
+      "calib_num_rel_l2": 4.2518733329611836e-08,
+      "calib_total_nfe": 1466,
+      "prelim_median_ms": 126.4575,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B0_dopri8",
+      "budget_idx": 0,
+      "error_budget": 4.9678645480832566e-08,
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-10_atol1e-12",
+      "interp": null,
+      "step_size": null,
+      "rtol": 1e-10,
+      "atol": 1e-12,
+      "calib_num_rel_l2": 4.9678645480832566e-08,
+      "calib_total_nfe": 2212,
+      "prelim_median_ms": 151.2726,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B1_rk4",
+      "budget_idx": 1,
+      "error_budget": 5.227170960294545e-07,
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_fhn_rk4_cubic_n600",
+      "interp": "cubic",
+      "step_size": 0.08333333333333333,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 4.318759025156087e-07,
+      "calib_total_nfe": 2599,
+      "prelim_median_ms": 112.0435,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B1_dopri5",
+      "budget_idx": 1,
+      "error_budget": 5.227170960294545e-07,
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_fhn_dopri5_rtol2.569822e-07_atol2.569822e-09",
+      "interp": null,
+      "step_size": null,
+      "rtol": 2.569822e-07,
+      "atol": 2.569822e-09,
+      "calib_num_rel_l2": 5.007996032601412e-07,
+      "calib_total_nfe": 1016,
+      "prelim_median_ms": 90.5985,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B1_dopri8",
+      "budget_idx": 1,
+      "error_budget": 5.227170960294545e-07,
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_fhn_dopri8_rtol3.410825e-09_atol3.410825e-11",
+      "interp": null,
+      "step_size": null,
+      "rtol": 3.410825e-09,
+      "atol": 3.4108250000000003e-11,
+      "calib_num_rel_l2": 4.961169745587227e-07,
+      "calib_total_nfe": 1497,
+      "prelim_median_ms": 103.658,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B2_rk4",
+      "budget_idx": 2,
+      "error_budget": 5.500012325957782e-06,
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_fhn_rk4_cubic_n400",
+      "interp": "cubic",
+      "step_size": 0.125,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 2.4034677652462793e-06,
+      "calib_total_nfe": 1799,
+      "prelim_median_ms": 78.9939,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B2_dopri5",
+      "budget_idx": 2,
+      "error_budget": 5.500012325957782e-06,
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_fhn_dopri5_rtol1.655329e-06_atol1.655329e-08",
+      "interp": null,
+      "step_size": null,
+      "rtol": 1.655329e-06,
+      "atol": 1.655329e-08,
+      "calib_num_rel_l2": 5.271471548312024e-06,
+      "calib_total_nfe": 734,
+      "prelim_median_ms": 65.5727,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B2_dopri8",
+      "budget_idx": 2,
+      "error_budget": 5.500012325957782e-06,
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_fhn_dopri8_rtol2.249951e-07_atol2.249951e-09",
+      "interp": null,
+      "step_size": null,
+      "rtol": 2.249951e-07,
+      "atol": 2.249951e-09,
+      "calib_num_rel_l2": 4.891862621334929e-06,
+      "calib_total_nfe": 977,
+      "prelim_median_ms": 68.4206,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B3_rk4",
+      "budget_idx": 3,
+      "error_budget": 5.7870951257318304e-05,
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_fhn_rk4_cubic_n200",
+      "interp": "cubic",
+      "step_size": 0.25,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 5.024056207296155e-05,
+      "calib_total_nfe": 999,
+      "prelim_median_ms": 48.4969,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B3_dopri5",
+      "budget_idx": 3,
+      "error_budget": 5.7870951257318304e-05,
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_fhn_dopri5_rtol1e-05_atol1e-07",
+      "interp": null,
+      "step_size": null,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "calib_num_rel_l2": 5.442516302446468e-05,
+      "calib_total_nfe": 548,
+      "prelim_median_ms": 49.9487,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B3_dopri8",
+      "budget_idx": 3,
+      "error_budget": 5.7870951257318304e-05,
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_fhn_dopri8_rtol3.673816e-05_atol3.673816e-07",
+      "interp": null,
+      "step_size": null,
+      "rtol": 3.673816e-05,
+      "atol": 3.673816e-07,
+      "calib_num_rel_l2": 3.162996817454281e-05,
+      "calib_total_nfe": 639,
+      "prelim_median_ms": 46.2584,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B4_rk4",
+      "budget_idx": 4,
+      "error_budget": 0.0006089162716273912,
+      "system_key": "fhn",
+      "solver_name": "rk4",
+      "candidate_id": "exp4b_fhn_rk4_cubic_n118",
+      "interp": "cubic",
+      "step_size": 0.423728813559322,
+      "rtol": null,
+      "atol": null,
+      "calib_num_rel_l2": 0.0005727270511815842,
+      "calib_total_nfe": 671,
+      "prelim_median_ms": 35.9187,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B4_dopri5",
+      "budget_idx": 4,
+      "error_budget": 0.0006089162716273912,
+      "system_key": "fhn",
+      "solver_name": "dopri5",
+      "candidate_id": "exp4b_fhn_dopri5_rtol7.079458e-05_atol7.079458e-07",
+      "interp": null,
+      "step_size": null,
+      "rtol": 7.079458e-05,
+      "atol": 7.079458e-07,
+      "calib_num_rel_l2": 0.0004911834672604533,
+      "calib_total_nfe": 404,
+      "prelim_median_ms": 37.6828,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    },
+    {
+      "config_id": "p2c_fhn_B4_dopri8",
+      "budget_idx": 4,
+      "error_budget": 0.0006089162716273912,
+      "system_key": "fhn",
+      "solver_name": "dopri8",
+      "candidate_id": "exp4b_fhn_dopri8_rtol1e-03_atol1e-05",
+      "interp": null,
+      "step_size": null,
+      "rtol": 0.001,
+      "atol": 1e-05,
+      "calib_num_rel_l2": 0.0006089162716273912,
+      "calib_total_nfe": 418,
+      "prelim_median_ms": 32.0948,
+      "checkpoint_path": "models/checkpoints/fhn_h64.pt",
+      "checkpoint_sha256": "da8e631dae4bcccb1b681a446df20977b4504969e35c8a11a240e662397e51ac"
+    }
+  ]
+}

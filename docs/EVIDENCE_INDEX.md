@@ -18,6 +18,7 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Exp 3A primary pilot benchmarked `W64/128/256` (`6` configs, `90` solves, `0` flags); `14.97×` params → `+12.4%` `T_f` | Measurement & derived | Single seed (`42`); confirmed by final 3-seed study | [Pilot details](experiments/exp3a/pilot.md) · [Public JSON](../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results_public.json) · [CSV](../experiments/logs/exp3a_pilot_primary/exp3a_pilot_primary_results.csv) · [Audit](../experiments/audit_exp3a_primary.py) |
 | Exp 3A final multi-seed trained `15` models (`11` validated, `4` failed) & benchmarked `22` configs (`330` solves, `0` flags) | Measurement & derived | Independently audited; `11/11` solver inversions | [Final results](experiments/exp3a/final.md) · [Train logs](../experiments/logs/exp3a_final/train/) · [Bench JSON](../experiments/logs/exp3a_final/bench/exp3a_final_primary_results_public.json) · [Bench CSV](../experiments/logs/exp3a_final/bench/exp3a_final_primary_results.csv) · [Audit](../experiments/audit_exp3a_final.py) · [Checkpoints](../models/checkpoints/exp3a/final/) |
 | Exp 4A `float64` primary (`10` configs, `150` solves) & separate `float32` sensitivity (`10` configs, `150` solves) | Measurement & derived | Independently audited; `LV T1` blow-up & `float32 T5` degradation verified | [Exp 4A hub](experiments/exp4a/README.md) · [Results](experiments/exp4a/results.md) · [Logs](../experiments/logs/exp4a/) · [Audit](../experiments/audit_exp4a.py) · [Runner](../experiments/stage1_exp4a_runner.py) |
+| Exp 4B matched-accuracy solver comparison (`135` calib; `2,230` warmups + `1,620` measured = `3,850` timed solves) | Measurement & derived | Independently audited across all 5 phases; Method A (`2/9`, `11/27`) & Method B (`5/10`, `9/30`) kept separate | [Exp 4B hub](experiments/exp4b/README.md) · [Calibration](experiments/exp4b/calibration.md) · [Method A](experiments/exp4b/method_a.md) · [Method B](experiments/exp4b/method_b.md) · [Logs](../experiments/logs/exp4b/) · [Audit](../experiments/audit_exp4b.py) · [Plots](../experiments/exp4b_plots.py) |
 
 ## Research inventory (separated, no double-counting)
 
@@ -30,6 +31,10 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Exp 3A final multi-seed (`42, 100, 2026`) | `15` trained (`11` validated) | `22` | `330` | `165` RK4 (`NFE=800`) + `165` Dopri5 |
 | Exp 4A primary (`float64`) | `2` (`lv_h64`, `fhn_h64`, reused) | `10` | `150` | `T1–T5` × `LV/FHN` (`LV T1` diverged) |
 | Exp 4A sensitivity (`float32`, separate) | `2` (`lv_h64`, `fhn_h64`, reused) | `10` | `150` | `T1–T5` × `LV/FHN` (`LV T3` reproduced `698` NFE) |
+| Exp 4B Phase 1A/1B calibration (separate, untimed) | `2` (`lv_h64`, `fhn_h64`, reused) | `135` | `0` (untimed) | `115` primary + `20` `RK4 linear` diagnostic |
+| Exp 4B Phase 2A — Method A (`±10%`) | `2` (`lv_h64`, `fhn_h64`, reused) | `27` | `405` | `540` warmups + `405` measured (`15` rounds) |
+| Exp 4B Phase 2B — Method B screening | `2` (`lv_h64`, `fhn_h64`, reused) | `105` | `735` | `1,050` warmups + `735` measured (`7` each) |
+| Exp 4B Phase 2C — Method B final (+ `2` supp) | `2` (`lv_h64`, `fhn_h64`, reused) | `32` | `480` | `640` warmups + `480` measured (`15` rounds) |
 
 [Data and model inputs](methods.md) · [All checkpoints](../models/checkpoints/) · [Spectral code](../experiments/phase1_spectral_diagnostics.py) · [Spectral results](../experiments/logs/phase1_spectral_diagnostics.json) · [Figure code](../analysis/figures.py)
 
