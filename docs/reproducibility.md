@@ -72,7 +72,7 @@ python -B experiments/stage1_exp3a_runner.py --mode final --group primary --repo
 python -B experiments/stage1_exp3a_runner.py --mode pilot --group diagnostic --execute-exp3a
 ```
 
-Current status: Exp 3A width scaling **FINAL MULTI-SEED COMPLETED**, Exp 4A tolerance & precision sensitivity **COMPLETED (`float64` primary + separate `float32`)**, Exp 4B matched-accuracy **PENDING**, Exp 3B depth scaling **PLANNED / NOT EXECUTED**, `W16/W32` diagnostic benchmarking **OPTIONAL / NOT EXECUTED**.
+Current status: Exp 3A width scaling **FINAL MULTI-SEED COMPLETED**, Exp 4A tolerance & precision sensitivity **COMPLETED (`float64` primary + separate `float32`)**, Exp 4B matched-accuracy **COMPLETED & AUDITED**, Exp 3B depth scaling **PLANNED / NOT EXECUTED**, `W16/W32` diagnostic benchmarking **OPTIONAL / NOT EXECUTED**.
 
 ## Experiment 4A (COMPLETED & AUDITED)
 
@@ -86,6 +86,19 @@ python -B experiments/stage1_exp4a_runner.py --precision float64 --system both -
 ```
 
 `audit_exp4a.py` uses only the Python standard library to verify all `20` unique configs, `300` raw timing and `300` raw NFE observations, `NFE == 2 + 6 * (accepted + rejected)`, all shared `CSV/JSON` fields, all `12` sensitivity regressions, precision ratios, checkpoint hashes, `DOP853` reference convergence, `LV float32 T3 NFE = 698`, and both `LV T1` blow-up diagnostics. `exp4a_plots.py --output-dir` regenerates all `18` PNGs (`10` `float64` + `8` comparative) from public JSON without reading existing PNGs.
+
+## Experiment 4B (COMPLETED & INDEPENDENTLY AUDITED)
+
+### Read-only audit, tests & 32-figure regeneration (no new benchmarks)
+
+```sh
+python -B experiments/audit_exp4b.py
+python -B experiments/exp4b_plots.py --output-dir <empty_output_dir>
+python -B -m unittest -v tests/test_exp4b_correctness.py
+python -B -m unittest -v tests/test_exp4b_phase2a.py
+```
+
+`audit_exp4b.py` verifies all five phases (`p1a`, `p1b`, `p2a`, `p2b`, `p2c`), all `4` `torchdiffeq==0.2.5` NFE identities, `.npz` trajectory error recomputation (when `numpy` is installed), manifest & checkpoint hashes, all `30` locked Method B selections, `2,230` warmups + `1,620` measured = `3,850` total timed-study solves, Method A (`2/9`, `6/9`, `11/27`, max `+19.96%`), Method B (`5/10`, `5/10`, `9/30`, max `+66.73%`), and supplementary Policy A vs B (`4/10` agree, `1/10` A faster, `5/10` B faster). `exp4b_plots.py --output-dir` regenerates all `32` PNGs (`3 + 7 + 10 + 12`) from sanitized public JSON only.
 
 ## Future authorized execution only
 

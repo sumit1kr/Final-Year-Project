@@ -1,0 +1,26 @@
+{
+  "schema_version": "exp4b_p2c_analysis_protocol_v1",
+  "created_utc": "2026-12-29T06:27:32.092964+00:00",
+  "original_manifest_sha256": "38e26e9117ff3a8750a71773f6d0845ce26e34352e232425b8eb3634885fe417",
+  "supplementary_manifest_sha256": "36c00b79046c2a7520d5dbc068251c8bd00a048d1ab4944c52b977b3811ccc08",
+  "original_config_count": 30,
+  "supplementary_unique_count": 2,
+  "total_unique_execution_count": 32,
+  "warmup_runs_per_config": 20,
+  "measured_runs_per_config": 15,
+  "total_warmups": 640,
+  "total_measured_solves": 480,
+  "total_solves": 1120,
+  "phase2c_order_seed": 777,
+  "phase2b_order_seed": 2026,
+  "bootstrap_seed": 42,
+  "bootstrap_resamples": 2000,
+  "practical_sensitivity_thresholds_pct": [
+    1.0,
+    2.0,
+    5.0
+  ],
+  "iqr_high_variability_threshold": 0.1,
+  "pairwise_direction": "s2 - s1 for pairs (rk4, dopri5), (rk4, dopri8), (dopri5, dopri8)",
+  "penalty_formula": "100 * (runtime_of_min_NFE_solver / fastest_evaluated_runtime - 1)"
+}

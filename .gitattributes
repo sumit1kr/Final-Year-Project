@@ -5,3 +5,6 @@
 /docs/experiments/*exp2a*.md -text
 /docs/experiments/phase1_exp3_model_complexity_protocol.md -text
 /archive/original-training/training/train.py -text
+/experiments/logs/exp4b/p2a/locked_method_a_manifest.json -text
+/experiments/logs/exp4b/p2b/locked_phase2c_manifest.json -text
+/experiments/logs/exp4b/p2c/supplementary_min_nfe_manifest.json -text
