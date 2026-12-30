@@ -42,5 +42,9 @@ All scripts stay in their original locations to keep imports and historical prov
 | **Exp 5A (P3)** | `stage1_exp5a_phase3_full.py` | Benchmark | Frozen protocol + P1 | `168` configs (`2,520` obs) + `10` PNGs | No (runs bench) |
 | **Exp 5A (All)** | `audit_exp5a.py` | Audit | `experiments/logs/exp5a/` | Full tie-aware pass/fail report | **Yes (read-only)** |
 | **Exp 5A (All)** | `exp5a_plots.py` | Plot | `experiments/logs/exp5a/phase3_full/` | `10` PNGs (`--output-dir`) | **Yes** |
+| **Exp 5A (P4)** | `exp5a_phase4_hidden_work.py` | Analysis/Plot | `phase3_full/` JSON | `56` pairs CSV/JSON + `6` PNGs | **Yes (read-only)** |
+| **Exp 5A (P4)** | `exp5a_phase4_solver_aware.py` | Analysis/Plot | `phase3_full/` JSON | Models `A–K` CSV/JSON + `8` PNGs | **Yes (read-only)** |
+| **Exp 5A (P4)** | `exp5a_phase4_ranking.py` | Analysis/Plot | `phase3_full/` + `phase4_solver_aware/` | OOF preds, `28`-grp ranking + `3` PNGs | **Yes (read-only)** |
+| **Exp 5A (P4)** | `audit_exp5a_phase4.py` | Audit | `experiments/logs/exp5a/` | Pairs, `A–E` LOMO & ranking pass/fail | **Yes (read-only)** |
 
 **Core report generator:** [`analysis/figures.py`](../analysis/figures.py) generates the 9 main figures (`--output-dir` defaults to `runs/regenerated_figures/main`; `--only D01` refreshes only the workflow diagram).

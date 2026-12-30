@@ -33,12 +33,12 @@ A system is **stiff** when it mixes a **very slow drift** with **sudden fast jum
 | **`5A-I` · primary (`1e-5/1e-7`)** | `1, 2, 5, 10, 25` | `50, 100` | **`[25, 50]`** | `1 / 7` | `1 / 7` | **`+278.93%`** (`μ=10`) | `201` | `2` |
 | **`5A-I` · secondary (`1e-7/1e-9`)** | `1, 2, 5, 10, 25` | `50, 100` | **`[25, 50]`** | `3 / 7` | `4 / 7` | **`+358.21%`** (`μ=10`) | `333` | `0` |
 | **`5A-II` · primary (`1e-5/1e-7`)** | `1, 2, 5, 10, 25` | `50, 100` | **`[25, 50]`** | `2 / 7` | `3 / 7` | **`+287.40%`** (`μ=10`) | `344` | `0` |
-| **`5A-II` · secondary (`1e-7/1e-9`)** | `1, 2, 5, 10, 25, 50` | `100` | **`[50, 100]`** | `2 / 7` | `4 / 7` | **`+365.72%`** (`μ=10`) | **`817`** | `0` |
+| **`5A-II` · secondary (`1e-7/1e-9`)** | `1, 2, 5, 10, 25, 50` | `100` | **`[50, 100]`** | `2 / 7` | `4 / 7` | **`+365.72%`** *(pess. **`+375.14%`**)* (`μ=10`) | **`817`** | `0` |
 
 ## 6. Key Findings & Tie-Aware Audit Corrections
 
 1. **Transition-regime penalty (`μ = 10`):** Across all four subsets, choosing the lowest-reported-NFE solver (`BDF_ana`) instead of the fastest solver (`DOP853`) caused **`+278.93%` to `+365.72%` (`3.79×–4.66×` slower)** runtime!
-2. **Tolerance shifts the crossover (`5A-II`):** From **`[25, 50]`** (`primary`) to **`[50, 100]`** (`secondary`). *(Exact crossover point between sampled `μ` values is not claimed.)*
+2. **Tolerance & horizon context for crossover:** In `5A-II` (comparable 2-cycle coverage), the sampled crossover shifts from **`[25, 50]`** (`primary`) to **`[50, 100]`** (`secondary`). In `5A-I` (fixed `[0, 30]`), the **`[25, 50]`** bracket is strictly **descriptive** and confounded by the `25×` collapse in cycle coverage (`4.50` → `0.18` cycles); it should not be causally attributed to stiffness alone. *(Exact crossover point between sampled `μ` values is not claimed.)*
 3. **Tie-compatible ranking audit (permutation-invariant):** Because SciPy's `sol.nfev` omits `num_jac` calls, **`15/28` groups** have tied minimum-NFE winners (`['BDF_ana', 'BDF_fd']`). Across all `28` groups (descriptive, not treated as independent samples):
    - **Order-dependent full ranking agreement:** `8 / 28`
    - **Tie-compatible full ranking agreement** *(nondecreasing reported NFE when sorted by median runtime)*: **`9 / 28`** (includes `5A-I secondary μ=100` where `BDF_fd` and `BDF_ana` tie at `nfe=279`)
@@ -62,7 +62,9 @@ A system is **stiff** when it mixes a **very slow drift** with **sudden fast jum
 
 1. **[References, Cycle Discovery & Validation (Phases 1 & 1B)](references_and_validation.md)** — original strict `8/14` gate, autonomous time-shift equivalence, `BDF` underflow, and independent `DOP853` verification (`≤ 4.38e-10`).
 2. **[Full 168-Config Results & Crossover Analysis (Phase 3)](full_results.md)** — subset tables, pilot summary, high-IQR configs, and interpretation boundaries.
-3. **[Tie-Aware Rankings, Hidden FD Calls & Dense Error Convergence](ties_and_accuracy.md)** — all `15` tied groups, optimistic/pessimistic penalties, and `2k/10k/20k` grid convergence.
+3. **[Tie-Aware Rankings, Hidden FD Calls & Grid Refinement Diagnostics](ties_and_accuracy.md)** — all `15` tied groups, optimistic (`+365.72%`) and pessimistic (`+375.14%`) penalties, and `2k/10k/20k` grid sensitivity.
+4. **[Phase 4: Hidden Work, Solver-Aware OLS & Ranking Evaluation](phase4_hidden_work.md)** — read-only reuse of the existing `168` configs (`0` new solves): `56` analytical vs FD pairs, Models `A–K`, LOMO ranking (`Log D/E`: `27/28` in-set, `20/28` unique, `7` ties), and `17` plots.
+5. **[Proposed Protocol: Dense-Grid Convergence & Matched-Accuracy Stiffness](proposed_matched_accuracy_protocol.md)** — design only, **not executed**.
 
 ```sh
 python -B experiments/audit_exp5a.py
