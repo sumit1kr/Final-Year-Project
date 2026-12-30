@@ -1,0 +1,696 @@
+{
+  "run_id": "20261230T073355Z_exp5a_phase1b",
+  "source_phase1_dir": "runs/exp5a_phase1/20261230T072634Z_exp5a_phase1",
+  "source_phase1_summary_sha256": "f95689bbb059e354a6dc8bf1de4f941664a11d4ee24a978faaf797f89ecf7ed8",
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "cases_14": [
+    {
+      "study": "5A-I",
+      "mu": 1,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 1.046506013680342e-10,
+      "radau_vs_tight_rel_l2": 8.304917128322761e-14,
+      "radau_vs_lsoda_rel_l2": 2.064516842074593e-11
+    },
+    {
+      "study": "5A-II",
+      "mu": 1,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 5.913810295485852e-11,
+      "radau_vs_tight_rel_l2": 9.119175840134792e-14,
+      "radau_vs_lsoda_rel_l2": 3.6710307702277915e-12
+    },
+    {
+      "study": "5A-I",
+      "mu": 2,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 3.941912916023846e-10,
+      "radau_vs_tight_rel_l2": 1.8766186386438143e-13,
+      "radau_vs_lsoda_rel_l2": 3.678377497940546e-11
+    },
+    {
+      "study": "5A-II",
+      "mu": 2,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 1.352744201167282e-10,
+      "radau_vs_tight_rel_l2": 8.102895359290613e-14,
+      "radau_vs_lsoda_rel_l2": 1.4914415103372945e-11
+    },
+    {
+      "study": "5A-I",
+      "mu": 5,
+      "original_accepted": false,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": false,
+      "radau_vs_bdf_rel_l2": 1.0950005542113531e-09,
+      "radau_vs_tight_rel_l2": 1.0387085755441727e-12,
+      "radau_vs_lsoda_rel_l2": 4.723772883585367e-10
+    },
+    {
+      "study": "5A-II",
+      "mu": 5,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 5.375129411614977e-10,
+      "radau_vs_tight_rel_l2": 9.322595793701257e-13,
+      "radau_vs_lsoda_rel_l2": 2.361845685411035e-10
+    },
+    {
+      "study": "5A-I",
+      "mu": 10,
+      "original_accepted": false,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": false,
+      "radau_vs_bdf_rel_l2": 1.4955841545767322e-09,
+      "radau_vs_tight_rel_l2": 1.306162823582075e-12,
+      "radau_vs_lsoda_rel_l2": 2.90102147143572e-09
+    },
+    {
+      "study": "5A-II",
+      "mu": 10,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 9.138414407219801e-10,
+      "radau_vs_tight_rel_l2": 1.8501668951759394e-12,
+      "radau_vs_lsoda_rel_l2": 2.6044986270277744e-09
+    },
+    {
+      "study": "5A-I",
+      "mu": 25,
+      "original_accepted": false,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": false,
+      "radau_vs_bdf_rel_l2": 7.075392690942983e-09,
+      "radau_vs_tight_rel_l2": 3.884389172220259e-12,
+      "radau_vs_lsoda_rel_l2": 1.0442380441590177e-08
+    },
+    {
+      "study": "5A-II",
+      "mu": 25,
+      "original_accepted": false,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": false,
+      "radau_vs_bdf_rel_l2": 6.581905380073826e-09,
+      "radau_vs_tight_rel_l2": 1.1502455641458853e-11,
+      "radau_vs_lsoda_rel_l2": 1.716728293917019e-08
+    },
+    {
+      "study": "5A-I",
+      "mu": 50,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 2.842763131851857e-12,
+      "radau_vs_tight_rel_l2": 3.3650740930946385e-14,
+      "radau_vs_lsoda_rel_l2": 3.923749328707723e-12
+    },
+    {
+      "study": "5A-II",
+      "mu": 50,
+      "original_accepted": false,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": false,
+      "radau_vs_bdf_rel_l2": null,
+      "radau_vs_tight_rel_l2": 1.3039554554681037e-10,
+      "radau_vs_lsoda_rel_l2": 7.632167107596825e-08
+    },
+    {
+      "study": "5A-I",
+      "mu": 100,
+      "original_accepted": true,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": true,
+      "radau_vs_bdf_rel_l2": 1.6814197053852246e-12,
+      "radau_vs_tight_rel_l2": 6.16218731667687e-14,
+      "radau_vs_lsoda_rel_l2": 1.9167757467336057e-12
+    },
+    {
+      "study": "5A-II",
+      "mu": 100,
+      "original_accepted": false,
+      "tight_self_conv_ok": true,
+      "bdf_cross_check_ok": false,
+      "radau_vs_bdf_rel_l2": null,
+      "radau_vs_tight_rel_l2": 2.4149700437724854e-10,
+      "radau_vs_lsoda_rel_l2": 4.6650819880520084e-07
+    }
+  ],
+  "time_shift_5aii": {
+    "1": {
+      "rel_l2": 1.0305042307780916e-13,
+      "component_rel_l2": [
+        5.407397589090143e-14,
+        1.3511564131659894e-13
+      ],
+      "max_abs_diff": 1.0023093466315913e-12,
+      "endpoint_abs_diff": [
+        6.175615574477433e-15,
+        4.884981308350689e-15
+      ],
+      "max_rising_crossing_diff": 1.7763568394002505e-15,
+      "rapid_transition_top5pct_rel_l2": 9.195454330092171e-14,
+      "orig_t_span": [
+        12.156437186279497,
+        25.48301090017969
+      ],
+      "shifted_t_span": [
+        0.0,
+        13.326573713900192
+      ]
+    },
+    "2": {
+      "rel_l2": 5.3142550814012034e-14,
+      "component_rel_l2": [
+        3.0846770271816007e-14,
+        6.839149153576641e-14
+      ],
+      "max_abs_diff": 4.476419235288631e-13,
+      "endpoint_abs_diff": [
+        5.687898069206554e-14,
+        1.1457501614131615e-13
+      ],
+      "max_rising_crossing_diff": 3.8191672047105385e-14,
+      "rapid_transition_top5pct_rel_l2": 3.7205143424152223e-14,
+      "orig_t_span": [
+        14.312479701777894,
+        29.572228661127678
+      ],
+      "shifted_t_span": [
+        0.0,
+        15.259748959349784
+      ]
+    },
+    "5": {
+      "rel_l2": 2.079624820002067e-13,
+      "component_rel_l2": [
+        4.6616880004066566e-14,
+        2.885941886898873e-13
+      ],
+      "max_abs_diff": 3.5287328614685975e-12,
+      "endpoint_abs_diff": [
+        2.1946431217473306e-13,
+        1.0951239914902544e-12
+      ],
+      "max_rising_crossing_diff": 4.618527782440651e-14,
+      "rapid_transition_top5pct_rel_l2": 2.585284843459985e-13,
+      "orig_t_span": [
+        22.54122479662774,
+        45.76568613206736
+      ],
+      "shifted_t_span": [
+        0.0,
+        23.224461335439617
+      ]
+    },
+    "10": {
+      "rel_l2": 1.1046755668906963e-12,
+      "component_rel_l2": [
+        2.3146907379362397e-13,
+        1.5192936198388839e-12
+      ],
+      "max_abs_diff": 3.5150549138052156e-11,
+      "endpoint_abs_diff": [
+        3.5152697809917588e-12,
+        3.5150549138052156e-11
+      ],
+      "max_rising_crossing_diff": null,
+      "rapid_transition_top5pct_rel_l2": 1.481486613537414e-12,
+      "orig_t_span": [
+        37.62380484384024,
+        75.78054397771884
+      ],
+      "shifted_t_span": [
+        0.0,
+        38.156739133878595
+      ]
+    },
+    "25": {
+      "rel_l2": 1.5930754002660907e-11,
+      "component_rel_l2": [
+        8.314086292900455e-13,
+        2.2971835246583754e-11
+      ],
+      "max_abs_diff": 5.751594756020495e-10,
+      "endpoint_abs_diff": [
+        2.3009471931956238e-11,
+        5.751594756020495e-10
+      ],
+      "max_rising_crossing_diff": 1.3358203432289883e-12,
+      "rapid_transition_top5pct_rel_l2": 2.2777705358015435e-11,
+      "orig_t_span": [
+        84.80259164529703,
+        169.99416602881726
+      ],
+      "shifted_t_span": [
+        0.0,
+        85.19157438352023
+      ]
+    },
+    "50": {
+      "rel_l2": 8.998225514025876e-11,
+      "component_rel_l2": [
+        3.5023650109848976e-12,
+        1.0487948779591029e-10
+      ],
+      "max_abs_diff": 5.031616012729501e-09,
+      "endpoint_abs_diff": [
+        1.0063359683325918e-10,
+        5.031616012729501e-09
+      ],
+      "max_rising_crossing_diff": 1.6626700016786344e-12,
+      "rapid_transition_top5pct_rel_l2": 1.0456152202084919e-10,
+      "orig_t_span": [
+        164.7077037682477,
+        329.72437155470755
+      ],
+      "shifted_t_span": [
+        0.0,
+        165.01666778645983
+      ]
+    },
+    "100": {
+      "rel_l2": 3.834884373440087e-10,
+      "component_rel_l2": [
+        1.3212359265630547e-11,
+        4.007188424383237e-10
+      ],
+      "max_abs_diff": 3.804821346875542e-08,
+      "endpoint_abs_diff": [
+        3.804873106036735e-10,
+        3.804821346875542e-08
+      ],
+      "max_rising_crossing_diff": null,
+      "rapid_transition_top5pct_rel_l2": 4.0038194799345925e-10,
+      "orig_t_span": [
+        325.4279845390955,
+        651.1021267238393
+      ],
+      "shifted_t_span": [
+        0.0,
+        325.6741421847438
+      ]
+    }
+  },
+  "bdf_failure_investigation": {
+    "50": {
+      "original_interval": [
+        {
+          "rtol": 1e-12,
+          "atol": 1e-14,
+          "success": false,
+          "message": "Required step size is less than spacing between numbers.",
+          "nfev": 22,
+          "njev": 1,
+          "nlu": 2,
+          "failure_t": 164.70770376842853,
+          "spacing_at_failure_t": 2.842170943040401e-14,
+          "last_successful_dt": 9.040945769811515e-11,
+          "state_at_failure": [
+            6.131845603841282e-09,
+            33.91221422494117
+          ],
+          "rhs_at_failure": [
+            33.91221422494117,
+            1695.6107112409265
+          ],
+          "rel_y2_to_peak": 1.0000000090409404
+        },
+        {
+          "rtol": 1e-11,
+          "atol": 1e-13,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 26361,
+          "njev": 33,
+          "nlu": 1728,
+          "rel_l2_vs_radau_ref": 2.56598666008656e-07
+        },
+        {
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 22817,
+          "njev": 69,
+          "nlu": 1279,
+          "rel_l2_vs_radau_ref": 1.8226273882921476e-06
+        },
+        {
+          "rtol": 1e-09,
+          "atol": 1e-11,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 15686,
+          "njev": 81,
+          "nlu": 896,
+          "rel_l2_vs_radau_ref": 3.580450469113423e-05
+        },
+        {
+          "rtol": 1e-07,
+          "atol": 1e-09,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 6758,
+          "njev": 73,
+          "nlu": 433,
+          "rel_l2_vs_radau_ref": 0.0033093147637563566
+        },
+        {
+          "rtol": 1e-05,
+          "atol": 1e-07,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 2983,
+          "njev": 71,
+          "nlu": 220,
+          "rel_l2_vs_radau_ref": 0.04239649058393652
+        }
+      ],
+      "shifted_interval": [
+        {
+          "rtol": 1e-12,
+          "atol": 1e-14,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 36314,
+          "njev": 14,
+          "nlu": 2467,
+          "rel_l2_vs_radau_ref": 4.807756155466122e-08
+        },
+        {
+          "rtol": 1e-11,
+          "atol": 1e-13,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 26196,
+          "njev": 33,
+          "nlu": 1724,
+          "rel_l2_vs_radau_ref": 2.9721692773735285e-07
+        },
+        {
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 22835,
+          "njev": 70,
+          "nlu": 1278,
+          "rel_l2_vs_radau_ref": 2.7915960872061263e-06
+        },
+        {
+          "rtol": 1e-09,
+          "atol": 1e-11,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 15279,
+          "njev": 82,
+          "nlu": 892,
+          "rel_l2_vs_radau_ref": 3.8096730367717175e-05
+        },
+        {
+          "rtol": 1e-07,
+          "atol": 1e-09,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 6758,
+          "njev": 73,
+          "nlu": 433,
+          "rel_l2_vs_radau_ref": 0.0033090563575506405
+        },
+        {
+          "rtol": 1e-05,
+          "atol": 1e-07,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 2983,
+          "njev": 71,
+          "nlu": 220,
+          "rel_l2_vs_radau_ref": 0.042396446746738044
+        }
+      ]
+    },
+    "100": {
+      "original_interval": [
+        {
+          "rtol": 1e-12,
+          "atol": 1e-14,
+          "success": false,
+          "message": "Required step size is less than spacing between numbers.",
+          "nfev": 12,
+          "njev": 1,
+          "nlu": 1,
+          "failure_t": 325.4279845390955,
+          "spacing_at_failure_t": 5.684341886080802e-14,
+          "last_successful_dt": null,
+          "state_at_failure": [
+            8.637795340105114e-14,
+            67.13924937213245
+          ],
+          "rhs_at_failure": [
+            67.13924937213245,
+            6713.924937213245
+          ],
+          "rel_y2_to_peak": 0.9999999998531933
+        },
+        {
+          "rtol": 1e-11,
+          "atol": 1e-13,
+          "success": false,
+          "message": "Required step size is less than spacing between numbers.",
+          "nfev": 56,
+          "njev": 1,
+          "nlu": 5,
+          "failure_t": 325.4279845397558,
+          "spacing_at_failure_t": 5.684341886080802e-14,
+          "last_successful_dt": 1.8474111129762605e-11,
+          "state_at_failure": [
+            4.4331790790664786e-08,
+            67.13925380530291
+          ],
+          "rhs_at_failure": [
+            67.13925380530291,
+            6713.925380485946
+          ],
+          "rel_y2_to_peak": 1.0000000658826842
+        },
+        {
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 24688,
+          "njev": 105,
+          "nlu": 1442,
+          "rel_l2_vs_radau_ref": 2.809723109200303e-05
+        },
+        {
+          "rtol": 1e-09,
+          "atol": 1e-11,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 17307,
+          "njev": 109,
+          "nlu": 1022,
+          "rel_l2_vs_radau_ref": 0.00022998680819411827
+        },
+        {
+          "rtol": 1e-07,
+          "atol": 1e-09,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 7271,
+          "njev": 105,
+          "nlu": 502,
+          "rel_l2_vs_radau_ref": 0.018041596512705597
+        },
+        {
+          "rtol": 1e-05,
+          "atol": 1e-07,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 3538,
+          "njev": 88,
+          "nlu": 259,
+          "rel_l2_vs_radau_ref": 0.6719750216609245
+        }
+      ],
+      "shifted_interval": [
+        {
+          "rtol": 1e-12,
+          "atol": 1e-14,
+          "success": false,
+          "message": "Required step size is less than spacing between numbers.",
+          "nfev": 20714,
+          "njev": 11,
+          "nlu": 1418,
+          "failure_t": 162.83708808270143,
+          "spacing_at_failure_t": 2.842170943040401e-14,
+          "last_successful_dt": 2.7000623958883807e-12,
+          "state_at_failure": [
+            0.0011418087088295359,
+            67.25343018206189
+          ],
+          "rhs_at_failure": [
+            67.25343018206189,
+            6725.333108385345
+          ],
+          "rel_y2_to_peak": 1.001700656488179
+        },
+        {
+          "rtol": 1e-11,
+          "atol": 1e-13,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 30627,
+          "njev": 45,
+          "nlu": 1942,
+          "rel_l2_vs_radau_ref": 2.2574040572117303e-06
+        },
+        {
+          "rtol": 1e-10,
+          "atol": 1e-12,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 24593,
+          "njev": 105,
+          "nlu": 1442,
+          "rel_l2_vs_radau_ref": 2.656860005090972e-05
+        },
+        {
+          "rtol": 1e-09,
+          "atol": 1e-11,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 16785,
+          "njev": 111,
+          "nlu": 1018,
+          "rel_l2_vs_radau_ref": 0.0002283918067280894
+        },
+        {
+          "rtol": 1e-07,
+          "atol": 1e-09,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 7476,
+          "njev": 104,
+          "nlu": 504,
+          "rel_l2_vs_radau_ref": 0.018917884949624215
+        },
+        {
+          "rtol": 1e-05,
+          "atol": 1e-07,
+          "success": true,
+          "message": "The solver successfully reached the end of the integration interval.",
+          "nfev": 3538,
+          "njev": 88,
+          "nlu": 259,
+          "rel_l2_vs_radau_ref": 0.6719750209099358
+        }
+      ]
+    }
+  },
+  "dop853_crosscheck": {
+    "1": {
+      "success": true,
+      "nfev": 4052,
+      "rel_l2_vs_radau": 4.4594635251485186e-13,
+      "max_abs_diff_vs_radau": 1.1030121260802161e-11
+    },
+    "2": {
+      "success": true,
+      "nfev": 5600,
+      "rel_l2_vs_radau": 1.0032256986442674e-12,
+      "max_abs_diff_vs_radau": 8.624212455288216e-12
+    },
+    "5": {
+      "success": true,
+      "nfev": 11243,
+      "rel_l2_vs_radau": 3.2087237180353935e-12,
+      "max_abs_diff_vs_radau": 5.260947233409752e-11
+    },
+    "10": {
+      "success": true,
+      "nfev": 25850,
+      "rel_l2_vs_radau": 5.732696893495961e-12,
+      "max_abs_diff_vs_radau": 1.5825563082216831e-10
+    },
+    "25": {
+      "success": true,
+      "nfev": 80726,
+      "rel_l2_vs_radau": 2.8459021175589194e-11,
+      "max_abs_diff_vs_radau": 1.124302428934243e-09
+    }
+  },
+  "error_concentration": {
+    "1": {
+      "shifted_radau_vs_tight_rel_l2": 8.006345906135697e-14,
+      "shifted_radau_vs_bdf_status": "SUCCESS",
+      "shifted_radau_vs_bdf_rel_l2": 5.893324308790545e-11,
+      "shifted_bdf_message": "The solver successfully reached the end of the integration interval.",
+      "peak_err_location_t": 3.7439203744736327,
+      "peak_y2_location_t": 6.997565461813814
+    },
+    "2": {
+      "shifted_radau_vs_tight_rel_l2": 8.861483017223136e-14,
+      "shifted_radau_vs_bdf_status": "SUCCESS",
+      "shifted_radau_vs_bdf_rel_l2": 1.368896686062004e-10,
+      "shifted_bdf_message": "The solver successfully reached the end of the integration interval.",
+      "peak_err_location_t": 0.30621569818093214,
+      "peak_y2_location_t": 7.910572203007413
+    },
+    "5": {
+      "shifted_radau_vs_tight_rel_l2": 7.206106826196916e-13,
+      "shifted_radau_vs_bdf_status": "SUCCESS",
+      "shifted_radau_vs_bdf_rel_l2": 5.552532793403547e-10,
+      "shifted_bdf_message": "The solver successfully reached the end of the integration interval.",
+      "peak_err_location_t": 17.70962269056934,
+      "peak_y2_location_t": 0.15534756746113457
+    },
+    "10": {
+      "shifted_radau_vs_tight_rel_l2": 5.137241832002219e-13,
+      "shifted_radau_vs_bdf_status": "SUCCESS",
+      "shifted_radau_vs_bdf_rel_l2": 8.463409149208978e-10,
+      "shifted_bdf_message": "The solver successfully reached the end of the integration interval.",
+      "peak_err_location_t": 9.698702923661449,
+      "peak_y2_location_t": 28.713265234524023
+    },
+    "25": {
+      "shifted_radau_vs_tight_rel_l2": 2.20302270664147e-11,
+      "shifted_radau_vs_bdf_status": "SUCCESS",
+      "shifted_radau_vs_bdf_rel_l2": 6.987647662439063e-09,
+      "shifted_bdf_message": "The solver successfully reached the end of the integration interval.",
+      "peak_err_location_t": 85.19157438352023,
+      "peak_y2_location_t": 85.19157438352023
+    },
+    "50": {
+      "shifted_radau_vs_tight_rel_l2": 2.268495507536903e-11,
+      "shifted_radau_vs_bdf_status": "SUCCESS",
+      "shifted_radau_vs_bdf_rel_l2": 4.807756155466122e-08,
+      "shifted_bdf_message": "The solver successfully reached the end of the integration interval.",
+      "peak_err_location_t": 165.01666778645983,
+      "peak_y2_location_t": 0.0
+    },
+    "100": {
+      "shifted_radau_vs_tight_rel_l2": 5.776281313015614e-10,
+      "shifted_radau_vs_bdf_status": "FAILED",
+      "shifted_radau_vs_bdf_rel_l2": null,
+      "shifted_bdf_message": "Required step size is less than spacing between numbers.",
+      "peak_err_location_t": 325.6741421847438,
+      "peak_y2_location_t": 325.6741421847438
+    }
+  }
+}

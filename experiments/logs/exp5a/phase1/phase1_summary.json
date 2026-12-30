@@ -1,0 +1,1959 @@
+{
+  "run_id": "20261230T072634Z_exp5a_phase1",
+  "by_mu": {
+    "1": {
+      "cycle_discovery": {
+        "status": "CONVERGED",
+        "attempts": 1,
+        "search_window_end": 35.0,
+        "rising_crossing_times": [
+          5.493155842723525,
+          12.156437186279497,
+          18.819724040860628,
+          25.48301090017969,
+          32.14629775950282
+        ],
+        "rising_crossing_states": [
+          [
+            -2.2297701879336884e-15,
+            2.172689966347343
+          ],
+          [
+            -6.860831347488272e-16,
+            2.1727136722246883
+          ],
+          [
+            1.2619571186645029e-15,
+            2.17271369260501
+          ],
+          [
+            2.4154940200804553e-15,
+            2.172713692622547
+          ],
+          [
+            -2.028759105154876e-15,
+            2.1727136926225548
+          ]
+        ],
+        "falling_crossing_times": [
+          2.161694993868683,
+          8.824793913740901,
+          15.488080611334135,
+          22.151367470518238,
+          28.814654329841254
+        ],
+        "periods": [
+          6.663281343555972,
+          6.663286854581131,
+          6.6632868593190615,
+          6.663286859323133
+        ],
+        "period_rel_changes": [
+          8.270730765702578e-07,
+          7.110501223349161e-10,
+          6.110212515027387e-13
+        ],
+        "return_state_rel_diffs_y2": [
+          1.091084218747488e-05,
+          9.380123177344952e-09,
+          8.07151119665132e-12,
+          3.4746946148889564e-15
+        ],
+        "selected_start_idx": 1,
+        "transient_duration": 12.156437186279497,
+        "cycle_t_start": 12.156437186279497,
+        "cycle_t_end": 25.48301090017969,
+        "cycle_duration": 13.326573713900192,
+        "y0_cycle": [
+          -6.860831347488272e-16,
+          2.1727136722246883
+        ],
+        "mean_period": 6.663286856950096,
+        "selected_periods": [
+          6.663286854581131,
+          6.6632868593190615
+        ],
+        "selected_period_rel_change": 7.110501223349161e-10,
+        "selected_return_state_rel_diff_y2": 9.380123177344952e-09,
+        "asymptotic_period_formula_ref": 1.6137056388801094,
+        "ref_search_nfev": 178325,
+        "ref_search_njev": 2,
+        "ref_search_nlu": 550
+      },
+      "study_5ai": {
+        "t_span": [
+          0.0,
+          30.0
+        ],
+        "y0": [
+          2.0,
+          0.0
+        ],
+        "estimated_cycles_in_0_30": 4.502282528735605,
+        "n_rising_events": 4,
+        "n_falling_events": 5,
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 1.046506013680342e-10,
+            "component_rel_l2": [
+              8.060454349290954e-11,
+              1.242558683993437e-10
+            ],
+            "max_abs_diff": 5.871438890636682e-10,
+            "mse": 2.254728036176399e-20,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 2.064516842074593e-11,
+            "component_rel_l2": [
+              1.6927266812792832e-11,
+              2.3810755467063396e-11
+            ],
+            "max_abs_diff": 1.28137722654742e-10,
+            "mse": 8.775008962126246e-22,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 8.304917128322761e-14,
+            "component_rel_l2": [
+              4.8267828969249917e-14,
+              1.0723106329796073e-13
+            ],
+            "max_abs_diff": 8.526512829121202e-13,
+            "mse": 1.4199770154139516e-26,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": 1.1411671607675089e-10,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 8.410113113516608e-11,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 154964,
+              "njev": 2,
+              "nlu": 490
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 17852,
+              "njev": 1,
+              "nlu": 1486
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 4318,
+              "njev": 0,
+              "nlu": 0
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 298803,
+              "njev": 2,
+              "nlu": 370
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -2.969061370711138,
+          "real_max": 1.2989672356949038,
+          "max_abs_imag": 2.6770114872624298,
+          "fraction_complex": 0.3375,
+          "spectral_radius_min": 0.5063087111450846,
+          "spectral_radius_median": 2.0787656245952038,
+          "spectral_radius_p95": 2.9331003319021294,
+          "spectral_radius_max": 2.969061370711138,
+          "fastest_timescale_tau_min": 0.33680678003650827,
+          "gated_eig_ratio_max_min_gt_1e2": 194.09512906410754,
+          "gated_eig_ratio_median_min_gt_1e2": 1.7248431884179467,
+          "gated_ratio_valid_count": 1991,
+          "max_abs_y2": 2.678300544209695
+        }
+      },
+      "study_5aii": {
+        "t_span": [
+          12.156437186279497,
+          25.48301090017969
+        ],
+        "y0": [
+          -6.860831347488272e-16,
+          2.1727136722246883
+        ],
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 5.913810295485852e-11,
+            "component_rel_l2": [
+              4.327871599150985e-11,
+              7.147884618109057e-11
+            ],
+            "max_abs_diff": 2.7696667181942303e-10,
+            "mse": 7.20579906711902e-21,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 3.6710307702277915e-12,
+            "component_rel_l2": [
+              3.1111151538530903e-12,
+              4.1527105342991554e-12
+            ],
+            "max_abs_diff": 2.7578606065503664e-11,
+            "mse": 2.7766645724474203e-23,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 9.119175840134792e-14,
+            "component_rel_l2": [
+              4.605360688713036e-14,
+              1.202655651652378e-13
+            ],
+            "max_abs_diff": 7.882583474838611e-13,
+            "mse": 1.7133991604908676e-26,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": null,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 4.453502451407151e-11,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 68327,
+              "njev": 2,
+              "nlu": 214
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 7958,
+              "njev": 1,
+              "nlu": 668
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 1835,
+              "njev": 0,
+              "nlu": 0
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 134094,
+              "njev": 2,
+              "nlu": 170
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -2.9690941369963135,
+          "real_max": 1.2990257995187153,
+          "max_abs_imag": 2.6775314823463705,
+          "fraction_complex": 0.339,
+          "spectral_radius_min": 0.48689584497709465,
+          "spectral_radius_median": 2.069129059543216,
+          "spectral_radius_p95": 2.94114956720694,
+          "spectral_radius_max": 2.9690941369963135,
+          "fastest_timescale_tau_min": 0.33680306310922525,
+          "gated_eig_ratio_max_min_gt_1e2": 288.2158049336428,
+          "gated_eig_ratio_median_min_gt_1e2": 1.706518412941033,
+          "gated_ratio_valid_count": 1991,
+          "max_abs_y2": 2.678438145417031
+        }
+      }
+    },
+    "2": {
+      "cycle_discovery": {
+        "status": "CONVERGED",
+        "attempts": 2,
+        "search_window_end": 56.0,
+        "rising_crossing_times": [
+          6.68260522277157,
+          14.312479701777894,
+          21.942354181452792,
+          29.572228661127678,
+          37.20210314080261,
+          44.83197762047751,
+          52.46185210015239
+        ],
+        "rising_crossing_states": [
+          [
+            5.113097445441639e-16,
+            2.6149726237997073
+          ],
+          [
+            1.837289001493936e-15,
+            2.614972625631866
+          ],
+          [
+            2.6575963651964685e-15,
+            2.614972625631885
+          ],
+          [
+            2.470788330877216e-15,
+            2.6149726256319132
+          ],
+          [
+            5.880278902692382e-15,
+            2.614972625631877
+          ],
+          [
+            -4.227954791824473e-15,
+            2.614972625631869
+          ],
+          [
+            8.256307963694365e-15,
+            2.614972625631927
+          ]
+        ],
+        "falling_crossing_times": [
+          2.8676739060675835,
+          10.497542461940505,
+          18.127416941615337,
+          25.757291421290248,
+          33.38716590096513,
+          41.017040380640054,
+          48.64691486031494
+        ],
+        "periods": [
+          7.629874479006324,
+          7.629874479674898,
+          7.629874479674886,
+          7.629874479674935,
+          7.629874479674896,
+          7.629874479674882
+        ],
+        "period_rel_changes": [
+          8.762577191472978e-11,
+          1.6297119839816285e-15,
+          6.5188479359264716e-15,
+          5.1219519496565394e-15,
+          1.8625279816932906e-15
+        ],
+        "return_state_rel_diffs_y2": [
+          7.006417017099501e-10,
+          7.132673830264565e-15,
+          1.0868836312784023e-14,
+          1.3925696525754376e-14,
+          3.0568602129705154e-15,
+          2.224714932772993e-14
+        ],
+        "selected_start_idx": 1,
+        "transient_duration": 14.312479701777894,
+        "cycle_t_start": 14.312479701777894,
+        "cycle_t_end": 29.572228661127678,
+        "cycle_duration": 15.259748959349784,
+        "y0_cycle": [
+          1.837289001493936e-15,
+          2.614972625631866
+        ],
+        "mean_period": 7.629874479674892,
+        "selected_periods": [
+          7.629874479674898,
+          7.629874479674886
+        ],
+        "selected_period_rel_change": 1.6297119839816285e-15,
+        "selected_return_state_rel_diff_y2": 7.132673830264565e-15,
+        "asymptotic_period_formula_ref": 3.227411277760219,
+        "ref_search_nfev": 360641,
+        "ref_search_njev": 2,
+        "ref_search_nlu": 1276
+      },
+      "study_5ai": {
+        "t_span": [
+          0.0,
+          30.0
+        ],
+        "y0": [
+          2.0,
+          0.0
+        ],
+        "estimated_cycles_in_0_30": 3.9319126520254755,
+        "n_rising_events": 4,
+        "n_falling_events": 4,
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 3.941912916023846e-10,
+            "component_rel_l2": [
+              2.4454119173641366e-10,
+              4.996747277747949e-10
+            ],
+            "max_abs_diff": 3.547263371928011e-09,
+            "mse": 3.3954378886079525e-19,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 3.678377497940546e-11,
+            "component_rel_l2": [
+              2.1875004940991153e-11,
+              4.7071200152927226e-11
+            ],
+            "max_abs_diff": 3.186646502228996e-10,
+            "mse": 2.9566119879509277e-21,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 1.8766186386438143e-13,
+            "component_rel_l2": [
+              1.0829321639056077e-13,
+              2.4163501010904824e-13
+            ],
+            "max_abs_diff": 1.872280108727864e-12,
+            "mse": 7.69544591063857e-26,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": 3.9248249095180654e-10,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 3.113495376350397e-10,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 193360,
+              "njev": 2,
+              "nlu": 678
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 21280,
+              "njev": 1,
+              "nlu": 1767
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 5105,
+              "njev": 0,
+              "nlu": 0
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 362275,
+              "njev": 2,
+              "nlu": 526
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -6.128981758354016,
+          "real_max": 2.4579421024402195,
+          "max_abs_imag": 4.339465017292783,
+          "fraction_complex": 0.172,
+          "spectral_radius_min": 1.0223936012226498,
+          "spectral_radius_median": 3.4736703643547013,
+          "spectral_radius_p95": 6.038047596530735,
+          "spectral_radius_max": 6.128981758354016,
+          "fastest_timescale_tau_min": 0.16315923907539212,
+          "gated_eig_ratio_max_min_gt_1e2": 532.4105623921978,
+          "gated_eig_ratio_median_min_gt_1e2": 3.951005515606685,
+          "gated_ratio_valid_count": 1994,
+          "max_abs_y2": 3.817213261679587
+        }
+      },
+      "study_5aii": {
+        "t_span": [
+          14.312479701777894,
+          29.572228661127678
+        ],
+        "y0": [
+          1.837289001493936e-15,
+          2.614972625631866
+        ],
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 1.352744201167282e-10,
+            "component_rel_l2": [
+              8.385001927393951e-11,
+              1.716132909355018e-10
+            ],
+            "max_abs_diff": 1.293760654164089e-09,
+            "mse": 4.0173496954586167e-20,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 1.4914415103372945e-11,
+            "component_rel_l2": [
+              8.360941137039155e-12,
+              1.932352708211215e-11
+            ],
+            "max_abs_diff": 1.0707479347615845e-10,
+            "mse": 4.883382336681043e-22,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 8.102895359290613e-14,
+            "component_rel_l2": [
+              2.956977030211612e-14,
+              1.1044557927873362e-13
+            ],
+            "max_abs_diff": 1.0453859999870474e-12,
+            "mse": 1.4414140010455604e-26,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": 1.7054446743713925e-10,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 9.0289237264916e-11,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 99281,
+              "njev": 2,
+              "nlu": 368
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 10990,
+              "njev": 1,
+              "nlu": 918
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 2792,
+              "njev": 0,
+              "nlu": 0
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 186287,
+              "njev": 2,
+              "nlu": 278
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -6.128974661412019,
+          "real_max": 2.4579376496866963,
+          "max_abs_imag": 4.339465872186904,
+          "fraction_complex": 0.1775,
+          "spectral_radius_min": 1.0000000000000093,
+          "spectral_radius_median": 3.505618819729648,
+          "spectral_radius_p95": 6.056453555841835,
+          "spectral_radius_max": 6.128974661412019,
+          "fastest_timescale_tau_min": 0.16315942800285876,
+          "gated_eig_ratio_max_min_gt_1e2": 594.5919094707804,
+          "gated_eig_ratio_median_min_gt_1e2": 3.9226656616200377,
+          "gated_ratio_valid_count": 1993,
+          "max_abs_y2": 3.8171993515220817
+        }
+      }
+    },
+    "5": {
+      "cycle_discovery": {
+        "status": "CONVERGED",
+        "attempts": 3,
+        "search_window_end": 89.60000000000001,
+        "rising_crossing_times": [
+          10.928994128908046,
+          22.54122479662774,
+          34.153455464347545,
+          45.76568613206736,
+          57.377916799787066,
+          68.99014746750684,
+          80.60237813522654
+        ],
+        "rising_crossing_states": [
+          [
+            -1.824712256293104e-16,
+            4.375229748200209
+          ],
+          [
+            -8.346513584445159e-15,
+            4.3752297482000735
+          ],
+          [
+            2.7994371144118846e-14,
+            4.375229748200256
+          ],
+          [
+            -3.800453875213439e-15,
+            4.375229748200147
+          ],
+          [
+            6.218333140073362e-15,
+            4.37522974820021
+          ],
+          [
+            1.5958588617248637e-14,
+            4.3752297482002644
+          ],
+          [
+            2.4065710362008996e-14,
+            4.375229748200301
+          ]
+        ],
+        "falling_crossing_times": [
+          5.122878795048184,
+          16.735109462767888,
+          28.34734013048765,
+          39.95957079820743,
+          51.57180146592718,
+          63.18403213364699,
+          74.79626280136665,
+          86.40849346908644
+        ],
+        "periods": [
+          11.612230667719695,
+          11.612230667719803,
+          11.612230667719814,
+          11.612230667719707,
+          11.612230667719778,
+          11.6122306677197
+        ],
+        "period_rel_changes": [
+          9.331348153859278e-15,
+          9.178375233304199e-16,
+          9.178375233304283e-15,
+          6.1189168222028186e-15,
+          6.730808504423146e-15
+        ],
+        "return_state_rel_diffs_y2": [
+          3.10592371223521e-14,
+          4.1615317712956716e-14,
+          2.4766189077953698e-14,
+          1.4413110037170132e-14,
+          1.2383094538976977e-14,
+          8.32306354259098e-15
+        ],
+        "selected_start_idx": 1,
+        "transient_duration": 22.54122479662774,
+        "cycle_t_start": 22.54122479662774,
+        "cycle_t_end": 45.76568613206736,
+        "cycle_duration": 23.224461335439617,
+        "y0_cycle": [
+          -8.346513584445159e-15,
+          4.3752297482000735
+        ],
+        "mean_period": 11.612230667719809,
+        "selected_periods": [
+          11.612230667719803,
+          11.612230667719814
+        ],
+        "selected_period_rel_change": 9.178375233304199e-16,
+        "selected_return_state_rel_diff_y2": 4.1615317712956716e-14,
+        "asymptotic_period_formula_ref": 8.068528194400548,
+        "ref_search_nfev": 546341,
+        "ref_search_njev": 3,
+        "ref_search_nlu": 1894
+      },
+      "study_5ai": {
+        "t_span": [
+          0.0,
+          30.0
+        ],
+        "y0": [
+          2.0,
+          0.0
+        ],
+        "estimated_cycles_in_0_30": 2.5834829550359624,
+        "n_rising_events": 2,
+        "n_falling_events": 3,
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 1.0950005542113531e-09,
+            "component_rel_l2": [
+              2.974061774282419e-10,
+              1.5401116327794493e-09
+            ],
+            "max_abs_diff": 1.9559674768743207e-08,
+            "mse": 2.938835400136355e-18,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 4.723772883585367e-10,
+            "component_rel_l2": [
+              1.2875397557297252e-10,
+              6.643029104918394e-10
+            ],
+            "max_abs_diff": 8.275875984509184e-09,
+            "mse": 5.469210037662669e-19,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 1.0387085755441727e-12,
+            "component_rel_l2": [
+              2.789195398243345e-13,
+              1.4615855931775378e-12
+            ],
+            "max_abs_diff": 1.8270718271651276e-11,
+            "mse": 2.644441833958627e-24,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": 3.701359219121514e-10,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 1.4114033983062155e-09,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 187922,
+              "njev": 3,
+              "nlu": 668
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 21900,
+              "njev": 1,
+              "nlu": 1794
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 6341,
+              "njev": 0,
+              "nlu": 0
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 342261,
+              "njev": 2,
+              "nlu": 594
+            }
+          },
+          "accepted": false,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": false,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -15.420281213731087,
+          "real_max": 5.8690679311618466,
+          "max_abs_imag": 9.494507683653923,
+          "fraction_complex": 0.0515,
+          "spectral_radius_min": 2.3093348474730053,
+          "spectral_radius_median": 8.79467687711006,
+          "spectral_radius_p95": 15.055010869059092,
+          "spectral_radius_max": 15.420281213731087,
+          "fastest_timescale_tau_min": 0.06484966040110499,
+          "gated_eig_ratio_max_min_gt_1e2": 879.8353952754422,
+          "gated_eig_ratio_median_min_gt_1e2": 30.512462257486817,
+          "gated_ratio_valid_count": 1993,
+          "max_abs_y2": 7.636319810581297
+        }
+      },
+      "study_5aii": {
+        "t_span": [
+          22.54122479662774,
+          45.76568613206736
+        ],
+        "y0": [
+          -8.346513584445159e-15,
+          4.3752297482000735
+        ],
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 5.375129411614977e-10,
+            "component_rel_l2": [
+              1.5425292393545455e-10,
+              7.398328050692904e-10
+            ],
+            "max_abs_diff": 9.178696913636486e-09,
+            "mse": 7.209783307393208e-19,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 2.361845685411035e-10,
+            "component_rel_l2": [
+              6.825693713425237e-11,
+              3.249869742460213e-10
+            ],
+            "max_abs_diff": 4.006316167703972e-09,
+            "mse": 1.3920261709763417e-19,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 9.322595793701257e-13,
+            "component_rel_l2": [
+              2.5722679793942794e-13,
+              1.2852151246948179e-12
+            ],
+            "max_abs_diff": 1.5073275960730825e-11,
+            "mse": 2.1687928444913356e-24,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": 3.2098057545226766e-10,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 5.671824260924877e-10,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 143657,
+              "njev": 3,
+              "nlu": 494
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 16483,
+              "njev": 2,
+              "nlu": 1366
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 4791,
+              "njev": 0,
+              "nlu": 0
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 262673,
+              "njev": 2,
+              "nlu": 436
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -15.420288614273257,
+          "real_max": 5.869083678695802,
+          "max_abs_imag": 9.500557347909075,
+          "fraction_complex": 0.053,
+          "spectral_radius_min": 2.305147471052879,
+          "spectral_radius_median": 8.540027921337948,
+          "spectral_radius_p95": 15.070866857779507,
+          "spectral_radius_max": 15.420288614273257,
+          "fastest_timescale_tau_min": 0.06484962927829928,
+          "gated_eig_ratio_max_min_gt_1e2": 1515.9498084093343,
+          "gated_eig_ratio_median_min_gt_1e2": 27.953500179964728,
+          "gated_ratio_valid_count": 1996,
+          "max_abs_y2": 7.6367214710993565
+        }
+      }
+    },
+    "10": {
+      "cycle_discovery": {
+        "status": "CONVERGED",
+        "attempts": 3,
+        "search_window_end": 102.4,
+        "rising_crossing_times": [
+          18.545435276900854,
+          37.62380484384024,
+          56.702174410779456,
+          75.78054397771884,
+          94.85891354465801
+        ],
+        "rising_crossing_states": [
+          [
+            3.616681606977146e-15,
+            7.552812306161833
+          ],
+          [
+            4.488119945134095e-14,
+            7.552812306161887
+          ],
+          [
+            -1.6654212731115337e-14,
+            7.552812306161765
+          ],
+          [
+            -1.7114998654421676e-14,
+            7.5528123061614965
+          ],
+          [
+            -4.786474087090445e-14,
+            7.552812306160951
+          ]
+        ],
+        "falling_crossing_times": [
+          9.006250493431159,
+          28.084620060370536,
+          47.16298962730972,
+          66.24135919424918,
+          85.31972876118843
+        ],
+        "periods": [
+          19.078369566939386,
+          19.078369566939216,
+          19.07836956693938,
+          19.078369566939173
+        ],
+        "period_rel_changes": [
+          8.938408284004249e-15,
+          8.565974605503998e-15,
+          1.0800576676505159e-14
+        ],
+        "return_state_rel_diffs_y2": [
+          7.173339069674315e-15,
+          1.622820969860735e-14,
+          3.5513908181010864e-14,
+          7.220377358656108e-14
+        ],
+        "selected_start_idx": 1,
+        "transient_duration": 37.62380484384024,
+        "cycle_t_start": 37.62380484384024,
+        "cycle_t_end": 75.78054397771884,
+        "cycle_duration": 38.156739133878595,
+        "y0_cycle": [
+          4.488119945134095e-14,
+          7.552812306161887
+        ],
+        "mean_period": 19.078369566939298,
+        "selected_periods": [
+          19.078369566939216,
+          19.07836956693938
+        ],
+        "selected_period_rel_change": 8.565974605503998e-15,
+        "selected_return_state_rel_diff_y2": 1.622820969860735e-14,
+        "asymptotic_period_formula_ref": 16.137056388801096,
+        "ref_search_nfev": 445090,
+        "ref_search_njev": 46,
+        "ref_search_nlu": 1530
+      },
+      "study_5ai": {
+        "t_span": [
+          0.0,
+          30.0
+        ],
+        "y0": [
+          2.0,
+          0.0
+        ],
+        "estimated_cycles_in_0_30": 1.5724614147315124,
+        "n_rising_events": 1,
+        "n_falling_events": 2,
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 1.4955841545767322e-09,
+            "component_rel_l2": [
+              2.3093117499800728e-10,
+              2.1322635259429273e-09
+            ],
+            "max_abs_diff": 2.8192888024136664e-08,
+            "mse": 5.859107373873092e-18,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 2.90102147143572e-09,
+            "component_rel_l2": [
+              4.4787584553139215e-10,
+              4.1360118323578665e-09
+            ],
+            "max_abs_diff": 5.419556181607277e-08,
+            "mse": 2.2045077646196477e-17,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 1.306162823582075e-12,
+            "component_rel_l2": [
+              2.0190896504430371e-13,
+              1.8621784520437023e-12
+            ],
+            "max_abs_diff": 2.7858604312314128e-11,
+            "mse": 4.4689385568881105e-24,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": 2.2248869413488137e-10,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 2.130494275031239e-09,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 138612,
+              "njev": 15,
+              "nlu": 498
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 18210,
+              "njev": 1,
+              "nlu": 1386
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 15705,
+              "njev": 384,
+              "nlu": 384
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 248414,
+              "njev": 2,
+              "nlu": 480
+            }
+          },
+          "accepted": false,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": false,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -30.56736148281135,
+          "real_max": 11.502720272889926,
+          "max_abs_imag": 18.202956590625252,
+          "fraction_complex": 0.016,
+          "spectral_radius_min": 2.9784059852630476,
+          "spectral_radius_median": 18.41690998261427,
+          "spectral_radius_p95": 29.700389385185193,
+          "spectral_radius_max": 30.56736148281135,
+          "fastest_timescale_tau_min": 0.03271463258490009,
+          "gated_eig_ratio_max_min_gt_1e2": 2085.019364690734,
+          "gated_eig_ratio_median_min_gt_1e2": 154.85780742497093,
+          "gated_ratio_valid_count": 1996,
+          "max_abs_y2": 14.180123857817884
+        }
+      },
+      "study_5aii": {
+        "t_span": [
+          37.62380484384024,
+          75.78054397771884
+        ],
+        "y0": [
+          4.488119945134095e-14,
+          7.552812306161887
+        ],
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 9.138414407219801e-10,
+            "component_rel_l2": [
+              1.8598012327974771e-10,
+              1.257603919455415e-09
+            ],
+            "max_abs_diff": 2.673914778483777e-08,
+            "mse": 2.2721867665739384e-18,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 2.6044986270277744e-09,
+            "component_rel_l2": [
+              5.150133928215435e-10,
+              3.58628471278563e-09
+            ],
+            "max_abs_diff": 6.513768369131867e-08,
+            "mse": 1.8456553029475157e-17,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 1.8501668951759394e-12,
+            "component_rel_l2": [
+              3.846643755811381e-13,
+              2.545016501403146e-12
+            ],
+            "max_abs_diff": 4.730615899006807e-11,
+            "mse": 9.313740662512553e-24,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": null,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 1.231619476485653e-09,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 172838,
+              "njev": 18,
+              "nlu": 584
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 22584,
+              "njev": 2,
+              "nlu": 1719
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 18023,
+              "njev": 443,
+              "nlu": 443
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 312867,
+              "njev": 2,
+              "nlu": 564
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -30.567291662217063,
+          "real_max": 11.504239573892235,
+          "max_abs_imag": 18.204759204415755,
+          "fraction_complex": 0.0165,
+          "spectral_radius_min": 2.972093906322135,
+          "spectral_radius_median": 17.76021641814065,
+          "spectral_radius_p95": 29.619463750775587,
+          "spectral_radius_max": 30.567291662217063,
+          "fastest_timescale_tau_min": 0.03271470731036527,
+          "gated_eig_ratio_max_min_gt_1e2": 2058.3291978654775,
+          "gated_eig_ratio_median_min_gt_1e2": 139.9186538765505,
+          "gated_ratio_valid_count": 1997,
+          "max_abs_y2": 14.16969288374283
+        }
+      }
+    },
+    "25": {
+      "cycle_discovery": {
+        "status": "CONVERGED",
+        "attempts": 3,
+        "search_window_end": 256.0,
+        "rising_crossing_times": [
+          42.206804453537444,
+          84.80259164529703,
+          127.39837883705721,
+          169.99416602881726,
+          212.58995322057729,
+          255.18574041233694
+        ],
+        "rising_crossing_states": [
+          [
+            -1.0168179232633578e-13,
+            17.368139720196705
+          ],
+          [
+            2.0434370341659847e-13,
+            17.36813972020444
+          ],
+          [
+            1.928931190123273e-13,
+            17.368139720204177
+          ],
+          [
+            2.9705361434539945e-13,
+            17.368139720206745
+          ],
+          [
+            2.5246731788497456e-15,
+            17.36813972019948
+          ],
+          [
+            2.934244644134387e-13,
+            17.368139720206624
+          ]
+        ],
+        "falling_crossing_times": [
+          20.90891085765794,
+          63.50469804941737,
+          106.10048524117728,
+          148.69627243293712,
+          191.2920596246976,
+          233.8878468164573
+        ],
+        "periods": [
+          42.595787191759584,
+          42.59578719176018,
+          42.59578719176005,
+          42.595787191760024,
+          42.595787191759655
+        ],
+        "period_rel_changes": [
+          1.4012087518221549e-14,
+          3.0025901824760554e-15,
+          6.672422627724571e-16,
+          8.674149416042018e-15
+        ],
+        "return_state_rel_diffs_y2": [
+          4.453129582873424e-13,
+          1.513695861885561e-14,
+          1.4789217677611854e-13,
+          4.1831189696696775e-13,
+          4.1135707814226114e-13
+        ],
+        "selected_start_idx": 1,
+        "transient_duration": 84.80259164529703,
+        "cycle_t_start": 84.80259164529703,
+        "cycle_t_end": 169.99416602881726,
+        "cycle_duration": 85.19157438352023,
+        "y0_cycle": [
+          2.0434370341659847e-13,
+          17.36813972020444
+        ],
+        "mean_period": 42.59578719176012,
+        "selected_periods": [
+          42.59578719176018,
+          42.59578719176005
+        ],
+        "selected_period_rel_change": 3.0025901824760554e-15,
+        "selected_return_state_rel_diff_y2": 1.513695861885561e-14,
+        "asymptotic_period_formula_ref": 40.342640972002734,
+        "ref_search_nfev": 639013,
+        "ref_search_njev": 278,
+        "ref_search_nlu": 2372
+      },
+      "study_5ai": {
+        "t_span": [
+          0.0,
+          30.0
+        ],
+        "y0": [
+          2.0,
+          0.0
+        ],
+        "estimated_cycles_in_0_30": 0.704295001403409,
+        "n_rising_events": 0,
+        "n_falling_events": 1,
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 7.075392690942983e-09,
+            "component_rel_l2": [
+              1.9995271664542658e-10,
+              1.2232779444506786e-08
+            ],
+            "max_abs_diff": 2.55579678309914e-07,
+            "mse": 1.1167165331325416e-16,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 1.0442380441590177e-08,
+            "component_rel_l2": [
+              2.9535150154921683e-10,
+              1.8054019836671134e-08
+            ],
+            "max_abs_diff": 3.77204532497899e-07,
+            "mse": 2.4324329170329297e-16,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 3.884389172220259e-12,
+            "component_rel_l2": [
+              1.1238729049773739e-13,
+              6.715707418988683e-12
+            ],
+            "max_abs_diff": 1.403570593083714e-10,
+            "mse": 3.3657923456676664e-23,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": null,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 1.2010068940155192e-08,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 62130,
+              "njev": 38,
+              "nlu": 286
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 8790,
+              "njev": 4,
+              "nlu": 651
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 6823,
+              "njev": 186,
+              "nlu": 186
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 105687,
+              "njev": 9,
+              "nlu": 248
+            }
+          },
+          "accepted": false,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": false,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -75.62191434603552,
+          "real_max": 28.336782182538524,
+          "max_abs_imag": 43.54695691557498,
+          "fraction_complex": 0.0025,
+          "spectral_radius_min": 4.118254213262201,
+          "spectral_radius_median": 54.69183947588145,
+          "spectral_radius_p95": 73.42146921481509,
+          "spectral_radius_max": 75.62191434603552,
+          "fastest_timescale_tau_min": 0.013223680048935775,
+          "gated_eig_ratio_max_min_gt_1e2": 7018.805077141383,
+          "gated_eig_ratio_median_min_gt_1e2": 1556.176623033116,
+          "gated_ratio_valid_count": 1999,
+          "max_abs_y2": 33.50233590275874
+        }
+      },
+      "study_5aii": {
+        "t_span": [
+          84.80259164529703,
+          169.99416602881726
+        ],
+        "y0": [
+          2.0434370341659847e-13,
+          17.36813972020444
+        ],
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 6.581905380073826e-09,
+            "component_rel_l2": [
+              3.679564260563112e-10,
+              9.48998664460447e-09
+            ],
+            "max_abs_diff": 2.5892096289226174e-07,
+            "mse": 1.1380012902978712e-16,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 1.716728293917019e-08,
+            "component_rel_l2": [
+              8.731575234450341e-10,
+              2.4755766837311026e-08
+            ],
+            "max_abs_diff": 5.982643074275984e-07,
+            "mse": 7.741811895774848e-16,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 1.1502455641458853e-11,
+            "component_rel_l2": [
+              6.423719792404308e-13,
+              1.6584609992419198e-11
+            ],
+            "max_abs_diff": 4.5483616872843413e-10,
+            "mse": 3.475526620637964e-22,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": 5.972253802610794e-10,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 9.410702684553724e-09,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 210288,
+              "njev": 94,
+              "nlu": 772
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 29421,
+              "njev": 9,
+              "nlu": 2154
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 22234,
+              "njev": 591,
+              "nlu": 591
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 371965,
+              "njev": 17,
+              "nlu": 696
+            }
+          },
+          "accepted": false,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": false,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -75.62071189537215,
+          "real_max": 28.185819327023985,
+          "max_abs_imag": 43.91973293760245,
+          "fraction_complex": 0.003,
+          "spectral_radius_min": 4.111475891409018,
+          "spectral_radius_median": 45.71371090284357,
+          "spectral_radius_p95": 72.96556347570797,
+          "spectral_radius_max": 75.62071189537215,
+          "fastest_timescale_tau_min": 0.013223890319673097,
+          "gated_eig_ratio_max_min_gt_1e2": 6601.386459682248,
+          "gated_eig_ratio_median_min_gt_1e2": 987.2852975321201,
+          "gated_ratio_valid_count": 1999,
+          "max_abs_y2": 33.223463554638
+        }
+      }
+    },
+    "50": {
+      "cycle_discovery": {
+        "status": "CONVERGED",
+        "attempts": 3,
+        "search_window_end": 512.0,
+        "rising_crossing_times": [
+          82.1993698750171,
+          164.7077037682477,
+          247.21603766147783,
+          329.72437155470755,
+          412.2327054479383,
+          494.74103934116874
+        ],
+        "rising_crossing_states": [
+          [
+            1.0552344588410367e-13,
+            33.91221391835418
+          ],
+          [
+            -1.2064427148267276e-13,
+            33.91221391834286
+          ],
+          [
+            1.8966729228853119e-13,
+            33.91221391835843
+          ],
+          [
+            1.8736097742722002e-15,
+            33.91221391834658
+          ],
+          [
+            -9.004792354480595e-13,
+            33.91221391830389
+          ],
+          [
+            -5.738568257737664e-13,
+            33.9122139183202
+          ]
+        ],
+        "falling_crossing_times": [
+          40.94520292840129,
+          123.45353682163258,
+          205.96187071486253,
+          288.47020460809284,
+          370.9785385013231,
+          453.4868723945539
+        ],
+        "periods": [
+          82.50833389323061,
+          82.50833389323012,
+          82.50833389322972,
+          82.50833389323077,
+          82.50833389323043
+        ],
+        "period_rel_changes": [
+          6.02823850104287e-15,
+          4.822590800834319e-15,
+          1.2745418545061966e-14,
+          4.133649257857952e-15
+        ],
+        "return_state_rel_diffs_y2": [
+          3.3398147450013694e-13,
+          4.592769084721108e-13,
+          3.4948626064376326e-13,
+          1.2588210155566328e-12,
+          4.808578945915627e-13
+        ],
+        "selected_start_idx": 1,
+        "transient_duration": 164.7077037682477,
+        "cycle_t_start": 164.7077037682477,
+        "cycle_t_end": 329.72437155470755,
+        "cycle_duration": 165.01666778645983,
+        "y0_cycle": [
+          -1.2064427148267276e-13,
+          33.91221391834286
+        ],
+        "mean_period": 82.50833389322992,
+        "selected_periods": [
+          82.50833389323012,
+          82.50833389322972
+        ],
+        "selected_period_rel_change": 4.822590800834319e-15,
+        "selected_return_state_rel_diff_y2": 4.592769084721108e-13,
+        "asymptotic_period_formula_ref": 80.68528194400547,
+        "ref_search_nfev": 713853,
+        "ref_search_njev": 776,
+        "ref_search_nlu": 3464
+      },
+      "study_5ai": {
+        "t_span": [
+          0.0,
+          30.0
+        ],
+        "y0": [
+          2.0,
+          0.0
+        ],
+        "estimated_cycles_in_0_30": 0.3635996339329984,
+        "n_rising_events": 0,
+        "n_falling_events": 0,
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 2.842763131851857e-12,
+            "component_rel_l2": [
+              2.841522372235898e-12,
+              9.008155400904549e-12
+            ],
+            "max_abs_diff": 1.0446310483303023e-11,
+            "mse": 1.2714811286620585e-23,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 3.923749328707723e-12,
+            "component_rel_l2": [
+              3.922048544899686e-12,
+              1.2395013059819467e-11
+            ],
+            "max_abs_diff": 1.4503953593703045e-11,
+            "mse": 2.4223175672169985e-23,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 3.3650740930946385e-14,
+            "component_rel_l2": [
+              3.350319764013227e-14,
+              3.2214581728242004e-13
+            ],
+            "max_abs_diff": 2.999822612537173e-13,
+            "mse": 1.7816312929482823e-27,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": null,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 6.628261242698279e-12,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 11128,
+              "njev": 54,
+              "nlu": 180
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 1991,
+              "njev": 4,
+              "nlu": 146
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 996,
+              "njev": 39,
+              "nlu": 39
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 13764,
+              "njev": 10,
+              "nlu": 92
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -149.9933330370107,
+          "real_max": 0.04407193900910755,
+          "max_abs_imag": 0.0,
+          "fraction_complex": 0.0,
+          "spectral_radius_min": 60.291327530090925,
+          "spectral_radius_median": 108.35479776784635,
+          "spectral_radius_p95": 146.01613654844002,
+          "spectral_radius_max": 149.9933330370107,
+          "fastest_timescale_tau_min": 0.006666962989303338,
+          "gated_eig_ratio_max_min_gt_1e2": 13733.67743100966,
+          "gated_eig_ratio_median_min_gt_1e2": 6100.690212207668,
+          "gated_ratio_valid_count": 1998,
+          "max_abs_y2": 0.024628874179980602
+        }
+      },
+      "study_5aii": {
+        "t_span": [
+          164.7077037682477,
+          329.72437155470755
+        ],
+        "y0": [
+          -1.2064427148267276e-13,
+          33.91221391834286
+        ],
+        "reference": {
+          "radau_vs_bdf": {
+            "status": "FAILED",
+            "message": "Required step size is less than spacing between numbers.",
+            "rel_l2": null,
+            "max_abs_diff": null
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 7.632167107596825e-08,
+            "component_rel_l2": [
+              2.970979332753333e-09,
+              8.895728840211349e-08
+            ],
+            "max_abs_diff": 4.267763188181561e-06,
+            "mse": 3.036964301243292e-14,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 1.3039554554681037e-10,
+            "component_rel_l2": [
+              5.0747532971333e-12,
+              1.519835068209626e-10
+            ],
+            "max_abs_diff": 7.291504289241857e-09,
+            "mse": 8.864810510351569e-20,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": null,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": null,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 236041,
+              "njev": 250,
+              "nlu": 1122
+            },
+            "BDF": {
+              "success": false,
+              "message": "Required step size is less than spacing between numbers.",
+              "nfev": 22,
+              "njev": 1,
+              "nlu": 2
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 25903,
+              "njev": 739,
+              "nlu": 739
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 417099,
+              "njev": 38,
+              "nlu": 796
+            }
+          },
+          "accepted": false,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": false,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -150.57416414855106,
+          "real_max": 51.46201827155754,
+          "max_abs_imag": 85.74978922409814,
+          "fraction_complex": 0.0005,
+          "spectral_radius_min": 5.227647835275161,
+          "spectral_radius_median": 92.29324681879473,
+          "spectral_radius_p95": 145.16815935728852,
+          "spectral_radius_max": 150.57416414855106,
+          "fastest_timescale_tau_min": 0.006641245565962006,
+          "gated_eig_ratio_max_min_gt_1e2": 13700.012421480762,
+          "gated_eig_ratio_median_min_gt_1e2": 4071.553175286296,
+          "gated_ratio_valid_count": 1999,
+          "max_abs_y2": 66.62723347797319
+        }
+      }
+    },
+    "100": {
+      "cycle_discovery": {
+        "status": "CONVERGED",
+        "attempts": 3,
+        "search_window_end": 1024.0,
+        "rising_crossing_times": [
+          162.59091344672382,
+          325.4279845390955,
+          488.265055631467,
+          651.1021267238393,
+          813.9391978162098,
+          976.77626890858
+        ],
+        "rising_crossing_states": [
+          [
+            1.1068097393457377e-12,
+            67.13924937222032
+          ],
+          [
+            8.637795340105114e-14,
+            67.13924937213245
+          ],
+          [
+            -9.62389456321544e-13,
+            67.13924937202725
+          ],
+          [
+            2.66170267250454e-12,
+            67.13924937239011
+          ],
+          [
+            2.9051570177296426e-12,
+            67.13924937241421
+          ],
+          [
+            -1.890405583807042e-12,
+            67.1392493719347
+          ]
+        ],
+        "falling_crossing_times": [
+          81.17237790053818,
+          244.00944899290948,
+          406.8465200852801,
+          569.6835911776525,
+          732.5206622700246,
+          895.3577333623949
+        ],
+        "periods": [
+          162.8370710923717,
+          162.8370710923715,
+          162.8370710923723,
+          162.83707109237048,
+          162.83707109237025
+        ],
+        "period_rel_changes": [
+          1.221785461247764e-15,
+          4.887141844991032e-15,
+          1.1170609931408197e-14,
+          1.3963262414260267e-15
+        ],
+        "return_state_rel_diffs_y2": [
+          1.3087086246223284e-12,
+          1.566936753694287e-12,
+          5.404587744008189e-12,
+          3.589794318864396e-13,
+          7.142124392771098e-12
+        ],
+        "selected_start_idx": 1,
+        "transient_duration": 325.4279845390955,
+        "cycle_t_start": 325.4279845390955,
+        "cycle_t_end": 651.1021267238393,
+        "cycle_duration": 325.6741421847438,
+        "y0_cycle": [
+          8.637795340105114e-14,
+          67.13924937213245
+        ],
+        "mean_period": 162.8370710923719,
+        "selected_periods": [
+          162.8370710923715,
+          162.8370710923723
+        ],
+        "selected_period_rel_change": 4.887141844991032e-15,
+        "selected_return_state_rel_diff_y2": 1.566936753694287e-12,
+        "asymptotic_period_formula_ref": 161.37056388801093,
+        "ref_search_nfev": 786729,
+        "ref_search_njev": 1439,
+        "ref_search_nlu": 4888
+      },
+      "study_5ai": {
+        "t_span": [
+          0.0,
+          30.0
+        ],
+        "y0": [
+          2.0,
+          0.0
+        ],
+        "estimated_cycles_in_0_30": 0.1842332326339991,
+        "n_rising_events": 0,
+        "n_falling_events": 0,
+        "reference": {
+          "radau_vs_bdf": {
+            "rel_l2": 1.6814197053852246e-12,
+            "component_rel_l2": [
+              1.6813800935885135e-12,
+              3.414981723325999e-12
+            ],
+            "max_abs_diff": 5.410338843603313e-12,
+            "mse": 5.0741862173198125e-24,
+            "status": "SUCCESS"
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 1.9167757467336057e-12,
+            "component_rel_l2": [
+              1.9167345149618533e-12,
+              3.762648545711812e-12
+            ],
+            "max_abs_diff": 7.270184454455375e-12,
+            "mse": 6.594118490732447e-24,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 6.16218731667687e-14,
+            "component_rel_l2": [
+              6.15926647621532e-14,
+              4.9243721655992e-13
+            ],
+            "max_abs_diff": 2.9598545836506673e-13,
+            "mse": 6.815283515955874e-27,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": null,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": 2.928562693979813e-12,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 8121,
+              "njev": 33,
+              "nlu": 138
+            },
+            "BDF": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 1326,
+              "njev": 3,
+              "nlu": 110
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 668,
+              "njev": 21,
+              "nlu": 21
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 9424,
+              "njev": 5,
+              "nlu": 82
+            }
+          },
+          "accepted": true,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": true,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -299.9966666296288,
+          "real_max": 0.008876581372959436,
+          "max_abs_imag": 0.0,
+          "fraction_complex": 0.0,
+          "spectral_radius_min": 216.6465477684294,
+          "spectral_radius_median": 259.2744668291348,
+          "spectral_radius_p95": 296.00792072709964,
+          "spectral_radius_max": 299.9966666296288,
+          "fastest_timescale_tau_min": 0.0033333703711934384,
+          "gated_eig_ratio_max_min_gt_1e2": null,
+          "gated_eig_ratio_median_min_gt_1e2": null,
+          "gated_ratio_valid_count": 0,
+          "max_abs_y2": 0.008213523801428445
+        }
+      },
+      "study_5aii": {
+        "t_span": [
+          325.4279845390955,
+          651.1021267238393
+        ],
+        "y0": [
+          8.637795340105114e-14,
+          67.13924937213245
+        ],
+        "reference": {
+          "radau_vs_bdf": {
+            "status": "FAILED",
+            "message": "Required step size is less than spacing between numbers.",
+            "rel_l2": null,
+            "max_abs_diff": null
+          },
+          "radau_vs_lsoda": {
+            "rel_l2": 4.6650819880520084e-07,
+            "component_rel_l2": [
+              1.6073051680391676e-08,
+              4.87468738917207e-07
+            ],
+            "max_abs_diff": 4.6285107444532514e-05,
+            "mse": 3.570875744746393e-12,
+            "status": "SUCCESS"
+          },
+          "radau_vs_radau_tight": {
+            "rel_l2": 2.4149700437724854e-10,
+            "component_rel_l2": [
+              8.320448683820391e-12,
+              2.5234763416307977e-10
+            ],
+            "max_abs_diff": 2.396038212282292e-08,
+            "mse": 9.56928904139376e-19,
+            "status": "SUCCESS"
+          },
+          "max_rising_crossing_diff_radau_vs_bdf": null,
+          "rapid_transition_top5pct_rel_l2_radau_vs_bdf": null,
+          "reference_work_diagnostics": {
+            "Radau": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 260439,
+              "njev": 462,
+              "nlu": 1566
+            },
+            "BDF": {
+              "success": false,
+              "message": "Required step size is less than spacing between numbers.",
+              "nfev": 12,
+              "njev": 1,
+              "nlu": 1
+            },
+            "LSODA": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 29768,
+              "njev": 935,
+              "nlu": 935
+            },
+            "Radau_tight": {
+              "success": true,
+              "message": "The solver successfully reached the end of the integration interval.",
+              "nfev": 455400,
+              "njev": 62,
+              "nlu": 862
+            }
+          },
+          "accepted": false,
+          "tight_self_convergence_ok": true,
+          "bdf_cross_check_ok": false,
+          "acceptance_threshold_rel_l2": 1e-09
+        },
+        "spectral": {
+          "n_samples": 2000,
+          "real_min": -300.4535354864597,
+          "real_max": 99.98999903763787,
+          "max_abs_imag": 0.0,
+          "fraction_complex": 0.0,
+          "spectral_radius_min": 6.595671266729246,
+          "spectral_radius_median": 185.17164130488055,
+          "spectral_radius_p95": 289.6615576490105,
+          "spectral_radius_max": 300.4535354864597,
+          "fastest_timescale_tau_min": 0.003328301656963082,
+          "gated_eig_ratio_max_min_gt_1e2": 19991.245723064632,
+          "gated_eig_ratio_median_min_gt_1e2": 6183.485271947176,
+          "gated_ratio_valid_count": 1121,
+          "max_abs_y2": 67.13924937213245
+        }
+      }
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,67 @@
+{
+  "audit": {
+    "status": "PASSED",
+    "config_count": 36,
+    "measured_observations": 252,
+    "csv_json_parity": true,
+    "high_variability_configs": [
+      "p5a_5aii_mu1_dop853"
+    ]
+  },
+  "bdf_deep_diagnostics": {
+    "50": {
+      "grid300_unaligned_rel_l2": 0.042396446746738044,
+      "grid10k_unaligned_rel_l2": 0.05417757604412762,
+      "grid10k_trapz_rel_l2": 0.05427156561901733,
+      "grid10k_comp_rel_l2": [
+        0.001668943650985473,
+        0.07583322504022007
+      ],
+      "true_peak_abs_y2_radau_10k": 66.6335090621245,
+      "true_peak_abs_y2_bdf_10k": 65.90447682233439,
+      "crossing_lag_wrapped_s": -0.0013527288432015894,
+      "crossing_lag_pct_of_period": -0.0016395057073290207,
+      "phase_aligned_10k_rel_l2": 0.026349669594440947,
+      "phase_aligned_10k_trapz_rel_l2": 0.0265338606164994,
+      "endpoint_abs_diff_10k": [
+        0.047459667487554334,
+        2.3706926307660865
+      ]
+    },
+    "100": {
+      "grid300_unaligned_rel_l2": 0.6719750209099359,
+      "grid10k_unaligned_rel_l2": 0.351111452989976,
+      "grid10k_trapz_rel_l2": 0.30527905750203094,
+      "grid10k_comp_rel_l2": [
+        0.007012108400169498,
+        0.4795557888076425
+      ],
+      "true_peak_abs_y2_radau_10k": 130.41946559122184,
+      "true_peak_abs_y2_bdf_10k": 133.80584176261365,
+      "crossing_lag_wrapped_s": -0.00955497602944888,
+      "crossing_lag_pct_of_period": -0.005867813738819135,
+      "phase_aligned_10k_rel_l2": 0.320918608617935,
+      "phase_aligned_10k_trapz_rel_l2": 0.32570764100569316,
+      "endpoint_abs_diff_10k": [
+        0.9972454292763995,
+        66.6665923806247
+      ]
+    }
+  },
+  "dop853_5aii_50_100": {
+    "50": {
+      "success": true,
+      "message": "The solver successfully reached the end of the integration interval.",
+      "nfev": 190214,
+      "rel_l2_vs_radau": 2.0939248770009536e-10,
+      "max_abs_diff": 1.170882768519732e-08
+    },
+    "100": {
+      "success": true,
+      "message": "The solver successfully reached the end of the integration interval.",
+      "nfev": 436526,
+      "rel_l2_vs_radau": 4.384099454767747e-10,
+      "max_abs_diff": 4.349730886588077e-08
+    }
+  }
+}

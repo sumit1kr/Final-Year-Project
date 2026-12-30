@@ -35,7 +35,9 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Exp 4B Phase 2A — Method A (`±10%`) | `2` (`lv_h64`, `fhn_h64`, reused) | `27` | `405` | `540` warmups + `405` measured (`15` rounds) |
 | Exp 4B Phase 2B — Method B screening | `2` (`lv_h64`, `fhn_h64`, reused) | `105` | `735` | `1,050` warmups + `735` measured (`7` each) |
 | Exp 4B Phase 2C — Method B final (+ `2` supp) | `2` (`lv_h64`, `fhn_h64`, reused) | `32` | `480` | `640` warmups + `480` measured (`15` rounds) |
-| **Total recorded timing observations** | — | — | **`2,835`** | Excludes warmups, calibration, and `120` baseline diagnostics |
+| Exp 5A Phase 2 pilot (exploratory, separate) | Analytical `VdP` | `36` | `252` | `180` warmups + `252` measured (`μ=1,25,100`) |
+| Exp 5A Phase 3 full analytical stiffness | Analytical `VdP` | `168` | `2,520` | `3,360` warmups + `2,520` measured (`7 μ × 6 solvers × 2 studies × 2 tiers`) |
+| **Total recorded timing observations** | — | — | **`5,607`** | `2,835` (Exp 1–4B) + `252` (5A pilot) + `2,520` (5A full); excl. warmups, calib & `120` baseline diags |
 
 **Separate counts (not pooled into `2,835`):** `120` historical `lv_h64.pt` baseline diagnostic observations (`1` initial + `3` follow-up sessions); `135` untimed Exp 4B calibration configs (`115` primary + `20` `RK4 linear` diagnostic); `2,230` Exp 4B warmup solves.
 

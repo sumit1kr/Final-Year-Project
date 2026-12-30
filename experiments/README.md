@@ -34,5 +34,13 @@ All scripts stay in their original locations to keep imports and historical prov
 | **Exp 4B (2C)** | `stage1_exp4b_p2c_bench.py` | Benchmark | `--manifest`, `--supp-manifest`, `--ref-dir` | `32` configs / `480` measured solves | `--dry-run`: Yes |
 | **Exp 4B (All)** | `audit_exp4b.py` | Audit | `experiments/logs/exp4b/` | Full 5-phase pass/fail report | **Yes (read-only)** |
 | **Exp 4B (All)** | `exp4b_plots.py` | Plot | `experiments/logs/exp4b/` | `32` PNGs (`--output-dir`) | **Yes** |
+| **Exp 5A** | `stage1_exp5a_runner.py` | Runner/Core | `benchmarks/systems.py` | `168`-config matrix & helpers | `--dry-run`: Yes |
+| **Exp 5A (P1)** | `stage1_exp5a_phase1_ref.py` | Reference | `benchmarks/systems.py` | Untimed `Radau`/`BDF`/`LSODA` refs + `8` PNGs | No (runs refs) |
+| **Exp 5A (P1B)** | `stage1_exp5a_phase1b_val.py` | Diagnostics | Phase 1 outputs | Time-shift & `BDF` failure study + `4` PNGs | No (runs checks) |
+| **Exp 5A (P2)** | `stage1_exp5a_phase2_pilot.py` | Benchmark | Phase 1 outputs | `36`-config pilot (`252` obs) + `10` PNGs | `--dry-run`: Yes |
+| **Exp 5A (P2B)** | `stage1_exp5a_phase2b_audit.py` | Audit/Diag | Phase 1 & 2 outputs | Pilot audit + `DOP853` `μ=50,100` + protocol | No (runs checks) |
+| **Exp 5A (P3)** | `stage1_exp5a_phase3_full.py` | Benchmark | Frozen protocol + P1 | `168` configs (`2,520` obs) + `10` PNGs | No (runs bench) |
+| **Exp 5A (All)** | `audit_exp5a.py` | Audit | `experiments/logs/exp5a/` | Full tie-aware pass/fail report | **Yes (read-only)** |
+| **Exp 5A (All)** | `exp5a_plots.py` | Plot | `experiments/logs/exp5a/phase3_full/` | `10` PNGs (`--output-dir`) | **Yes** |
 
 **Core report generator:** [`analysis/figures.py`](../analysis/figures.py) generates the 9 main figures (`--output-dir` defaults to `runs/regenerated_figures/main`; `--only D01` refreshes only the workflow diagram).
