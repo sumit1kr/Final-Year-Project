@@ -39,9 +39,24 @@ A system is **stiff** when it mixes a **very slow drift** with **sudden fast jum
 
 1. **Transition-regime penalty (`μ = 10`):** Across all four subsets, choosing the lowest-reported-NFE solver (`BDF_ana`) instead of the fastest solver (`DOP853`) caused **`+278.93%` to `+365.72%` (`3.79×–4.66×` slower)** runtime!
 2. **Tolerance shifts the crossover (`5A-II`):** From **`[25, 50]`** (`primary`) to **`[50, 100]`** (`secondary`). *(Exact crossover point between sampled `μ` values is not claimed.)*
-3. **Tie-aware min-NFE audit (`15/28` tied groups):** All `15` ties are `['BDF_ana', 'BDF_fd']` because SciPy's `sol.nfev` omits `num_jac` calls. Including ties changes fastest-in-set from **`12/28` (single-winner)** to **`13/28` (tie-aware)**. Full descriptive agreement remains `8/28`. *(Groups are not treated as independent statistical samples.)*
-4. **Hidden finite-difference evaluations:** Up to **`817` state-vector calls** (`5A-II secondary`) are completely invisible to `sol.nfev`.
-5. **Equal tolerance ≠ equal accuracy:** `BDF_ana` at `5A-II μ=100 (1e-5/1e-7)` returned `SUCCESS` with **`67.20%`** sparse `300`-pt error (`33.57%` dense `20k`, `31.19%` trapz `20k`, `32.09%` phase-aligned `10k`).
+3. **Tie-compatible ranking audit (permutation-invariant):** Because SciPy's `sol.nfev` omits `num_jac` calls, **`15/28` groups** have tied minimum-NFE winners (`['BDF_ana', 'BDF_fd']`). Across all `28` groups (descriptive, not treated as independent samples):
+   - **Order-dependent full ranking agreement:** `8 / 28`
+   - **Tie-compatible full ranking agreement** *(nondecreasing reported NFE when sorted by median runtime)*: **`9 / 28`** (includes `5A-I secondary μ=100` where `BDF_fd` and `BDF_ana` tie at `nfe=279`)
+   - **Strict agreement without any NFE ties:** **`2 / 28`**
+   - **Single-winner min-NFE fastest correct:** `12 / 28` · **Fastest inside min-NFE set:** **`13 / 28`**
+   - **Pairwise across `420` pairs (`28 × 15`):** `307` agree, **`80` inversions**, `33` NFE ties.
+4. **Hidden finite-difference evaluations:** Up to **`817 / 17,673` (`4.62%`)** in `5A-II secondary μ=100 Radau_fd`, and up to **`5.34%` (`344 / 6,441`)** in `5A-II primary μ=100 Radau_fd` — completely invisible to `sol.nfev`.
+5. **Equal tolerance ≠ equal accuracy:** `BDF_ana` at `5A-II μ=100 (1e-5/1e-7)` returned `SUCCESS` with **`67.20%`** sparse `300`-pt error (`33.57%` dense `20k`, `31.19%` `trapz` `20k`, `32.09%` phase-aligned `10k`).
+
+### Historical Protocol Compliance (Honest Audit)
+
+| Control | Frozen Protocol | Actual Phase 3 Execution |
+|---|---|---|
+| Single-thread BLAS/OMP env vars | `1` thread | **Active** (`OMP/MKL/OPENBLAS/NUMEXPR=1`) |
+| `500,000` evaluation cap | Active | **Active in untimed diagnostic pass**; *not wrapped inside timed `_solve_once()` loop* |
+| External `60 s` per-solve watchdog | Active | *Not wrapped inside timed `_solve_once()` loop* (all `2,520` solves finished cleanly) |
+| Warmup count (`3,360`) | `20` per config | **Inferred from `168 × 20` loop logic** (not individually written to `execution_log`) |
+| Execution auth guard | Required | Added to portable runner after Phase 3 historical execution |
 
 ## 7. Subpages & Reproducibility
 

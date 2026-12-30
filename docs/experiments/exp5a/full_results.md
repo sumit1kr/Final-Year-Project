@@ -30,3 +30,8 @@ All `126` configs across `5A-I secondary`, `5A-II primary`, and `5A-II secondary
 ![Min-NFE selection penalties](../../figures/exp5a_phase3_full/09_min_nfe_penalties.png)
 
 *(All raw numbers, per-config CSV/JSON rows, and `njev`/`nlu`/step counts are in [`exp5a_full_168_results.csv`](../../../experiments/logs/exp5a/phase3_full/exp5a_full_168_results.csv) and [`exp5a_full_168_results.json`](../../../experiments/logs/exp5a/phase3_full/exp5a_full_168_results.json).)*
+
+## Figure Reproducibility Note
+
+- All **`10` Phase 3 PNGs** regenerate cleanly from sanitized public JSON via `python -B experiments/exp5a_plots.py --output-dir <empty_dir>` without running any scientific solves.
+- The **`22` historical Phase 1 (`8`), Phase 1B (`4`), and Phase 2 pilot (`10`) PNGs** are preserved read-only under `docs/figures/exp5a_{phase1,phase1b,phase2_pilot}/`; full regeneration of those diagnostic figures requires re-running their underlying dense solver calls, so they are intentionally preserved as historical artifacts without executing new solves.

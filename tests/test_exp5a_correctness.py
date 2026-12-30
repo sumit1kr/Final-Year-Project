@@ -103,6 +103,22 @@ class TestExp5ACorrectness(unittest.TestCase):
         self.assertEqual(status_to, "VALIDATION_TIMEOUT")
         self.assertIsNone(res_to)
 
+    def test_tie_compatible_ranking_permutation_invariant(self):
+        import itertools
+        import experiments.audit_exp5a as aud
+        grp = [
+            {"solver_key": "BDF_fd", "reported_nfev": 279, "runtime_ms_median": 3.0},
+            {"solver_key": "BDF_ana", "reported_nfev": 279, "runtime_ms_median": 3.1},
+            {"solver_key": "Radau_ana", "reported_nfev": 533, "runtime_ms_median": 4.0},
+        ]
+        results = {aud.is_tie_compatible_ranking(list(perm)) for perm in itertools.permutations(grp)}
+        self.assertEqual(results, {True})
+
+    def test_phase3_portable_dry_run_and_guard(self):
+        import experiments.stage1_exp5a_phase3_full as p3
+        self.assertEqual(p3.main(["--dry-run"]), 0)
+        self.assertEqual(p3.main(["--execute-phase3"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

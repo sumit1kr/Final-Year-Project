@@ -1,13 +1,13 @@
 """Experiment 5A Phase 3: Full 168-Configuration Analytical Van der Pol Benchmark.
 
-Uses frozen protocol:
-  runs/exp5a_phase2b/20261230T075923Z_exp5a_phase2b/frozen_168_protocol.json
+Uses frozen protocol (default: published experiments/logs/exp5a/phase2b/frozen_168_protocol.json).
 
-168 configs = 7 mu x 6 SciPy solvers x 2 studies (5A-I, 5A-II) x 2 tol tiers.
-20 warmups + 15 measured solves = 3,360 warmups + 2,520 measured = 5,880 executions.
-Separate untimed diagnostic pass records exact RHS callbacks, state-vector evals,
-hidden FD evals, njev, nlu, accepted internal steps, 300-pt primary error, and
-dense/trapz grid-convergence diagnostics for stiff cases (mu=50, 100).
+Historical execution provenance note:
+  The original Phase 3 run (20261230T080435Z_exp5a_full_168) enforced single-thread BLAS
+  env vars and the 500,000 evaluation cap in the separate untimed diagnostic pass, while
+  the timed _solve_once() loop did not wrap an external 60 s watchdog or cap exception.
+  No historical measurements were altered. Future executions should pass explicit
+  --p1-dir, --protocol, and --output-dir and set CONFIRM_EXP5A_BENCHMARK=1.
 """
 from __future__ import annotations
 
@@ -43,8 +43,8 @@ if str(ROOT_DIR) not in sys.path:
 from benchmarks.systems import VanDerPol
 from experiments.stage1_exp5a_runner import DiagnosticRHSWrapper, EvaluationCapExceeded
 
-P1_DIR = ROOT_DIR / "runs" / "exp5a_phase1" / "20261230T072634Z_exp5a_phase1"
-PROTO_PATH = ROOT_DIR / "runs" / "exp5a_phase2b" / "20261230T075923Z_exp5a_phase2b" / "frozen_168_protocol.json"
+P1_DIR = ROOT_DIR / "experiments" / "logs" / "exp5a" / "phase1"
+PROTO_PATH = ROOT_DIR / "experiments" / "logs" / "exp5a" / "phase2b" / "frozen_168_protocol.json"
 
 MU_VALUES = (1, 2, 5, 10, 25, 50, 100)
 SOLVER_MAP = {
@@ -382,19 +382,44 @@ def make_plots(out_dir: Path, records: list[dict[str, Any]], analysis: dict[str,
     return gen
 
 
-def main() -> int:
-    t_wall0 = time.perf_counter()
-    proto_sha = sha256_file(PROTO_PATH)
-    proto = json.loads(PROTO_PATH.read_text(encoding="utf-8"))
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Experiment 5A Phase 3: Full 168-config runner.")
+    ap.add_argument("--p1-dir", type=Path, default=P1_DIR)
+    ap.add_argument("--protocol", type=Path, default=PROTO_PATH)
+    ap.add_argument("--output-dir", type=Path, default=ROOT_DIR / "runs" / "exp5a_phase3")
+    ap.add_argument("--dry-run", action="store_true", help="Validate inputs without running solves.")
+    ap.add_argument("--execute-phase3", action="store_true", help="Requires CONFIRM_EXP5A_BENCHMARK=1.")
+    args = ap.parse_args(argv)
+
+    p1_dir = args.p1_dir.resolve()
+    proto_path = args.protocol.resolve()
+    proto_sha = sha256_file(proto_path)
+    proto = json.loads(proto_path.read_text(encoding="utf-8"))
     assert int(proto["config_count"]) == 168
-    p1_sum = json.loads((P1_DIR / "phase1_summary.json").read_text(encoding="utf-8"))
+    p1_sum = json.loads((p1_dir / "phase1_summary.json").read_text(encoding="utf-8"))
     configs = build_configs(p1_sum)
     assert len(configs) == 168
 
+    if args.dry_run:
+        print(json.dumps({
+            "dry_run": True,
+            "config_count": len(configs),
+            "protocol_sha256": proto_sha,
+            "warmups_planned": len(configs) * WARMUPS,
+            "measured_planned": len(configs) * MEASURED,
+        }, indent=2))
+        return 0
+
+    if not args.execute_phase3 or os.environ.get("CONFIRM_EXP5A_BENCHMARK") != "1":
+        print("BLOCKED: pass --execute-phase3 with CONFIRM_EXP5A_BENCHMARK=1 to execute.")
+        return 2
+
+    t_wall0 = time.perf_counter()
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_exp5a_full_168"
-    out_dir = ROOT_DIR / "runs" / "exp5a_phase3" / run_id
+    out_dir = args.output_dir.resolve() / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "frozen_168_protocol.json").write_bytes(PROTO_PATH.read_bytes())
+    (out_dir / "frozen_168_protocol.json").write_bytes(proto_path.read_bytes())
 
     # Precompute converged Radau references once (outside timed intervals)
     refs: dict[tuple[str, int], np.ndarray] = {}
