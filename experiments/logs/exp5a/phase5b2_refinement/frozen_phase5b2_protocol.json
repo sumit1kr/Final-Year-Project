@@ -1,0 +1,43 @@
+{
+  "schema_version": "exp5a_phase5b2_protocol_v1",
+  "created_utc": "20261230T103329Z",
+  "label": "Post-calibration bounded deterministic refinement motivated by 0/20 original \u00b110% coverage",
+  "orig_phase5b_json_sha256": "e4514e4c8fe4c7d109e16325491112afd4e8e6f9511d3e6c5fa08ed071084826",
+  "frozen_phase4_estimators_sha256": "33dfc83869fd67098538669d4f71ae24d908f79a47165a6df929dc485d189f17",
+  "mu_values": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "solvers": [
+    "RK45",
+    "DOP853",
+    "Radau_ana",
+    "Radau_fd",
+    "BDF_ana",
+    "BDF_fd"
+  ],
+  "targets": [
+    0.01,
+    0.001,
+    0.0001,
+    1e-05,
+    1e-06
+  ],
+  "primary_band": "\u00b110%",
+  "secondary_band": "\u00b125%",
+  "max_new_per_unmatched_in_range_slot": 12,
+  "global_new_eval_budget": 400,
+  "rtol_bounds": [
+    1e-09,
+    0.001
+  ],
+  "atol_rule": "atol = 0.01 * rtol",
+  "no_runtime_selection": true,
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}

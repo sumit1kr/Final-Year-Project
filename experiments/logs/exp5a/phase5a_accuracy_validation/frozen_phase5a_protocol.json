@@ -1,0 +1,62 @@
+{
+  "schema_version": "exp5a_phase5a_protocol_v1",
+  "created_utc": "20261230T101204Z",
+  "study": "5A-II shifted two-cycle intervals",
+  "mu_values": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "tol_tiers": {
+    "primary": [
+      1e-05,
+      1e-07
+    ],
+    "secondary": [
+      1e-07,
+      1e-09
+    ]
+  },
+  "solvers": [
+    "RK45",
+    "DOP853",
+    "Radau_ana",
+    "Radau_fd",
+    "BDF_ana",
+    "BDF_fd"
+  ],
+  "config_count": 48,
+  "nested_intervals": [
+    2000,
+    4000,
+    8000,
+    16000,
+    32000,
+    64000,
+    128000
+  ],
+  "historical_points": [
+    300,
+    2000,
+    10000,
+    20000
+  ],
+  "ref_radau_tol": [
+    1e-13,
+    1e-15
+  ],
+  "ref_dop853_tol": [
+    1e-12,
+    1e-14
+  ],
+  "ref_agree_tol": 1e-09,
+  "convergence_criterion": "Relative change < 1.0% across two consecutive exact doublings",
+  "max_eval_cap": 500000,
+  "phase1_summary_sha256": "f95689bbb059e354a6dc8bf1de4f941664a11d4ee24a978faaf797f89ecf7ed8",
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}

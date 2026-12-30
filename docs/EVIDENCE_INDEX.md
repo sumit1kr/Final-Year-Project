@@ -38,7 +38,9 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Exp 5A Phase 2 pilot (exploratory, separate) | Analytical `VdP` | `36` | `252` | `180` warmups + `252` measured (`μ=1,25,100`) |
 | Exp 5A Phase 3 full analytical stiffness | Analytical `VdP` | `168` | `2,520` | `3,360` warmups + `2,520` measured (`7 μ × 6 solvers × 2 studies × 2 tiers`) |
 | Exp 5A Phase 4 read-only analysis | Reuses `168` Phase 3 | `0` new | `0` new | Hidden work (`56` pairs), solver-aware OLS (`A–K`), OOF ranking (`28` groups) |
-| **Total recorded timing observations** | — | — | **`5,607`** | `2,835` (Exp 1–4B) + `252` (5A pilot) + `2,520` (5A full); excl. warmups, calib & `120` baseline diags |
+| Exp 5A Phase 5 (A/B/B2 untimed) | Analytical `VdP` | `48` val + `780` cal | `0` (untimed) | Nested TR convergence (`48/48`), `576` calib + `204` B2 refinement |
+| Exp 5A Phase 5C Method A timed | Analytical `VdP` | `72` unique | `1,080` | `70` new + `2` P3 overlap; `1,440` warmups separate; `0` high-IQR |
+| **Total recorded timing observations** | — | — | **`6,687`** | `5,607` (Exp 1–5A P3) + `1,080` (5A P5C); excl. warmups, calib & `120` baseline diags |
 
 **Separate counts (not pooled into `2,835`):** `120` historical `lv_h64.pt` baseline diagnostic observations (`1` initial + `3` follow-up sessions); `135` untimed Exp 4B calibration configs (`115` primary + `20` `RK4 linear` diagnostic); `2,230` Exp 4B warmup solves.
 

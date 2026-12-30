@@ -49,3 +49,11 @@ jobs:
         run: python -B -m unittest -v tests/test_exp5a_phase4.py
       - name: Run Exp 5A Phase 4 independent audit
         run: python -B experiments/audit_exp5a_phase4.py
+      - name: Run Exp 5A Phase 5 regression tests
+        run: python -B -m unittest -v tests/test_exp5a_phase5a.py tests/test_exp5a_phase5b.py tests/test_exp5a_phase5b2.py tests/test_exp5a_phase5c.py
+      - name: Run Exp 5A Phase 5 independent audits
+        run: |
+          python -B experiments/audit_exp5a_phase5a.py
+          python -B experiments/audit_exp5a_phase5b.py
+          python -B experiments/audit_exp5a_phase5b2.py
+          python -B experiments/audit_exp5a_phase5c.py
