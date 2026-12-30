@@ -108,7 +108,8 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [2A](docs/experiments/exp2a.md) | Tested seven solvers on the same trained LV network. | Fewer calls could take longer. How much does network size matter? |
 | [3A · width scaling done](docs/experiments/exp3a/README.md) | `5 × 3` fresh LV models (`11` validated, `22` configs, `330` solves): `+6.73%` RK4 runtime at fixed `800` NFE (`W64→W256`), `11/11` Dopri5/RK4 inversions (`1.66×–1.80×`). | **Final multi-seed width study completed.** Exp 3B (depth) planned. |
 | [4A · tolerance done](docs/experiments/exp4a/README.md) | `Dopri5` `T1–T5` on LV & FHN (`float64` primary + separate `float32`, `300` solves): `R² > 0.9997` within precision, `LV T1` blow-up, `float32 T5` `2.1×–3.9×` slower with `613×–1,171×` worse error. | **Exp 4A completed.** |
-| [4B · matched accuracy done](docs/experiments/exp4b/README.md) | `RK4` (cubic), `Dopri5`, `Dopri8` in `float64` (`135` calibration configs; `2,230` warm-ups + `1,620` recorded measured solves): **Method A** `2/9` full agreement (`11/27` inversions); **Method B** `5/10` (`9/30` inversions). | **Exp 4B completed & merged (PR #10).** Next: Exp 3B / Exp 5–6. |
+| [4B · matched accuracy done](docs/experiments/exp4b/README.md) | `RK4` (cubic), `Dopri5`, `Dopri8` in `float64` (`135` calibration configs; `2,230` warm-ups + `1,620` recorded measured solves): **Method A** `2/9` full agreement (`11/27` inversions); **Method B** `5/10` (`9/30` inversions). | **Exp 4B completed & merged (PR #10).** |
+| [5A · stiffness done](docs/experiments/exp5a/README.md) | Analytical Van der Pol (`μ=1..100`, `6` SciPy solvers, `168` configs, `2,520` measured solves): crossover `[25,50]` (primary) / `[50,100]` (`5A-II` secondary); `μ=10` min-NFE penalty **`+279%–+366%`**; up to `817` hidden FD calls. | **Exp 5A completed & audited.** Next: matched-accuracy stiffness / Exp 5B. |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
@@ -139,6 +140,7 @@ RK4 made 102 more calls and still finished sooner. Its 200 steps each required f
 | **4A** | How do accuracy tolerance and number precision affect cost? | Tighter tolerances raised calls and time; single precision lost accuracy and speed at strict settings. | [4A](docs/experiments/exp4a/README.md) |
 | **4B · Method A** | When solvers hit similar error, does fewer calls mean faster? | Full ranking agreed `2/9`; min-NFE picked fastest `6/9` (`3/9` wrong, max penalty `19.96%`). | [4B Method A](docs/experiments/exp4b/method_a.md) |
 | **4B · Method B** | Under one maximum error limit, is the lowest-call solver fastest? | Full ranking agreed `5/10`; min-NFE picked fastest `5/10` (max penalty `66.73%`). | [4B Method B](docs/experiments/exp4b/method_b.md) |
+| **5A · Stiffness** | Does NFE predict solver cost as stiffness `μ` grows (`1→100`)? | No — at `μ=10`, lowest-NFE `BDF` was `+279%–+366%` slower than `DOP853`, and up to `817` FD calls went uncounted. | [5A](docs/experiments/exp5a/README.md) |
 
 *Note:* **Full ranking agreement** checks whether all three solvers (`RK4`, `Dopri5`, `Dopri8`) appear in the exact same order by call count and by runtime. **Fastest-solver selection** checks only whether the single lowest-call solver is also the fastest. Neither result should be generalized to GPUs, other ODE libraries, or stiff systems.
 
@@ -170,7 +172,8 @@ Remaining limitations stay open: all completed runs used one CPU machine, two no
 - **Experiment 3A width scaling:** **`COMPLETED & MERGED`** (PR #8; `15` fresh models trained, `11` validated, `22` configs, `330` recorded measured solves, `0` flags).
 - **Experiment 4A tolerance & precision sensitivity:** **`COMPLETED & MERGED`** (PR #9; `float64` primary + separate `float32` sensitivity, `20` configs, `300` recorded measured solves, `0` flags).
 - **Experiment 4B matched-accuracy solver comparison:** **`COMPLETED & MERGED`** (PR #10; `135` separate calibration configs; `2,230` warm-up solves + `1,620` recorded measured solves = `3,850` total benchmark executions including warm-ups; `0` flags).
-- **Next roadmap:** **Exp 3B** (depth scaling — planned, not started), **Exp 5A/5B** (Van der Pol stiffness), **Exp 6A/6B** (Robertson stress test), and optional `W16/W32` diagnostic benchmarking.
+- **Experiment 5A analytical Van der Pol stiffness:** **`COMPLETED & INDEPENDENTLY AUDITED`** (`168` configs, `3,360` warm-ups + `2,520` recorded measured solves = `5,880` executions; pilot `36` configs / `252` obs kept separate; tie-aware fastest-in-set `13/28`, max `μ=10` penalty `+365.72%`, max hidden FD calls `817`).
+- **Next roadmap:** **Exp 5B** (learned Van der Pol), **Exp 3B** (depth scaling), **Exp 6A/6B** (Robertson stress test), and optional `W16/W32` diagnostic benchmarking.
 
 [Current progress](docs/STATUS.md) · [Experiment 3A results](docs/experiments/exp3a/README.md) · [Width study protocol](docs/experiments/phase1_exp3_model_complexity_protocol.md)
 

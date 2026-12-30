@@ -101,6 +101,19 @@ python -B -m unittest -v tests/test_exp4b_phase2a.py
 
 `audit_exp4b.py` verifies all five phases (`p1a`, `p1b`, `p2a`, `p2b`, `p2c`), all `4` `torchdiffeq==0.2.5` NFE identities, `.npz` trajectory error recomputation (when `numpy` is installed), manifest & checkpoint hashes, all `30` locked Method B selections, `2,230` warmup solves + `1,620` recorded measured solves = `3,850` total benchmark executions including warmups (`135` calibration configs kept separate), Method A (`2/9`, `6/9`, `11/27`, max `+19.96%`), Method B (`5/10`, `5/10`, `9/30`, max `+66.73%`), and supplementary Policy A vs B (`4/10` agree, `1/10` A faster, `5/10` B faster). `exp4b_plots.py --output-dir` regenerates all `32` PNGs (`3 + 7 + 10 + 12`) from sanitized public JSON only without modifying evidence.
 
+## Experiment 5A (COMPLETED & INDEPENDENTLY AUDITED)
+
+### Read-only audit, tests & figure regeneration (no new benchmarks)
+
+```sh
+python -B experiments/audit_exp5a.py
+python -B experiments/exp5a_plots.py --output-dir <empty_output_dir>
+python -B -m unittest -v tests/test_exp5a_correctness.py
+python -B experiments/stage1_exp5a_runner.py --dry-run
+```
+
+`audit_exp5a.py` uses only the Python standard library to verify Phase 1/1B strict `8/14` preservation, `DOP853` `μ=50/100` cross-checks, Phase 2 pilot (`36` configs, `252` obs, separate), Phase 3 full matrix (`168` configs, `3,360` warmups, `2,520` measured obs, `5,880` executions), CSV/JSON parity, hidden FD evals, tie-aware min-NFE rankings (`15/28` tied groups, `13/28` fastest-in-set), crossover brackets, dense `2k/10k/20k` grid convergence, and descriptive bootstrap 95% CIs on `μ=10` penalties.
+
 ## Future authorized execution only
 
 Check [current restrictions](STATUS.md) first. Both [1](../experiments/stage1_exp1_runner.py#L1020) and [2A](../experiments/stage1_exp2a_runner.py#L1271) print help without an action. Their default logger paths overlap historical evidence. **Always supply a fresh output directory.** The original runners do not enforce this. Never reuse a run directory, point it into tracked evidence or follow a link to a protected folder. Only use trusted checkpoint and tensor inputs. Self-tests also load tensors.

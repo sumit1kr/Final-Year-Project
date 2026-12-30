@@ -1,0 +1,54 @@
+{
+  "schema_version": "exp5a_phase1_protocol_v1",
+  "run_id": "20261230T072634Z_exp5a_phase1",
+  "created_utc": "2026-12-30T07:26:34.243104+00:00",
+  "purpose": "Untimed reference generation, cycle discovery, reference convergence, spectral diagnostics ONLY",
+  "git": {
+    "branch": "exp5a/analytical-stiffness",
+    "head_commit": "501823727ee8a2b767df6001655508b45e4eefbd"
+  },
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "source_sha256": {
+    "benchmarks/systems.py": "736f9094cd8b8557b863633ca1b173efd7a348142930b86629f07c52a476f5dd",
+    "experiments/stage1_exp5a_runner.py": "9f6341d6fe4c503ed6720368c8bd2cbf358c90d781b7aa06504b307c89032066",
+    "experiments/stage1_exp5a_phase1_ref.py": "5b3106357baab54b2522c93abe360822b4e5d0ec7f4b93df207f35ec841ec398"
+  },
+  "mu_values": [
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    25.0,
+    50.0,
+    100.0
+  ],
+  "fixed_y0": [
+    2.0,
+    0.0
+  ],
+  "fixed_t_span": [
+    0.0,
+    30.0
+  ],
+  "common_output_points": 300,
+  "dense_diag_points": 2000,
+  "ref_rtol": 1e-12,
+  "ref_atol": 1e-14,
+  "tight_rtol": 5e-14,
+  "tight_atol": 1e-14,
+  "ref_acceptance_rel_l2": 1e-09,
+  "cycle_period_rel_tol": 0.0001,
+  "cycle_state_rel_tol": 0.0001,
+  "target_complete_cycles": 2
+}

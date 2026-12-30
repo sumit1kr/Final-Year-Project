@@ -1,0 +1,3835 @@
+{
+  "schema_version": "exp5a_phase2_pilot_v1",
+  "run_id": "20261230T074058Z_exp5a_phase2_pilot",
+  "wall_total_s": 37.30261239998799,
+  "order_seed": 2026,
+  "warmups_per_config": 5,
+  "measured_per_config": 7,
+  "config_count": 36,
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "source_phase1_dir": "runs/exp5a_phase1/20261230T072634Z_exp5a_phase1",
+  "execution_log": [
+    {
+      "round": 0,
+      "pos": 0,
+      "config_id": "p5a_5aii_mu100_dop853",
+      "ok": true,
+      "wall_ms": 347.6913
+    },
+    {
+      "round": 0,
+      "pos": 1,
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.0355
+    },
+    {
+      "round": 0,
+      "pos": 2,
+      "config_id": "p5a_5ai_mu100_rk45",
+      "ok": true,
+      "wall_ms": 61.4076
+    },
+    {
+      "round": 0,
+      "pos": 3,
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 63.5261
+    },
+    {
+      "round": 0,
+      "pos": 4,
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 18.3996
+    },
+    {
+      "round": 0,
+      "pos": 5,
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 3.9257
+    },
+    {
+      "round": 0,
+      "pos": 6,
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 19.543
+    },
+    {
+      "round": 0,
+      "pos": 7,
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 21.8837
+    },
+    {
+      "round": 0,
+      "pos": 8,
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 42.0584
+    },
+    {
+      "round": 0,
+      "pos": 9,
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.1158
+    },
+    {
+      "round": 0,
+      "pos": 10,
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 21.6556
+    },
+    {
+      "round": 0,
+      "pos": 11,
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 75.0471
+    },
+    {
+      "round": 0,
+      "pos": 12,
+      "config_id": "p5a_5ai_mu1_dop853",
+      "ok": true,
+      "wall_ms": 6.6381
+    },
+    {
+      "round": 0,
+      "pos": 13,
+      "config_id": "p5a_5aii_mu25_rk45",
+      "ok": true,
+      "wall_ms": 36.7321
+    },
+    {
+      "round": 0,
+      "pos": 14,
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 41.1442
+    },
+    {
+      "round": 0,
+      "pos": 15,
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 49.4498
+    },
+    {
+      "round": 0,
+      "pos": 16,
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 46.2622
+    },
+    {
+      "round": 0,
+      "pos": 17,
+      "config_id": "p5a_5ai_mu1_rk45",
+      "ok": true,
+      "wall_ms": 6.1979
+    },
+    {
+      "round": 0,
+      "pos": 18,
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 61.861
+    },
+    {
+      "round": 0,
+      "pos": 19,
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 2.8945
+    },
+    {
+      "round": 0,
+      "pos": 20,
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 21.236
+    },
+    {
+      "round": 0,
+      "pos": 21,
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 2.9485
+    },
+    {
+      "round": 0,
+      "pos": 22,
+      "config_id": "p5a_5aii_mu25_dop853",
+      "ok": true,
+      "wall_ms": 35.6072
+    },
+    {
+      "round": 0,
+      "pos": 23,
+      "config_id": "p5a_5aii_mu1_rk45",
+      "ok": true,
+      "wall_ms": 3.089
+    },
+    {
+      "round": 0,
+      "pos": 24,
+      "config_id": "p5a_5ai_mu100_dop853",
+      "ok": true,
+      "wall_ms": 54.6945
+    },
+    {
+      "round": 0,
+      "pos": 25,
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 4.3176
+    },
+    {
+      "round": 0,
+      "pos": 26,
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 69.2796
+    },
+    {
+      "round": 0,
+      "pos": 27,
+      "config_id": "p5a_5aii_mu1_dop853",
+      "ok": true,
+      "wall_ms": 3.0615
+    },
+    {
+      "round": 0,
+      "pos": 28,
+      "config_id": "p5a_5aii_mu100_rk45",
+      "ok": true,
+      "wall_ms": 437.2267
+    },
+    {
+      "round": 0,
+      "pos": 29,
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 76.1777
+    },
+    {
+      "round": 0,
+      "pos": 30,
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 60.5118
+    },
+    {
+      "round": 0,
+      "pos": 31,
+      "config_id": "p5a_5ai_mu25_rk45",
+      "ok": true,
+      "wall_ms": 15.3725
+    },
+    {
+      "round": 0,
+      "pos": 32,
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 84.6178
+    },
+    {
+      "round": 0,
+      "pos": 33,
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 81.1597
+    },
+    {
+      "round": 0,
+      "pos": 34,
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 21.6434
+    },
+    {
+      "round": 0,
+      "pos": 35,
+      "config_id": "p5a_5ai_mu25_dop853",
+      "ok": true,
+      "wall_ms": 16.5949
+    },
+    {
+      "round": 1,
+      "pos": 0,
+      "config_id": "p5a_5aii_mu1_dop853",
+      "ok": true,
+      "wall_ms": 2.9283
+    },
+    {
+      "round": 1,
+      "pos": 1,
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 21.3747
+    },
+    {
+      "round": 1,
+      "pos": 2,
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 4.0021
+    },
+    {
+      "round": 1,
+      "pos": 3,
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 75.1263
+    },
+    {
+      "round": 1,
+      "pos": 4,
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 19.5408
+    },
+    {
+      "round": 1,
+      "pos": 5,
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 51.1162
+    },
+    {
+      "round": 1,
+      "pos": 6,
+      "config_id": "p5a_5aii_mu100_dop853",
+      "ok": true,
+      "wall_ms": 346.7537
+    },
+    {
+      "round": 1,
+      "pos": 7,
+      "config_id": "p5a_5aii_mu100_rk45",
+      "ok": true,
+      "wall_ms": 428.5416
+    },
+    {
+      "round": 1,
+      "pos": 8,
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 4.0792
+    },
+    {
+      "round": 1,
+      "pos": 9,
+      "config_id": "p5a_5ai_mu25_dop853",
+      "ok": true,
+      "wall_ms": 16.6035
+    },
+    {
+      "round": 1,
+      "pos": 10,
+      "config_id": "p5a_5aii_mu25_rk45",
+      "ok": true,
+      "wall_ms": 36.0789
+    },
+    {
+      "round": 1,
+      "pos": 11,
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 19.5775
+    },
+    {
+      "round": 1,
+      "pos": 12,
+      "config_id": "p5a_5ai_mu25_rk45",
+      "ok": true,
+      "wall_ms": 15.4338
+    },
+    {
+      "round": 1,
+      "pos": 13,
+      "config_id": "p5a_5ai_mu1_dop853",
+      "ok": true,
+      "wall_ms": 6.9231
+    },
+    {
+      "round": 1,
+      "pos": 14,
+      "config_id": "p5a_5aii_mu25_dop853",
+      "ok": true,
+      "wall_ms": 35.7868
+    },
+    {
+      "round": 1,
+      "pos": 15,
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 3.0209
+    },
+    {
+      "round": 1,
+      "pos": 16,
+      "config_id": "p5a_5ai_mu100_rk45",
+      "ok": true,
+      "wall_ms": 60.2044
+    },
+    {
+      "round": 1,
+      "pos": 17,
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 48.5507
+    },
+    {
+      "round": 1,
+      "pos": 18,
+      "config_id": "p5a_5ai_mu100_dop853",
+      "ok": true,
+      "wall_ms": 54.8578
+    },
+    {
+      "round": 1,
+      "pos": 19,
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 3.0078
+    },
+    {
+      "round": 1,
+      "pos": 20,
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 76.3074
+    },
+    {
+      "round": 1,
+      "pos": 21,
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.799
+    },
+    {
+      "round": 1,
+      "pos": 22,
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 63.5932
+    },
+    {
+      "round": 1,
+      "pos": 23,
+      "config_id": "p5a_5ai_mu1_rk45",
+      "ok": true,
+      "wall_ms": 6.3098
+    },
+    {
+      "round": 1,
+      "pos": 24,
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 20.6844
+    },
+    {
+      "round": 1,
+      "pos": 25,
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 78.2726
+    },
+    {
+      "round": 1,
+      "pos": 26,
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 68.5232
+    },
+    {
+      "round": 1,
+      "pos": 27,
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.6628
+    },
+    {
+      "round": 1,
+      "pos": 28,
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 21.2224
+    },
+    {
+      "round": 1,
+      "pos": 29,
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 60.4792
+    },
+    {
+      "round": 1,
+      "pos": 30,
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 42.1721
+    },
+    {
+      "round": 1,
+      "pos": 31,
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 64.1349
+    },
+    {
+      "round": 1,
+      "pos": 32,
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 82.634
+    },
+    {
+      "round": 1,
+      "pos": 33,
+      "config_id": "p5a_5aii_mu1_rk45",
+      "ok": true,
+      "wall_ms": 2.8719
+    },
+    {
+      "round": 1,
+      "pos": 34,
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 42.588
+    },
+    {
+      "round": 1,
+      "pos": 35,
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 23.092
+    },
+    {
+      "round": 2,
+      "pos": 0,
+      "config_id": "p5a_5aii_mu100_dop853",
+      "ok": true,
+      "wall_ms": 344.3915
+    },
+    {
+      "round": 2,
+      "pos": 1,
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 21.3164
+    },
+    {
+      "round": 2,
+      "pos": 2,
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 48.5214
+    },
+    {
+      "round": 2,
+      "pos": 3,
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 19.9902
+    },
+    {
+      "round": 2,
+      "pos": 4,
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 3.9018
+    },
+    {
+      "round": 2,
+      "pos": 5,
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 41.3548
+    },
+    {
+      "round": 2,
+      "pos": 6,
+      "config_id": "p5a_5ai_mu1_dop853",
+      "ok": true,
+      "wall_ms": 6.2783
+    },
+    {
+      "round": 2,
+      "pos": 7,
+      "config_id": "p5a_5aii_mu1_dop853",
+      "ok": true,
+      "wall_ms": 2.9711
+    },
+    {
+      "round": 2,
+      "pos": 8,
+      "config_id": "p5a_5ai_mu1_rk45",
+      "ok": true,
+      "wall_ms": 6.4695
+    },
+    {
+      "round": 2,
+      "pos": 9,
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.045
+    },
+    {
+      "round": 2,
+      "pos": 10,
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 61.224
+    },
+    {
+      "round": 2,
+      "pos": 11,
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 62.9383
+    },
+    {
+      "round": 2,
+      "pos": 12,
+      "config_id": "p5a_5ai_mu100_dop853",
+      "ok": true,
+      "wall_ms": 51.9267
+    },
+    {
+      "round": 2,
+      "pos": 13,
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 77.3326
+    },
+    {
+      "round": 2,
+      "pos": 14,
+      "config_id": "p5a_5aii_mu1_rk45",
+      "ok": true,
+      "wall_ms": 2.9281
+    },
+    {
+      "round": 2,
+      "pos": 15,
+      "config_id": "p5a_5aii_mu25_rk45",
+      "ok": true,
+      "wall_ms": 36.5908
+    },
+    {
+      "round": 2,
+      "pos": 16,
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 20.0813
+    },
+    {
+      "round": 2,
+      "pos": 17,
+      "config_id": "p5a_5ai_mu100_rk45",
+      "ok": true,
+      "wall_ms": 60.4195
+    },
+    {
+      "round": 2,
+      "pos": 18,
+      "config_id": "p5a_5aii_mu25_dop853",
+      "ok": true,
+      "wall_ms": 36.4004
+    },
+    {
+      "round": 2,
+      "pos": 19,
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 73.7078
+    },
+    {
+      "round": 2,
+      "pos": 20,
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 4.1804
+    },
+    {
+      "round": 2,
+      "pos": 21,
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 60.9138
+    },
+    {
+      "round": 2,
+      "pos": 22,
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 22.9619
+    },
+    {
+      "round": 2,
+      "pos": 23,
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 75.8377
+    },
+    {
+      "round": 2,
+      "pos": 24,
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.1804
+    },
+    {
+      "round": 2,
+      "pos": 25,
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 22.4692
+    },
+    {
+      "round": 2,
+      "pos": 26,
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 83.5957
+    },
+    {
+      "round": 2,
+      "pos": 27,
+      "config_id": "p5a_5ai_mu25_dop853",
+      "ok": true,
+      "wall_ms": 16.8961
+    },
+    {
+      "round": 2,
+      "pos": 28,
+      "config_id": "p5a_5aii_mu100_rk45",
+      "ok": true,
+      "wall_ms": 432.1837
+    },
+    {
+      "round": 2,
+      "pos": 29,
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 41.3401
+    },
+    {
+      "round": 2,
+      "pos": 30,
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 3.0923
+    },
+    {
+      "round": 2,
+      "pos": 31,
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 68.2228
+    },
+    {
+      "round": 2,
+      "pos": 32,
+      "config_id": "p5a_5ai_mu25_rk45",
+      "ok": true,
+      "wall_ms": 15.5372
+    },
+    {
+      "round": 2,
+      "pos": 33,
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 49.4667
+    },
+    {
+      "round": 2,
+      "pos": 34,
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 19.2369
+    },
+    {
+      "round": 2,
+      "pos": 35,
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 2.8178
+    },
+    {
+      "round": 3,
+      "pos": 0,
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 72.7149
+    },
+    {
+      "round": 3,
+      "pos": 1,
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 69.3652
+    },
+    {
+      "round": 3,
+      "pos": 2,
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 41.7764
+    },
+    {
+      "round": 3,
+      "pos": 3,
+      "config_id": "p5a_5aii_mu1_rk45",
+      "ok": true,
+      "wall_ms": 2.8902
+    },
+    {
+      "round": 3,
+      "pos": 4,
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 75.4836
+    },
+    {
+      "round": 3,
+      "pos": 5,
+      "config_id": "p5a_5ai_mu1_rk45",
+      "ok": true,
+      "wall_ms": 6.3429
+    },
+    {
+      "round": 3,
+      "pos": 6,
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 60.1675
+    },
+    {
+      "round": 3,
+      "pos": 7,
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 20.9582
+    },
+    {
+      "round": 3,
+      "pos": 8,
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 41.1062
+    },
+    {
+      "round": 3,
+      "pos": 9,
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.1962
+    },
+    {
+      "round": 3,
+      "pos": 10,
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 77.1204
+    },
+    {
+      "round": 3,
+      "pos": 11,
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.7939
+    },
+    {
+      "round": 3,
+      "pos": 12,
+      "config_id": "p5a_5ai_mu25_rk45",
+      "ok": true,
+      "wall_ms": 15.7377
+    },
+    {
+      "round": 3,
+      "pos": 13,
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 48.2669
+    },
+    {
+      "round": 3,
+      "pos": 14,
+      "config_id": "p5a_5ai_mu25_dop853",
+      "ok": true,
+      "wall_ms": 16.4558
+    },
+    {
+      "round": 3,
+      "pos": 15,
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 18.7924
+    },
+    {
+      "round": 3,
+      "pos": 16,
+      "config_id": "p5a_5aii_mu100_rk45",
+      "ok": true,
+      "wall_ms": 427.8375
+    },
+    {
+      "round": 3,
+      "pos": 17,
+      "config_id": "p5a_5aii_mu1_dop853",
+      "ok": true,
+      "wall_ms": 3.4283
+    },
+    {
+      "round": 3,
+      "pos": 18,
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 49.4927
+    },
+    {
+      "round": 3,
+      "pos": 19,
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 2.9126
+    },
+    {
+      "round": 3,
+      "pos": 20,
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.0787
+    },
+    {
+      "round": 3,
+      "pos": 21,
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 20.3556
+    },
+    {
+      "round": 3,
+      "pos": 22,
+      "config_id": "p5a_5ai_mu1_dop853",
+      "ok": true,
+      "wall_ms": 6.336
+    },
+    {
+      "round": 3,
+      "pos": 23,
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 22.211
+    },
+    {
+      "round": 3,
+      "pos": 24,
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 4.0173
+    },
+    {
+      "round": 3,
+      "pos": 25,
+      "config_id": "p5a_5ai_mu100_dop853",
+      "ok": true,
+      "wall_ms": 51.8887
+    },
+    {
+      "round": 3,
+      "pos": 26,
+      "config_id": "p5a_5aii_mu25_dop853",
+      "ok": true,
+      "wall_ms": 36.2559
+    },
+    {
+      "round": 3,
+      "pos": 27,
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 3.5363
+    },
+    {
+      "round": 3,
+      "pos": 28,
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 62.8776
+    },
+    {
+      "round": 3,
+      "pos": 29,
+      "config_id": "p5a_5aii_mu25_rk45",
+      "ok": true,
+      "wall_ms": 37.1205
+    },
+    {
+      "round": 3,
+      "pos": 30,
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 86.133
+    },
+    {
+      "round": 3,
+      "pos": 31,
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 61.6436
+    },
+    {
+      "round": 3,
+      "pos": 32,
+      "config_id": "p5a_5aii_mu100_dop853",
+      "ok": true,
+      "wall_ms": 344.1263
+    },
+    {
+      "round": 3,
+      "pos": 33,
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 4.1007
+    },
+    {
+      "round": 3,
+      "pos": 34,
+      "config_id": "p5a_5ai_mu100_rk45",
+      "ok": true,
+      "wall_ms": 61.2592
+    },
+    {
+      "round": 3,
+      "pos": 35,
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.8225
+    },
+    {
+      "round": 4,
+      "pos": 0,
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 77.8198
+    },
+    {
+      "round": 4,
+      "pos": 1,
+      "config_id": "p5a_5aii_mu100_dop853",
+      "ok": true,
+      "wall_ms": 345.775
+    },
+    {
+      "round": 4,
+      "pos": 2,
+      "config_id": "p5a_5ai_mu100_dop853",
+      "ok": true,
+      "wall_ms": 52.3538
+    },
+    {
+      "round": 4,
+      "pos": 3,
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 21.0029
+    },
+    {
+      "round": 4,
+      "pos": 4,
+      "config_id": "p5a_5aii_mu25_rk45",
+      "ok": true,
+      "wall_ms": 36.1355
+    },
+    {
+      "round": 4,
+      "pos": 5,
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 4.0168
+    },
+    {
+      "round": 4,
+      "pos": 6,
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.3568
+    },
+    {
+      "round": 4,
+      "pos": 7,
+      "config_id": "p5a_5aii_mu1_rk45",
+      "ok": true,
+      "wall_ms": 2.9005
+    },
+    {
+      "round": 4,
+      "pos": 8,
+      "config_id": "p5a_5ai_mu100_rk45",
+      "ok": true,
+      "wall_ms": 59.378
+    },
+    {
+      "round": 4,
+      "pos": 9,
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 66.8338
+    },
+    {
+      "round": 4,
+      "pos": 10,
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 62.0638
+    },
+    {
+      "round": 4,
+      "pos": 11,
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 21.8057
+    },
+    {
+      "round": 4,
+      "pos": 12,
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 47.1696
+    },
+    {
+      "round": 4,
+      "pos": 13,
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 2.8232
+    },
+    {
+      "round": 4,
+      "pos": 14,
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 60.9304
+    },
+    {
+      "round": 4,
+      "pos": 15,
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 2.9811
+    },
+    {
+      "round": 4,
+      "pos": 16,
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 19.9775
+    },
+    {
+      "round": 4,
+      "pos": 17,
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 82.3984
+    },
+    {
+      "round": 4,
+      "pos": 18,
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 41.9741
+    },
+    {
+      "round": 4,
+      "pos": 19,
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.5138
+    },
+    {
+      "round": 4,
+      "pos": 20,
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 21.384
+    },
+    {
+      "round": 4,
+      "pos": 21,
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 22.3876
+    },
+    {
+      "round": 4,
+      "pos": 22,
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 18.2764
+    },
+    {
+      "round": 4,
+      "pos": 23,
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 4.0544
+    },
+    {
+      "round": 4,
+      "pos": 24,
+      "config_id": "p5a_5ai_mu1_dop853",
+      "ok": true,
+      "wall_ms": 6.6024
+    },
+    {
+      "round": 4,
+      "pos": 25,
+      "config_id": "p5a_5aii_mu100_rk45",
+      "ok": true,
+      "wall_ms": 432.0776
+    },
+    {
+      "round": 4,
+      "pos": 26,
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 49.4254
+    },
+    {
+      "round": 4,
+      "pos": 27,
+      "config_id": "p5a_5ai_mu25_dop853",
+      "ok": true,
+      "wall_ms": 16.7936
+    },
+    {
+      "round": 4,
+      "pos": 28,
+      "config_id": "p5a_5ai_mu25_rk45",
+      "ok": true,
+      "wall_ms": 15.4167
+    },
+    {
+      "round": 4,
+      "pos": 29,
+      "config_id": "p5a_5aii_mu25_dop853",
+      "ok": true,
+      "wall_ms": 35.5697
+    },
+    {
+      "round": 4,
+      "pos": 30,
+      "config_id": "p5a_5aii_mu1_dop853",
+      "ok": true,
+      "wall_ms": 3.5849
+    },
+    {
+      "round": 4,
+      "pos": 31,
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 78.4834
+    },
+    {
+      "round": 4,
+      "pos": 32,
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 59.7045
+    },
+    {
+      "round": 4,
+      "pos": 33,
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 78.5071
+    },
+    {
+      "round": 4,
+      "pos": 34,
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 41.3363
+    },
+    {
+      "round": 4,
+      "pos": 35,
+      "config_id": "p5a_5ai_mu1_rk45",
+      "ok": true,
+      "wall_ms": 6.5108
+    },
+    {
+      "round": 5,
+      "pos": 0,
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.8714
+    },
+    {
+      "round": 5,
+      "pos": 1,
+      "config_id": "p5a_5aii_mu1_rk45",
+      "ok": true,
+      "wall_ms": 2.8683
+    },
+    {
+      "round": 5,
+      "pos": 2,
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.4636
+    },
+    {
+      "round": 5,
+      "pos": 3,
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 59.9662
+    },
+    {
+      "round": 5,
+      "pos": 4,
+      "config_id": "p5a_5ai_mu100_dop853",
+      "ok": true,
+      "wall_ms": 52.9674
+    },
+    {
+      "round": 5,
+      "pos": 5,
+      "config_id": "p5a_5ai_mu25_rk45",
+      "ok": true,
+      "wall_ms": 16.929
+    },
+    {
+      "round": 5,
+      "pos": 6,
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 41.675
+    },
+    {
+      "round": 5,
+      "pos": 7,
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 18.7261
+    },
+    {
+      "round": 5,
+      "pos": 8,
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 73.0173
+    },
+    {
+      "round": 5,
+      "pos": 9,
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 4.0435
+    },
+    {
+      "round": 5,
+      "pos": 10,
+      "config_id": "p5a_5aii_mu1_dop853",
+      "ok": true,
+      "wall_ms": 3.4761
+    },
+    {
+      "round": 5,
+      "pos": 11,
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 68.6127
+    },
+    {
+      "round": 5,
+      "pos": 12,
+      "config_id": "p5a_5ai_mu25_dop853",
+      "ok": true,
+      "wall_ms": 16.4607
+    },
+    {
+      "round": 5,
+      "pos": 13,
+      "config_id": "p5a_5aii_mu25_dop853",
+      "ok": true,
+      "wall_ms": 35.5222
+    },
+    {
+      "round": 5,
+      "pos": 14,
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 41.2556
+    },
+    {
+      "round": 5,
+      "pos": 15,
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 2.865
+    },
+    {
+      "round": 5,
+      "pos": 16,
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 76.2297
+    },
+    {
+      "round": 5,
+      "pos": 17,
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 19.9645
+    },
+    {
+      "round": 5,
+      "pos": 18,
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 3.1087
+    },
+    {
+      "round": 5,
+      "pos": 19,
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 4.0248
+    },
+    {
+      "round": 5,
+      "pos": 20,
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 22.4726
+    },
+    {
+      "round": 5,
+      "pos": 21,
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 60.4993
+    },
+    {
+      "round": 5,
+      "pos": 22,
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 84.5617
+    },
+    {
+      "round": 5,
+      "pos": 23,
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 21.0079
+    },
+    {
+      "round": 5,
+      "pos": 24,
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 19.9329
+    },
+    {
+      "round": 5,
+      "pos": 25,
+      "config_id": "p5a_5ai_mu1_dop853",
+      "ok": true,
+      "wall_ms": 6.3711
+    },
+    {
+      "round": 5,
+      "pos": 26,
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 46.7111
+    },
+    {
+      "round": 5,
+      "pos": 27,
+      "config_id": "p5a_5aii_mu100_rk45",
+      "ok": true,
+      "wall_ms": 430.156
+    },
+    {
+      "round": 5,
+      "pos": 28,
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 50.1315
+    },
+    {
+      "round": 5,
+      "pos": 29,
+      "config_id": "p5a_5ai_mu1_rk45",
+      "ok": true,
+      "wall_ms": 6.8101
+    },
+    {
+      "round": 5,
+      "pos": 30,
+      "config_id": "p5a_5aii_mu100_dop853",
+      "ok": true,
+      "wall_ms": 347.4124
+    },
+    {
+      "round": 5,
+      "pos": 31,
+      "config_id": "p5a_5ai_mu100_rk45",
+      "ok": true,
+      "wall_ms": 63.6038
+    },
+    {
+      "round": 5,
+      "pos": 32,
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 20.3068
+    },
+    {
+      "round": 5,
+      "pos": 33,
+      "config_id": "p5a_5aii_mu25_rk45",
+      "ok": true,
+      "wall_ms": 36.5968
+    },
+    {
+      "round": 5,
+      "pos": 34,
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 61.8381
+    },
+    {
+      "round": 5,
+      "pos": 35,
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 80.3824
+    },
+    {
+      "round": 6,
+      "pos": 0,
+      "config_id": "p5a_5ai_mu100_dop853",
+      "ok": true,
+      "wall_ms": 53.7494
+    },
+    {
+      "round": 6,
+      "pos": 1,
+      "config_id": "p5a_5aii_mu25_rk45",
+      "ok": true,
+      "wall_ms": 36.9376
+    },
+    {
+      "round": 6,
+      "pos": 2,
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 58.2769
+    },
+    {
+      "round": 6,
+      "pos": 3,
+      "config_id": "p5a_5ai_mu100_rk45",
+      "ok": true,
+      "wall_ms": 60.1486
+    },
+    {
+      "round": 6,
+      "pos": 4,
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 48.7398
+    },
+    {
+      "round": 6,
+      "pos": 5,
+      "config_id": "p5a_5aii_mu1_dop853",
+      "ok": true,
+      "wall_ms": 3.093
+    },
+    {
+      "round": 6,
+      "pos": 6,
+      "config_id": "p5a_5ai_mu25_dop853",
+      "ok": true,
+      "wall_ms": 16.5055
+    },
+    {
+      "round": 6,
+      "pos": 7,
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 20.5056
+    },
+    {
+      "round": 6,
+      "pos": 8,
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 18.9594
+    },
+    {
+      "round": 6,
+      "pos": 9,
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.5561
+    },
+    {
+      "round": 6,
+      "pos": 10,
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 20.5771
+    },
+    {
+      "round": 6,
+      "pos": 11,
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 76.3638
+    },
+    {
+      "round": 6,
+      "pos": 12,
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 20.5707
+    },
+    {
+      "round": 6,
+      "pos": 13,
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "ok": true,
+      "wall_ms": 19.9213
+    },
+    {
+      "round": 6,
+      "pos": 14,
+      "config_id": "p5a_5aii_mu100_dop853",
+      "ok": true,
+      "wall_ms": 338.117
+    },
+    {
+      "round": 6,
+      "pos": 15,
+      "config_id": "p5a_5aii_mu1_rk45",
+      "ok": true,
+      "wall_ms": 3.0021
+    },
+    {
+      "round": 6,
+      "pos": 16,
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "ok": true,
+      "wall_ms": 22.1287
+    },
+    {
+      "round": 6,
+      "pos": 17,
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 4.0512
+    },
+    {
+      "round": 6,
+      "pos": 18,
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 85.2923
+    },
+    {
+      "round": 6,
+      "pos": 19,
+      "config_id": "p5a_5ai_mu1_rk45",
+      "ok": true,
+      "wall_ms": 6.3476
+    },
+    {
+      "round": 6,
+      "pos": 20,
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "ok": true,
+      "wall_ms": 2.9556
+    },
+    {
+      "round": 6,
+      "pos": 21,
+      "config_id": "p5a_5aii_mu100_rk45",
+      "ok": true,
+      "wall_ms": 431.2543
+    },
+    {
+      "round": 6,
+      "pos": 22,
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "ok": true,
+      "wall_ms": 63.0475
+    },
+    {
+      "round": 6,
+      "pos": 23,
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "ok": true,
+      "wall_ms": 73.3331
+    },
+    {
+      "round": 6,
+      "pos": 24,
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "ok": true,
+      "wall_ms": 67.1436
+    },
+    {
+      "round": 6,
+      "pos": 25,
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 4.5743
+    },
+    {
+      "round": 6,
+      "pos": 26,
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "ok": true,
+      "wall_ms": 75.0959
+    },
+    {
+      "round": 6,
+      "pos": 27,
+      "config_id": "p5a_5ai_mu1_dop853",
+      "ok": true,
+      "wall_ms": 6.6424
+    },
+    {
+      "round": 6,
+      "pos": 28,
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "ok": true,
+      "wall_ms": 42.9995
+    },
+    {
+      "round": 6,
+      "pos": 29,
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 22.3465
+    },
+    {
+      "round": 6,
+      "pos": 30,
+      "config_id": "p5a_5ai_mu25_rk45",
+      "ok": true,
+      "wall_ms": 15.5017
+    },
+    {
+      "round": 6,
+      "pos": 31,
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "ok": true,
+      "wall_ms": 46.6537
+    },
+    {
+      "round": 6,
+      "pos": 32,
+      "config_id": "p5a_5aii_mu25_dop853",
+      "ok": true,
+      "wall_ms": 36.8472
+    },
+    {
+      "round": 6,
+      "pos": 33,
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "ok": true,
+      "wall_ms": 41.0051
+    },
+    {
+      "round": 6,
+      "pos": 34,
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "ok": true,
+      "wall_ms": 2.8597
+    },
+    {
+      "round": 6,
+      "pos": 35,
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "ok": true,
+      "wall_ms": 62.4943
+    }
+  ],
+  "records": [
+    {
+      "config_id": "p5a_5ai_mu1_rk45",
+      "study": "5A-I",
+      "mu": 1,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 4.502282528735605,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1376,
+      "actual_rhs_callbacks": 1376,
+      "actual_state_vectors_evaluated": 1376,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 168,
+      "step_size_min": 0.004975124378109453,
+      "step_size_median": 0.15126769332457907,
+      "step_size_max": 0.3782396595258559,
+      "num_rel_l2": 4.667739832300237e-05,
+      "comp_rel_l2": [
+        3.758339849374857e-05,
+        5.432074857922415e-05
+      ],
+      "max_abs_diff": 0.00029494114226236157,
+      "raw_runtimes_ms": [
+        6.1979,
+        6.3098,
+        6.4695,
+        6.3429,
+        6.5108,
+        6.8101,
+        6.3476
+      ],
+      "runtime_ms_median": 6.3476,
+      "runtime_ms_iqr": 0.16380000000000017,
+      "runtime_iqr_pct": 2.5805028672254107,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.004613081395348837,
+      "ms_per_actual_vec": 0.004613081395348837,
+      "ms_per_time_unit": 0.21158666666666667,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu1_dop853",
+      "study": "5A-I",
+      "mu": 1,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 4.502282528735605,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1613,
+      "actual_rhs_callbacks": 1613,
+      "actual_state_vectors_evaluated": 1613,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 82,
+      "step_size_min": 0.004975124378109453,
+      "step_size_median": 0.3505998396458736,
+      "step_size_max": 0.5813348850701345,
+      "num_rel_l2": 9.44836710068907e-06,
+      "comp_rel_l2": [
+        8.915405837757374e-06,
+        9.956484306089799e-06
+      ],
+      "max_abs_diff": 0.0001969700695394483,
+      "raw_runtimes_ms": [
+        6.6381,
+        6.9231,
+        6.2783,
+        6.336,
+        6.6024,
+        6.3711,
+        6.6424
+      ],
+      "runtime_ms_median": 6.6024,
+      "runtime_ms_iqr": 0.28669999999999973,
+      "runtime_iqr_pct": 4.342360353810731,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.004093242405455673,
+      "ms_per_actual_vec": 0.004093242405455673,
+      "ms_per_time_unit": 0.22008,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu1_radau_ana",
+      "study": "5A-I",
+      "mu": 1,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 4.502282528735605,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 3442,
+      "actual_rhs_callbacks": 3442,
+      "actual_state_vectors_evaluated": 3442,
+      "hidden_fd_evals": 0,
+      "njev": 45,
+      "nlu": 292,
+      "accepted_steps": 437,
+      "step_size_min": 0.003918237777747354,
+      "step_size_median": 0.056725276954912474,
+      "step_size_max": 0.19066310353875204,
+      "num_rel_l2": 6.048286585427267e-07,
+      "comp_rel_l2": [
+        3.5077873227770195e-07,
+        7.81277475671195e-07
+      ],
+      "max_abs_diff": 6.625024810968938e-06,
+      "raw_runtimes_ms": [
+        46.2622,
+        48.5507,
+        48.5214,
+        48.2669,
+        47.1696,
+        46.7111,
+        46.6537
+      ],
+      "runtime_ms_median": 47.1696,
+      "runtime_ms_iqr": 1.711749999999995,
+      "runtime_iqr_pct": 3.6289262575896233,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.013704125508425334,
+      "ms_per_actual_vec": 0.013704125508425334,
+      "ms_per_time_unit": 1.5723200000000002,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu1_radau_fd",
+      "study": "5A-I",
+      "mu": 1,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 4.502282528735605,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 3478,
+      "actual_rhs_callbacks": 3567,
+      "actual_state_vectors_evaluated": 3567,
+      "hidden_fd_evals": 89,
+      "njev": 44,
+      "nlu": 306,
+      "accepted_steps": 437,
+      "step_size_min": 0.003918237777747354,
+      "step_size_median": 0.05599216068421242,
+      "step_size_max": 0.19395434102915843,
+      "num_rel_l2": 6.145584876800908e-07,
+      "comp_rel_l2": [
+        3.172821064523059e-07,
+        8.104046498271326e-07
+      ],
+      "max_abs_diff": 6.044748117606247e-06,
+      "raw_runtimes_ms": [
+        49.4498,
+        51.1162,
+        49.4667,
+        49.4927,
+        49.4254,
+        50.1315,
+        48.7398
+      ],
+      "runtime_ms_median": 49.4667,
+      "runtime_ms_iqr": 0.3744999999999976,
+      "runtime_iqr_pct": 0.7570749615397785,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.01422274295572168,
+      "ms_per_actual_vec": 0.013867872161480237,
+      "ms_per_time_unit": 1.6488900000000002,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu1_bdf_ana",
+      "study": "5A-I",
+      "mu": 1,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 4.502282528735605,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1735,
+      "actual_rhs_callbacks": 1735,
+      "actual_state_vectors_evaluated": 1735,
+      "hidden_fd_evals": 0,
+      "njev": 13,
+      "nlu": 110,
+      "accepted_steps": 656,
+      "step_size_min": 1.5352587282966522e-05,
+      "step_size_median": 0.039201313621414435,
+      "step_size_max": 0.10446742346980287,
+      "num_rel_l2": 3.060201358812213e-05,
+      "comp_rel_l2": [
+        2.3345650972541386e-05,
+        3.648091622015878e-05
+      ],
+      "max_abs_diff": 0.00021811954893746766,
+      "raw_runtimes_ms": [
+        41.1442,
+        42.1721,
+        41.3401,
+        41.1062,
+        41.9741,
+        41.675,
+        41.0051
+      ],
+      "runtime_ms_median": 41.3401,
+      "runtime_ms_iqr": 0.6993500000000026,
+      "runtime_iqr_pct": 1.6916988589771254,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.0238271469740634,
+      "ms_per_actual_vec": 0.0238271469740634,
+      "ms_per_time_unit": 1.3780033333333332,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu1_bdf_fd",
+      "study": "5A-I",
+      "mu": 1,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 4.502282528735605,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1735,
+      "actual_rhs_callbacks": 1772,
+      "actual_state_vectors_evaluated": 1772,
+      "hidden_fd_evals": 37,
+      "njev": 12,
+      "nlu": 109,
+      "accepted_steps": 659,
+      "step_size_min": 1.5352587282966522e-05,
+      "step_size_median": 0.03954767057453701,
+      "step_size_max": 0.10450211433785839,
+      "num_rel_l2": 2.790789811881974e-05,
+      "comp_rel_l2": [
+        2.1423291569435362e-05,
+        3.318316236770144e-05
+      ],
+      "max_abs_diff": 0.0001794130578649522,
+      "raw_runtimes_ms": [
+        42.0584,
+        42.588,
+        41.3548,
+        41.7764,
+        41.3363,
+        41.2556,
+        42.9995
+      ],
+      "runtime_ms_median": 41.7764,
+      "runtime_ms_iqr": 0.977649999999997,
+      "runtime_iqr_pct": 2.3401968575559335,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.024078616714697406,
+      "ms_per_actual_vec": 0.02357584650112867,
+      "ms_per_time_unit": 1.3925466666666668,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu25_rk45",
+      "study": "5A-I",
+      "mu": 25,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.704295001403409,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 3662,
+      "actual_rhs_callbacks": 3662,
+      "actual_state_vectors_evaluated": 3662,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 518,
+      "step_size_min": 0.004615836766305392,
+      "step_size_median": 0.054403616690819945,
+      "step_size_max": 0.13187211129291754,
+      "num_rel_l2": 6.173829442029133e-06,
+      "comp_rel_l2": [
+        4.844650417537004e-07,
+        1.0654984665008364e-05
+      ],
+      "max_abs_diff": 0.00022398278924740112,
+      "raw_runtimes_ms": [
+        15.3725,
+        15.4338,
+        15.5372,
+        15.7377,
+        15.4167,
+        16.929,
+        15.5017
+      ],
+      "runtime_ms_median": 15.5017,
+      "runtime_ms_iqr": 0.21220000000000105,
+      "runtime_iqr_pct": 1.3688821226059147,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.004233123975969416,
+      "ms_per_actual_vec": 0.004233123975969416,
+      "ms_per_time_unit": 0.5167233333333333,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu25_dop853",
+      "study": "5A-I",
+      "mu": 25,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.704295001403409,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 4178,
+      "actual_rhs_callbacks": 4178,
+      "actual_state_vectors_evaluated": 4178,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 260,
+      "step_size_min": 0.004975124378109453,
+      "step_size_median": 0.10431916302641131,
+      "step_size_max": 0.46625017947741654,
+      "num_rel_l2": 2.5803205822391303e-05,
+      "comp_rel_l2": [
+        2.461331646884962e-06,
+        4.448817148843145e-05
+      ],
+      "max_abs_diff": 0.000733652351939007,
+      "raw_runtimes_ms": [
+        16.5949,
+        16.6035,
+        16.8961,
+        16.4558,
+        16.7936,
+        16.4607,
+        16.5055
+      ],
+      "runtime_ms_median": 16.5949,
+      "runtime_ms_iqr": 0.21545000000000059,
+      "runtime_iqr_pct": 1.2982904386287388,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.003971972235519387,
+      "ms_per_actual_vec": 0.003971972235519387,
+      "ms_per_time_unit": 0.5531633333333333,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu25_radau_ana",
+      "study": "5A-I",
+      "mu": 25,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.704295001403409,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1420,
+      "actual_rhs_callbacks": 1420,
+      "actual_state_vectors_evaluated": 1420,
+      "hidden_fd_evals": 0,
+      "njev": 37,
+      "nlu": 156,
+      "accepted_steps": 167,
+      "step_size_min": 0.0017522898060405032,
+      "step_size_median": 0.006907193577138315,
+      "step_size_max": 4.470765385735998,
+      "num_rel_l2": 5.141958375604915e-06,
+      "comp_rel_l2": [
+        7.330155646453175e-07,
+        8.832043357682648e-06
+      ],
+      "max_abs_diff": 0.00018508152617968676,
+      "raw_runtimes_ms": [
+        18.3996,
+        19.5775,
+        19.2369,
+        18.7924,
+        18.2764,
+        18.7261,
+        18.9594
+      ],
+      "runtime_ms_median": 18.7924,
+      "runtime_ms_iqr": 0.5352999999999994,
+      "runtime_iqr_pct": 2.8484919435516454,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.013234084507042254,
+      "ms_per_actual_vec": 0.013234084507042254,
+      "ms_per_time_unit": 0.6264133333333334,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu25_radau_fd",
+      "study": "5A-I",
+      "mu": 25,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.704295001403409,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1427,
+      "actual_rhs_callbacks": 1501,
+      "actual_state_vectors_evaluated": 1501,
+      "hidden_fd_evals": 74,
+      "njev": 37,
+      "nlu": 158,
+      "accepted_steps": 168,
+      "step_size_min": 0.0017522898060405032,
+      "step_size_median": 0.006910711639008582,
+      "step_size_max": 3.828584871526331,
+      "num_rel_l2": 4.428733800576212e-06,
+      "comp_rel_l2": [
+        5.581850737701064e-07,
+        7.618357162905661e-06
+      ],
+      "max_abs_diff": 0.00015969780136870781,
+      "raw_runtimes_ms": [
+        19.543,
+        20.6844,
+        20.0813,
+        20.3556,
+        21.0029,
+        20.3068,
+        20.5056
+      ],
+      "runtime_ms_median": 20.3556,
+      "runtime_ms_iqr": 0.4009500000000017,
+      "runtime_iqr_pct": 1.9697282320344363,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.014264611072179396,
+      "ms_per_actual_vec": 0.013561359093937374,
+      "ms_per_time_unit": 0.67852,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu25_bdf_ana",
+      "study": "5A-I",
+      "mu": 25,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.704295001403409,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 893,
+      "actual_rhs_callbacks": 893,
+      "actual_state_vectors_evaluated": 893,
+      "hidden_fd_evals": 0,
+      "njev": 17,
+      "nlu": 71,
+      "accepted_steps": 302,
+      "step_size_min": 3.0705195643534638e-06,
+      "step_size_median": 0.004725846150653388,
+      "step_size_max": 1.1000302513408355,
+      "num_rel_l2": 0.020046115370842953,
+      "comp_rel_l2": [
+        0.0005615094764906814,
+        0.034658267716262806
+      ],
+      "max_abs_diff": 0.7239155391608314,
+      "raw_runtimes_ms": [
+        20.0355,
+        19.5408,
+        20.045,
+        20.0787,
+        19.9775,
+        19.9645,
+        19.9213
+      ],
+      "runtime_ms_median": 19.9775,
+      "runtime_ms_iqr": 0.09734999999999872,
+      "runtime_iqr_pct": 0.48729821048679123,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.022371220604703246,
+      "ms_per_actual_vec": 0.022371220604703246,
+      "ms_per_time_unit": 0.6659166666666666,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu25_bdf_fd",
+      "study": "5A-I",
+      "mu": 25,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.704295001403409,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 893,
+      "actual_rhs_callbacks": 944,
+      "actual_state_vectors_evaluated": 944,
+      "hidden_fd_evals": 51,
+      "njev": 17,
+      "nlu": 71,
+      "accepted_steps": 302,
+      "step_size_min": 3.0705195643534638e-06,
+      "step_size_median": 0.00472584617930805,
+      "step_size_max": 1.1000329856908708,
+      "num_rel_l2": 0.020045850107616996,
+      "comp_rel_l2": [
+        0.0005615021280544485,
+        0.034657809092902024
+      ],
+      "max_abs_diff": 0.723905963236728,
+      "raw_runtimes_ms": [
+        20.1158,
+        20.799,
+        19.9902,
+        20.7939,
+        20.5138,
+        19.9329,
+        20.5561
+      ],
+      "runtime_ms_median": 20.5138,
+      "runtime_ms_iqr": 0.6219999999999999,
+      "runtime_iqr_pct": 3.032105216975889,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.02297178051511758,
+      "ms_per_actual_vec": 0.021730720338983052,
+      "ms_per_time_unit": 0.6837933333333334,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu100_rk45",
+      "study": "5A-I",
+      "mu": 100,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.1842332326339991,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 16370,
+      "actual_rhs_callbacks": 16370,
+      "actual_state_vectors_evaluated": 16370,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 2356,
+      "step_size_min": 0.0014175738566098873,
+      "step_size_median": 0.01265020798540406,
+      "step_size_max": 0.01701477850948052,
+      "num_rel_l2": 5.7233804899561396e-08,
+      "comp_rel_l2": [
+        2.252281882115595e-10,
+        1.4739788731618424e-05
+      ],
+      "max_abs_diff": 2.776932915777089e-07,
+      "raw_runtimes_ms": [
+        61.4076,
+        60.2044,
+        60.4195,
+        61.2592,
+        59.378,
+        63.6038,
+        60.1486
+      ],
+      "runtime_ms_median": 60.4195,
+      "runtime_ms_iqr": 1.1568999999999932,
+      "runtime_iqr_pct": 1.9147791689768918,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.0036908674404398287,
+      "ms_per_actual_vec": 0.0036908674404398287,
+      "ms_per_time_unit": 2.0139833333333335,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu100_dop853",
+      "study": "5A-I",
+      "mu": 100,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.1842332326339991,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 15614,
+      "actual_rhs_callbacks": 15614,
+      "actual_state_vectors_evaluated": 15614,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 1219,
+      "step_size_min": 0.004777571212812283,
+      "step_size_median": 0.024362326742686236,
+      "step_size_max": 0.029495358767604785,
+      "num_rel_l2": 1.400845103531847e-06,
+      "comp_rel_l2": [
+        5.511611876064421e-09,
+        0.0003607686221123192
+      ],
+      "max_abs_diff": 5.514541636328536e-06,
+      "raw_runtimes_ms": [
+        54.6945,
+        54.8578,
+        51.9267,
+        51.8887,
+        52.3538,
+        52.9674,
+        53.7494
+      ],
+      "runtime_ms_median": 52.9674,
+      "runtime_ms_iqr": 2.081700000000005,
+      "runtime_iqr_pct": 3.9301532640832004,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.003392301780453439,
+      "ms_per_actual_vec": 0.003392301780453439,
+      "ms_per_time_unit": 1.76558,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu100_radau_ana",
+      "study": "5A-I",
+      "mu": 100,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.1842332326339991,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 204,
+      "actual_rhs_callbacks": 204,
+      "actual_state_vectors_evaluated": 204,
+      "hidden_fd_evals": 0,
+      "njev": 4,
+      "nlu": 38,
+      "accepted_steps": 25,
+      "step_size_min": 0.0008243078165790093,
+      "step_size_median": 0.0019958906473353296,
+      "step_size_max": 16.395365712031797,
+      "num_rel_l2": 1.0000943417870862e-06,
+      "comp_rel_l2": [
+        9.996439949750714e-07,
+        7.793003591235756e-06
+      ],
+      "max_abs_diff": 4.131158416242897e-06,
+      "raw_runtimes_ms": [
+        2.8945,
+        3.0078,
+        2.8178,
+        2.9126,
+        2.8232,
+        2.865,
+        2.8597
+      ],
+      "runtime_ms_median": 2.865,
+      "runtime_ms_iqr": 0.062100000000000044,
+      "runtime_iqr_pct": 2.1675392670157083,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.014044117647058825,
+      "ms_per_actual_vec": 0.014044117647058825,
+      "ms_per_time_unit": 0.0955,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu100_radau_fd",
+      "study": "5A-I",
+      "mu": 100,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.1842332326339991,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 204,
+      "actual_rhs_callbacks": 212,
+      "actual_state_vectors_evaluated": 212,
+      "hidden_fd_evals": 8,
+      "njev": 4,
+      "nlu": 38,
+      "accepted_steps": 25,
+      "step_size_min": 0.0008243053028774549,
+      "step_size_median": 0.0019958763036335495,
+      "step_size_max": 16.396199332111873,
+      "num_rel_l2": 9.999778005602607e-07,
+      "comp_rel_l2": [
+        9.995275885625508e-07,
+        7.791394945962978e-06
+      ],
+      "max_abs_diff": 4.1307482701036236e-06,
+      "raw_runtimes_ms": [
+        2.9485,
+        3.0209,
+        3.0923,
+        3.5363,
+        2.9811,
+        3.1087,
+        2.9556
+      ],
+      "runtime_ms_median": 3.0209,
+      "runtime_ms_iqr": 0.13214999999999977,
+      "runtime_iqr_pct": 4.374524148432578,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.014808333333333335,
+      "ms_per_actual_vec": 0.014249528301886792,
+      "ms_per_time_unit": 0.10069666666666667,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu100_bdf_ana",
+      "study": "5A-I",
+      "mu": 100,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.1842332326339991,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 152,
+      "actual_rhs_callbacks": 152,
+      "actual_state_vectors_evaluated": 152,
+      "hidden_fd_evals": 0,
+      "njev": 3,
+      "nlu": 21,
+      "accepted_steps": 71,
+      "step_size_min": 1.5352597837600764e-06,
+      "step_size_median": 0.001095963383386767,
+      "step_size_max": 5.1900880710157935,
+      "num_rel_l2": 7.718837930324186e-06,
+      "comp_rel_l2": [
+        7.718656488881817e-06,
+        1.5663874113238052e-05
+      ],
+      "max_abs_diff": 2.037407338550956e-05,
+      "raw_runtimes_ms": [
+        3.9257,
+        4.0792,
+        3.9018,
+        4.1007,
+        4.0168,
+        4.0248,
+        4.0512
+      ],
+      "runtime_ms_median": 4.0248,
+      "runtime_ms_iqr": 0.09394999999999998,
+      "runtime_iqr_pct": 2.334277479626316,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.026478947368421053,
+      "ms_per_actual_vec": 0.026478947368421053,
+      "ms_per_time_unit": 0.13416,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5ai_mu100_bdf_fd",
+      "study": "5A-I",
+      "mu": 100,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        30.0
+      ],
+      "y0": [
+        2.0,
+        0.0
+      ],
+      "duration": 30.0,
+      "cycles": 0.1842332326339991,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 152,
+      "actual_rhs_callbacks": 161,
+      "actual_state_vectors_evaluated": 161,
+      "hidden_fd_evals": 9,
+      "njev": 3,
+      "nlu": 21,
+      "accepted_steps": 71,
+      "step_size_min": 1.5352597837600764e-06,
+      "step_size_median": 0.001095963383332203,
+      "step_size_max": 5.190090411189761,
+      "num_rel_l2": 7.718845390170543e-06,
+      "comp_rel_l2": [
+        7.718663948330564e-06,
+        1.5663896515535748e-05
+      ],
+      "max_abs_diff": 2.03741097810628e-05,
+      "raw_runtimes_ms": [
+        4.3176,
+        4.0021,
+        4.1804,
+        4.0173,
+        4.0544,
+        4.0435,
+        4.5743
+      ],
+      "runtime_ms_median": 4.0544,
+      "runtime_ms_iqr": 0.21859999999999946,
+      "runtime_iqr_pct": 5.391673243883175,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.026673684210526318,
+      "ms_per_actual_vec": 0.025182608695652177,
+      "ms_per_time_unit": 0.13514666666666666,
+      "ms_per_cycle": null
+    },
+    {
+      "config_id": "p5a_5aii_mu1_rk45",
+      "study": "5A-II",
+      "mu": 1,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        13.326573713900192
+      ],
+      "y0": [
+        -6.860831347488272e-16,
+        2.1727136722246883
+      ],
+      "duration": 13.326573713900192,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 614,
+      "actual_rhs_callbacks": 614,
+      "actual_state_vectors_evaluated": 614,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 76,
+      "step_size_min": 0.004581404872451625,
+      "step_size_median": 0.14957052051202813,
+      "step_size_max": 0.43475654443721545,
+      "num_rel_l2": 2.115360189360041e-05,
+      "comp_rel_l2": [
+        1.7337776612285853e-05,
+        2.4356391060491544e-05
+      ],
+      "max_abs_diff": 0.00011902223750115404,
+      "raw_runtimes_ms": [
+        3.089,
+        2.8719,
+        2.9281,
+        2.8902,
+        2.9005,
+        2.8683,
+        3.0021
+      ],
+      "runtime_ms_median": 2.9005,
+      "runtime_ms_iqr": 0.08404999999999996,
+      "runtime_iqr_pct": 2.8977762454749167,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.004723941368078176,
+      "ms_per_actual_vec": 0.004723941368078176,
+      "ms_per_time_unit": 0.2176478412432937,
+      "ms_per_cycle": 1.45025
+    },
+    {
+      "config_id": "p5a_5aii_mu1_dop853",
+      "study": "5A-II",
+      "mu": 1,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        13.326573713900192
+      ],
+      "y0": [
+        -6.860831347488272e-16,
+        2.1727136722246883
+      ],
+      "duration": 13.326573713900192,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 752,
+      "actual_rhs_callbacks": 752,
+      "actual_state_vectors_evaluated": 752,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 38,
+      "step_size_min": 0.004581404872451625,
+      "step_size_median": 0.3398342624285558,
+      "step_size_max": 0.5604061206211921,
+      "num_rel_l2": 1.555510939629973e-06,
+      "comp_rel_l2": [
+        1.0023707017023644e-06,
+        1.955432680908063e-06
+      ],
+      "max_abs_diff": 1.6846451495133863e-05,
+      "raw_runtimes_ms": [
+        3.0615,
+        2.9283,
+        2.9711,
+        3.4283,
+        3.5849,
+        3.4761,
+        3.093
+      ],
+      "runtime_ms_median": 3.093,
+      "runtime_ms_iqr": 0.4359000000000002,
+      "runtime_iqr_pct": 14.093113482056262,
+      "high_variability_flag": true,
+      "ms_per_reported_nfe": 0.004113031914893617,
+      "ms_per_actual_vec": 0.004113031914893617,
+      "ms_per_time_unit": 0.23209266435632045,
+      "ms_per_cycle": 1.5465
+    },
+    {
+      "config_id": "p5a_5aii_mu1_radau_ana",
+      "study": "5A-II",
+      "mu": 1,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        13.326573713900192
+      ],
+      "y0": [
+        -6.860831347488272e-16,
+        2.1727136722246883
+      ],
+      "duration": 13.326573713900192,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1505,
+      "actual_rhs_callbacks": 1505,
+      "actual_state_vectors_evaluated": 1505,
+      "hidden_fd_evals": 0,
+      "njev": 23,
+      "nlu": 136,
+      "accepted_steps": 192,
+      "step_size_min": 0.004581404872451625,
+      "step_size_median": 0.056704668823389426,
+      "step_size_max": 0.18439736660312445,
+      "num_rel_l2": 7.535861051048927e-07,
+      "comp_rel_l2": [
+        3.700657870699316e-07,
+        9.977758524800266e-07
+      ],
+      "max_abs_diff": 6.184781089713098e-06,
+      "raw_runtimes_ms": [
+        21.6434,
+        21.2224,
+        22.4692,
+        20.9582,
+        21.384,
+        21.0079,
+        22.3465
+      ],
+      "runtime_ms_median": 21.384,
+      "runtime_ms_iqr": 0.8797999999999995,
+      "runtime_iqr_pct": 4.114291058735501,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.014208637873754154,
+      "ms_per_actual_vec": 0.014208637873754154,
+      "ms_per_time_unit": 1.6046134932413696,
+      "ms_per_cycle": 10.692
+    },
+    {
+      "config_id": "p5a_5aii_mu1_radau_fd",
+      "study": "5A-II",
+      "mu": 1,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        13.326573713900192
+      ],
+      "y0": [
+        -6.860831347488272e-16,
+        2.1727136722246883
+      ],
+      "duration": 13.326573713900192,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 1505,
+      "actual_rhs_callbacks": 1552,
+      "actual_state_vectors_evaluated": 1552,
+      "hidden_fd_evals": 47,
+      "njev": 23,
+      "nlu": 136,
+      "accepted_steps": 192,
+      "step_size_min": 0.004581404872451625,
+      "step_size_median": 0.05670410492087097,
+      "step_size_max": 0.18441732385245935,
+      "num_rel_l2": 7.534851528175999e-07,
+      "comp_rel_l2": [
+        3.699466774881663e-07,
+        9.97667778725936e-07
+      ],
+      "max_abs_diff": 6.1817090570848165e-06,
+      "raw_runtimes_ms": [
+        21.8837,
+        23.092,
+        22.9619,
+        22.211,
+        22.3876,
+        22.4726,
+        22.1287
+      ],
+      "runtime_ms_median": 22.3876,
+      "runtime_ms_iqr": 0.5474000000000032,
+      "runtime_iqr_pct": 2.445103539459358,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.01487548172757475,
+      "ms_per_actual_vec": 0.014424999999999999,
+      "ms_per_time_unit": 1.6799216723386872,
+      "ms_per_cycle": 11.1938
+    },
+    {
+      "config_id": "p5a_5aii_mu1_bdf_ana",
+      "study": "5A-II",
+      "mu": 1,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        13.326573713900192
+      ],
+      "y0": [
+        -6.860831347488272e-16,
+        2.1727136722246883
+      ],
+      "duration": 13.326573713900192,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 814,
+      "actual_rhs_callbacks": 814,
+      "actual_state_vectors_evaluated": 814,
+      "hidden_fd_evals": 0,
+      "njev": 2,
+      "nlu": 48,
+      "accepted_steps": 307,
+      "step_size_min": 2.5512556022588397e-05,
+      "step_size_median": 0.03585399250463328,
+      "step_size_max": 0.10397230178866579,
+      "num_rel_l2": 2.574080484094739e-05,
+      "comp_rel_l2": [
+        1.834751415905689e-05,
+        3.140170130132806e-05
+      ],
+      "max_abs_diff": 0.00013612194298096014,
+      "raw_runtimes_ms": [
+        21.6556,
+        20.6628,
+        20.1804,
+        20.1962,
+        21.8057,
+        20.4636,
+        20.5771
+      ],
+      "runtime_ms_median": 20.5771,
+      "runtime_ms_iqr": 0.8292999999999964,
+      "runtime_iqr_pct": 4.030208338395577,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.025278992628992632,
+      "ms_per_actual_vec": 0.025278992628992632,
+      "ms_per_time_unit": 1.5440652970340905,
+      "ms_per_cycle": 10.28855
+    },
+    {
+      "config_id": "p5a_5aii_mu1_bdf_fd",
+      "study": "5A-II",
+      "mu": 1,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        13.326573713900192
+      ],
+      "y0": [
+        -6.860831347488272e-16,
+        2.1727136722246883
+      ],
+      "duration": 13.326573713900192,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 812,
+      "actual_rhs_callbacks": 819,
+      "actual_state_vectors_evaluated": 819,
+      "hidden_fd_evals": 7,
+      "njev": 2,
+      "nlu": 48,
+      "accepted_steps": 307,
+      "step_size_min": 2.5512556022588397e-05,
+      "step_size_median": 0.0358543670069994,
+      "step_size_max": 0.10397699469754684,
+      "num_rel_l2": 2.5591487242914367e-05,
+      "comp_rel_l2": [
+        1.8391478311519377e-05,
+        3.113185861634635e-05
+      ],
+      "max_abs_diff": 0.000136100591004773,
+      "raw_runtimes_ms": [
+        21.236,
+        21.3747,
+        21.3164,
+        20.8225,
+        20.3568,
+        20.8714,
+        20.5707
+      ],
+      "runtime_ms_median": 20.8714,
+      "runtime_ms_iqr": 0.5796000000000028,
+      "runtime_iqr_pct": 2.7770058549019363,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.02570369458128079,
+      "ms_per_actual_vec": 0.025484004884004884,
+      "ms_per_time_unit": 1.5661489928375385,
+      "ms_per_cycle": 10.4357
+    },
+    {
+      "config_id": "p5a_5aii_mu25_rk45",
+      "study": "5A-II",
+      "mu": 25,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        85.19157438352023
+      ],
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "duration": 85.19157438352023,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 9734,
+      "actual_rhs_callbacks": 9734,
+      "actual_state_vectors_evaluated": 9734,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 1379,
+      "step_size_min": 0.0005753760501799383,
+      "step_size_median": 0.05861286097364449,
+      "step_size_max": 0.13206346131373436,
+      "num_rel_l2": 0.0015489776265448913,
+      "comp_rel_l2": [
+        6.863536802543765e-05,
+        0.0022340372999959624
+      ],
+      "max_abs_diff": 0.045469722985050254,
+      "raw_runtimes_ms": [
+        36.7321,
+        36.0789,
+        36.5908,
+        37.1205,
+        36.1355,
+        36.5968,
+        36.9376
+      ],
+      "runtime_ms_median": 36.5968,
+      "runtime_ms_iqr": 0.47169999999999845,
+      "runtime_iqr_pct": 1.2889105058365715,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.0037596876926237932,
+      "ms_per_actual_vec": 0.0037596876926237932,
+      "ms_per_time_unit": 0.4295823884560046,
+      "ms_per_cycle": 18.2984
+    },
+    {
+      "config_id": "p5a_5aii_mu25_dop853",
+      "study": "5A-II",
+      "mu": 25,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        85.19157438352023
+      ],
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "duration": 85.19157438352023,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 10238,
+      "actual_rhs_callbacks": 10238,
+      "actual_state_vectors_evaluated": 10238,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 678,
+      "step_size_min": 0.0005753760501799383,
+      "step_size_median": 0.11115373825420072,
+      "step_size_max": 0.4236801785290112,
+      "num_rel_l2": 0.0001404068893860073,
+      "comp_rel_l2": [
+        7.798232267514294e-06,
+        0.00020244496051723276
+      ],
+      "max_abs_diff": 0.005419900026041091,
+      "raw_runtimes_ms": [
+        35.6072,
+        35.7868,
+        36.4004,
+        36.2559,
+        35.5697,
+        35.5222,
+        36.8472
+      ],
+      "runtime_ms_median": 35.7868,
+      "runtime_ms_iqr": 0.7396999999999991,
+      "runtime_iqr_pct": 2.0669632378418834,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.0034954873998827895,
+      "ms_per_actual_vec": 0.0034954873998827895,
+      "ms_per_time_unit": 0.4200744059370586,
+      "ms_per_cycle": 17.8934
+    },
+    {
+      "config_id": "p5a_5aii_mu25_radau_ana",
+      "study": "5A-II",
+      "mu": 25,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        85.19157438352023
+      ],
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "duration": 85.19157438352023,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 4845,
+      "actual_rhs_callbacks": 4845,
+      "actual_state_vectors_evaluated": 4845,
+      "hidden_fd_evals": 0,
+      "njev": 136,
+      "nlu": 494,
+      "accepted_steps": 568,
+      "step_size_min": 0.00022048253624973313,
+      "step_size_median": 0.006915466961636696,
+      "step_size_max": 4.147660070956896,
+      "num_rel_l2": 6.050279388614907e-05,
+      "comp_rel_l2": [
+        3.422669846917743e-06,
+        8.723302354362859e-05
+      ],
+      "max_abs_diff": 0.002381336012874158,
+      "raw_runtimes_ms": [
+        63.5261,
+        63.5932,
+        62.9383,
+        62.8776,
+        62.0638,
+        61.8381,
+        63.0475
+      ],
+      "runtime_ms_median": 62.9383,
+      "runtime_ms_iqr": 0.8160999999999987,
+      "runtime_iqr_pct": 1.2966667355171633,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.012990361197110422,
+      "ms_per_actual_vec": 0.012990361197110422,
+      "ms_per_time_unit": 0.7387855014471362,
+      "ms_per_cycle": 31.46915
+    },
+    {
+      "config_id": "p5a_5aii_mu25_radau_fd",
+      "study": "5A-II",
+      "mu": 25,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        85.19157438352023
+      ],
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "duration": 85.19157438352023,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 4845,
+      "actual_rhs_callbacks": 5118,
+      "actual_state_vectors_evaluated": 5118,
+      "hidden_fd_evals": 273,
+      "njev": 136,
+      "nlu": 494,
+      "accepted_steps": 568,
+      "step_size_min": 0.00022052892691704074,
+      "step_size_median": 0.006915463245114495,
+      "step_size_max": 4.147592805330163,
+      "num_rel_l2": 6.049462336523819e-05,
+      "comp_rel_l2": [
+        3.422245280321162e-06,
+        8.722124167523561e-05
+      ],
+      "max_abs_diff": 0.002381042608988082,
+      "raw_runtimes_ms": [
+        69.2796,
+        68.5232,
+        68.2228,
+        69.3652,
+        66.8338,
+        68.6127,
+        67.1436
+      ],
+      "runtime_ms_median": 68.5232,
+      "runtime_ms_iqr": 1.2629500000000036,
+      "runtime_iqr_pct": 1.8430983958717684,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.014143075335397317,
+      "ms_per_actual_vec": 0.013388667448221963,
+      "ms_per_time_unit": 0.8043424540027679,
+      "ms_per_cycle": 34.2616
+    },
+    {
+      "config_id": "p5a_5aii_mu25_bdf_ana",
+      "study": "5A-II",
+      "mu": 25,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        85.19157438352023
+      ],
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "duration": 85.19157438352023,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 2823,
+      "actual_rhs_callbacks": 2823,
+      "actual_state_vectors_evaluated": 2823,
+      "hidden_fd_evals": 0,
+      "njev": 53,
+      "nlu": 203,
+      "accepted_steps": 912,
+      "step_size_min": 1.804631152135548e-06,
+      "step_size_median": 0.005546811956051556,
+      "step_size_max": 1.115960628258545,
+      "num_rel_l2": 0.026864238171946463,
+      "comp_rel_l2": [
+        0.001191946655442868,
+        0.03874531637770223
+      ],
+      "max_abs_diff": 0.7744111773646161,
+      "raw_runtimes_ms": [
+        60.5118,
+        60.4792,
+        60.9138,
+        60.1675,
+        59.7045,
+        59.9662,
+        58.2769
+      ],
+      "runtime_ms_median": 60.1675,
+      "runtime_ms_iqr": 0.6601499999999945,
+      "runtime_iqr_pct": 1.097187019570357,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.021313319164009917,
+      "ms_per_actual_vec": 0.021313319164009917,
+      "ms_per_time_unit": 0.7062611582823267,
+      "ms_per_cycle": 30.08375
+    },
+    {
+      "config_id": "p5a_5aii_mu25_bdf_fd",
+      "study": "5A-II",
+      "mu": 25,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        85.19157438352023
+      ],
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "duration": 85.19157438352023,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 2823,
+      "actual_rhs_callbacks": 2983,
+      "actual_state_vectors_evaluated": 2983,
+      "hidden_fd_evals": 160,
+      "njev": 53,
+      "nlu": 203,
+      "accepted_steps": 912,
+      "step_size_min": 1.804631152135548e-06,
+      "step_size_median": 0.0055468057720275965,
+      "step_size_max": 1.115960392018323,
+      "num_rel_l2": 0.026864319708429167,
+      "comp_rel_l2": [
+        0.0011919494149416113,
+        0.03874543400338749
+      ],
+      "max_abs_diff": 0.7744128569784863,
+      "raw_runtimes_ms": [
+        61.861,
+        64.1349,
+        61.224,
+        61.6436,
+        60.9304,
+        60.4993,
+        62.4943
+      ],
+      "runtime_ms_median": 61.6436,
+      "runtime_ms_iqr": 1.1004500000000021,
+      "runtime_iqr_pct": 1.7851812678039605,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.02183620262132483,
+      "ms_per_actual_vec": 0.020664968152866243,
+      "ms_per_time_unit": 0.723587989141853,
+      "ms_per_cycle": 30.8218
+    },
+    {
+      "config_id": "p5a_5aii_mu100_rk45",
+      "study": "5A-II",
+      "mu": 100,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        325.6741421847438
+      ],
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "duration": 325.6741421847438,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 124442,
+      "actual_rhs_callbacks": 124442,
+      "actual_state_vectors_evaluated": 124442,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 17810,
+      "step_size_min": 0.00014890548129726077,
+      "step_size_median": 0.014776215287909622,
+      "step_size_max": 0.08338318294113378,
+      "num_rel_l2": 0.004446861843908672,
+      "comp_rel_l2": [
+        0.00015316324142936662,
+        0.0046466626087778564
+      ],
+      "max_abs_diff": 0.4412000713316644,
+      "raw_runtimes_ms": [
+        437.2267,
+        428.5416,
+        432.1837,
+        427.8375,
+        432.0776,
+        430.156,
+        431.2543
+      ],
+      "runtime_ms_median": 431.2543,
+      "runtime_ms_iqr": 2.78185000000002,
+      "runtime_iqr_pct": 0.6450602347617218,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.0034655044116938013,
+      "ms_per_actual_vec": 0.0034655044116938013,
+      "ms_per_time_unit": 1.3241895629385405,
+      "ms_per_cycle": 215.62715
+    },
+    {
+      "config_id": "p5a_5aii_mu100_dop853",
+      "study": "5A-II",
+      "mu": 100,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        325.6741421847438
+      ],
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "duration": 325.6741421847438,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 112478,
+      "actual_rhs_callbacks": 112478,
+      "actual_state_vectors_evaluated": 112478,
+      "hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 9183,
+      "step_size_min": 0.00014890548129726077,
+      "step_size_median": 0.028473433115493663,
+      "step_size_max": 0.31337286083558524,
+      "num_rel_l2": 0.022215680704087245,
+      "comp_rel_l2": [
+        0.0007654991129465336,
+        0.02321384655134175
+      ],
+      "max_abs_diff": 2.2041523806504415,
+      "raw_runtimes_ms": [
+        347.6913,
+        346.7537,
+        344.3915,
+        344.1263,
+        345.775,
+        347.4124,
+        338.117
+      ],
+      "runtime_ms_median": 345.775,
+      "runtime_ms_iqr": 2.824149999999918,
+      "runtime_iqr_pct": 0.8167594534017549,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.0030741567239815784,
+      "ms_per_actual_vec": 0.0030741567239815784,
+      "ms_per_time_unit": 1.0617207669003506,
+      "ms_per_cycle": 172.8875
+    },
+    {
+      "config_id": "p5a_5aii_mu100_radau_ana",
+      "study": "5A-II",
+      "mu": 100,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        325.6741421847438
+      ],
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "duration": 325.6741421847438,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 6097,
+      "actual_rhs_callbacks": 6097,
+      "actual_state_vectors_evaluated": 6097,
+      "hidden_fd_evals": 0,
+      "njev": 171,
+      "nlu": 570,
+      "accepted_steps": 698,
+      "step_size_min": 1.639848915147013e-05,
+      "step_size_median": 0.0023012147040534225,
+      "step_size_max": 18.21478043947519,
+      "num_rel_l2": 0.001360384570009999,
+      "comp_rel_l2": [
+        4.687704499835778e-05,
+        0.0014215075820425715
+      ],
+      "max_abs_diff": 0.1349720012135549,
+      "raw_runtimes_ms": [
+        81.1597,
+        78.2726,
+        77.3326,
+        77.1204,
+        77.8198,
+        80.3824,
+        76.3638
+      ],
+      "runtime_ms_median": 77.8198,
+      "runtime_ms_iqr": 2.100999999999999,
+      "runtime_iqr_pct": 2.6998270363069543,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.012763621453173692,
+      "ms_per_actual_vec": 0.012763621453173692,
+      "ms_per_time_unit": 0.23894988861552138,
+      "ms_per_cycle": 38.9099
+    },
+    {
+      "config_id": "p5a_5aii_mu100_radau_fd",
+      "study": "5A-II",
+      "mu": 100,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        325.6741421847438
+      ],
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "duration": 325.6741421847438,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 6097,
+      "actual_rhs_callbacks": 6441,
+      "actual_state_vectors_evaluated": 6441,
+      "hidden_fd_evals": 344,
+      "njev": 171,
+      "nlu": 570,
+      "accepted_steps": 698,
+      "step_size_min": 1.6390925452469673e-05,
+      "step_size_median": 0.0023012141694519206,
+      "step_size_max": 18.214781846442094,
+      "num_rel_l2": 0.0013603761298210117,
+      "comp_rel_l2": [
+        4.687675425826159e-05,
+        0.0014214987626298065
+      ],
+      "max_abs_diff": 0.13497116381121543,
+      "raw_runtimes_ms": [
+        84.6178,
+        82.634,
+        83.5957,
+        86.133,
+        82.3984,
+        84.5617,
+        85.2923
+      ],
+      "runtime_ms_median": 84.5617,
+      "runtime_ms_iqr": 1.84020000000001,
+      "runtime_iqr_pct": 2.1761624943680293,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.013869394784320158,
+      "ms_per_actual_vec": 0.013128660145940071,
+      "ms_per_time_unit": 0.2596512558004407,
+      "ms_per_cycle": 42.28085
+    },
+    {
+      "config_id": "p5a_5aii_mu100_bdf_ana",
+      "study": "5A-II",
+      "mu": 100,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana_jac": true,
+      "t_span": [
+        0.0,
+        325.6741421847438
+      ],
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "duration": 325.6741421847438,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 3538,
+      "actual_rhs_callbacks": 3538,
+      "actual_state_vectors_evaluated": 3538,
+      "hidden_fd_evals": 0,
+      "njev": 88,
+      "nlu": 259,
+      "accepted_steps": 1130,
+      "step_size_min": 4.589286701099748e-07,
+      "step_size_median": 0.001731407744274549,
+      "step_size_max": 5.228126591169406,
+      "num_rel_l2": 0.6719750209099358,
+      "comp_rel_l2": [
+        0.03462897305858739,
+        0.7021238895398572
+      ],
+      "max_abs_diff": 66.6665923806247,
+      "raw_runtimes_ms": [
+        75.0471,
+        75.1263,
+        73.7078,
+        72.7149,
+        78.4834,
+        73.0173,
+        73.3331
+      ],
+      "runtime_ms_median": 73.7078,
+      "runtime_ms_iqr": 1.9115000000000038,
+      "runtime_iqr_pct": 2.5933483294848085,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.020833182589033356,
+      "ms_per_actual_vec": 0.020833182589033356,
+      "ms_per_time_unit": 0.22632377107233798,
+      "ms_per_cycle": 36.8539
+    },
+    {
+      "config_id": "p5a_5aii_mu100_bdf_fd",
+      "study": "5A-II",
+      "mu": 100,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana_jac": false,
+      "t_span": [
+        0.0,
+        325.6741421847438
+      ],
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "duration": 325.6741421847438,
+      "cycles": 2.0,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "num_output_points": 300,
+      "status": "SUCCESS",
+      "message": "The solver successfully reached the end of the integration interval.",
+      "reported_nfev": 3538,
+      "actual_rhs_callbacks": 3804,
+      "actual_state_vectors_evaluated": 3804,
+      "hidden_fd_evals": 266,
+      "njev": 88,
+      "nlu": 259,
+      "accepted_steps": 1130,
+      "step_size_min": 4.589286701099748e-07,
+      "step_size_median": 0.0017314076317546667,
+      "step_size_max": 5.228126574736912,
+      "num_rel_l2": 0.6719750188999426,
+      "comp_rel_l2": [
+        0.034628961133048,
+        0.7021238874933192
+      ],
+      "max_abs_diff": 66.66659218630622,
+      "raw_runtimes_ms": [
+        76.1777,
+        76.3074,
+        75.8377,
+        75.4836,
+        78.5071,
+        76.2297,
+        75.0959
+      ],
+      "runtime_ms_median": 76.1777,
+      "runtime_ms_iqr": 0.6079000000000008,
+      "runtime_iqr_pct": 0.7980025650551287,
+      "high_variability_flag": false,
+      "ms_per_reported_nfe": 0.02153128886376484,
+      "ms_per_actual_vec": 0.02002568349106204,
+      "ms_per_time_unit": 0.23390773209371654,
+      "ms_per_cycle": 38.08885
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "5A-I_primary": {
+    "config_count": 42,
+    "success_count": 42,
+    "explicit_faster_mus": [
+      1,
+      2,
+      5,
+      10,
+      25
+    ],
+    "implicit_faster_mus": [
+      50,
+      100
+    ],
+    "crossover_brackets": [
+      [
+        25,
+        50
+      ]
+    ],
+    "full_ranking_agree": 1,
+    "min_nfe_fastest_correct": 1,
+    "max_min_nfe_penalty_pct": 278.93420876834693,
+    "mean_min_nfe_penalty_pct": 55.10455956728218,
+    "penalties_by_mu": [
+      {
+        "mu": 1,
+        "min_nfe_solver": "RK45",
+        "fastest_solver": "RK45",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 2,
+        "min_nfe_solver": "RK45",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 6.159040938121674
+      },
+      {
+        "mu": 5,
+        "min_nfe_solver": "RK45",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 7.8056756333012345
+      },
+      {
+        "mu": 10,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 278.93420876834693
+      },
+      {
+        "mu": 25,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "RK45",
+        "penalty_pct": 29.418614165497026
+      },
+      {
+        "mu": 50,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "Radau_ana",
+        "penalty_pct": 28.192395696412053
+      },
+      {
+        "mu": 100,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "Radau_ana",
+        "penalty_pct": 35.22198176929634
+      }
+    ],
+    "max_hidden_fd_evals": 201,
+    "high_iqr_configs": [
+      "e5a_5ai_primary_mu100_radau_ana",
+      "e5a_5ai_primary_mu100_radau_fd"
+    ]
+  },
+  "5A-I_secondary": {
+    "config_count": 42,
+    "success_count": 42,
+    "explicit_faster_mus": [
+      1,
+      2,
+      5,
+      10,
+      25
+    ],
+    "implicit_faster_mus": [
+      50,
+      100
+    ],
+    "crossover_brackets": [
+      [
+        25,
+        50
+      ]
+    ],
+    "full_ranking_agree": 3,
+    "min_nfe_fastest_correct": 4,
+    "max_min_nfe_penalty_pct": 358.2087563768784,
+    "mean_min_nfe_penalty_pct": 63.53828834330982,
+    "penalties_by_mu": [
+      {
+        "mu": 1,
+        "min_nfe_solver": "DOP853",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 2,
+        "min_nfe_solver": "DOP853",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 5,
+        "min_nfe_solver": "DOP853",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 10,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 358.2087563768784
+      },
+      {
+        "mu": 25,
+        "min_nfe_solver": "BDF_fd",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 85.94587627635657
+      },
+      {
+        "mu": 50,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "BDF_ana",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 100,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "BDF_fd",
+        "penalty_pct": 0.6133857499337703
+      }
+    ],
+    "max_hidden_fd_evals": 333,
+    "high_iqr_configs": []
+  },
+  "5A-II_primary": {
+    "config_count": 42,
+    "success_count": 42,
+    "explicit_faster_mus": [
+      1,
+      2,
+      5,
+      10,
+      25
+    ],
+    "implicit_faster_mus": [
+      50,
+      100
+    ],
+    "crossover_brackets": [
+      [
+        25,
+        50
+      ]
+    ],
+    "full_ranking_agree": 2,
+    "min_nfe_fastest_correct": 3,
+    "max_min_nfe_penalty_pct": 287.39722809490246,
+    "mean_min_nfe_penalty_pct": 52.4583242978723,
+    "penalties_by_mu": [
+      {
+        "mu": 1,
+        "min_nfe_solver": "RK45",
+        "fastest_solver": "RK45",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 2,
+        "min_nfe_solver": "RK45",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 8.152505552979106
+      },
+      {
+        "mu": 5,
+        "min_nfe_solver": "RK45",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 4.502667523253545
+      },
+      {
+        "mu": 10,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 287.39722809490246
+      },
+      {
+        "mu": 25,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 67.155868913971
+      },
+      {
+        "mu": 50,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "BDF_ana",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 100,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "BDF_ana",
+        "penalty_pct": 0.0
+      }
+    ],
+    "max_hidden_fd_evals": 344,
+    "high_iqr_configs": []
+  },
+  "5A-II_secondary": {
+    "config_count": 42,
+    "success_count": 42,
+    "explicit_faster_mus": [
+      1,
+      2,
+      5,
+      10,
+      25,
+      50
+    ],
+    "implicit_faster_mus": [
+      100
+    ],
+    "crossover_brackets": [
+      [
+        50,
+        100
+      ]
+    ],
+    "full_ranking_agree": 2,
+    "min_nfe_fastest_correct": 4,
+    "max_min_nfe_penalty_pct": 365.7231241673629,
+    "mean_min_nfe_penalty_pct": 77.25893384467312,
+    "penalties_by_mu": [
+      {
+        "mu": 1,
+        "min_nfe_solver": "DOP853",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 2,
+        "min_nfe_solver": "DOP853",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 5,
+        "min_nfe_solver": "DOP853",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 0.0
+      },
+      {
+        "mu": 10,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 365.7231241673629
+      },
+      {
+        "mu": 25,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "DOP853",
+        "penalty_pct": 170.85399269311063
+      },
+      {
+        "mu": 50,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "RK45",
+        "penalty_pct": 4.23542005223827
+      },
+      {
+        "mu": 100,
+        "min_nfe_solver": "BDF_ana",
+        "fastest_solver": "BDF_ana",
+        "penalty_pct": 0.0
+      }
+    ],
+    "max_hidden_fd_evals": 817,
+    "high_iqr_configs": []
+  }
+}

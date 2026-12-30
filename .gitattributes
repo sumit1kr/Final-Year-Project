@@ -8,3 +8,5 @@
 /experiments/logs/exp4b/p2a/locked_method_a_manifest.json -text
 /experiments/logs/exp4b/p2b/locked_phase2c_manifest.json -text
 /experiments/logs/exp4b/p2c/supplementary_min_nfe_manifest.json -text
+/experiments/logs/exp5a/phase2b/frozen_168_protocol.json -text
+/experiments/logs/exp5a/phase3_full/frozen_168_protocol.json -text

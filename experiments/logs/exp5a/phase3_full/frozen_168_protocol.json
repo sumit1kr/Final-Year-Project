@@ -1,0 +1,48 @@
+{
+  "schema_version": "exp5a_final_168_protocol_v1",
+  "created_utc": "2026-12-30T07:59:40.075621+00:00",
+  "studies": [
+    "5A-I (fixed [0,30], y0=[2,0])",
+    "5A-II (shifted [0,dur], exact y0_cycle)"
+  ],
+  "strictly_separate_analysis": true,
+  "mu_values": [
+    1,
+    2,
+    5,
+    10,
+    25,
+    50,
+    100
+  ],
+  "solvers": [
+    "RK45",
+    "DOP853",
+    "Radau_ana",
+    "Radau_fd",
+    "BDF_ana",
+    "BDF_fd"
+  ],
+  "tolerance_tiers": {
+    "primary": [
+      1e-05,
+      1e-07
+    ],
+    "secondary": [
+      1e-07,
+      1e-09
+    ]
+  },
+  "config_count": 168,
+  "warmups_per_config": 20,
+  "measured_per_config": 15,
+  "total_warmups": 3360,
+  "total_measured": 2520,
+  "total_executions": 5880,
+  "max_eval_cap": 500000,
+  "per_solve_watchdog_s": 60.0,
+  "iqr_flag_threshold": 0.1,
+  "primary_reference": "Radau (float64, rtol=1e-12, atol=1e-14)",
+  "original_strict_8_of_14_preserved": true,
+  "proposed_matched_accuracy_followup": "Separate post-168 study (not authorized yet)"
+}
