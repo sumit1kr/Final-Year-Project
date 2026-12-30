@@ -28,9 +28,6 @@ from typing import Any
 for _k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[_k] = "1"
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import scipy
 from scipy.integrate import solve_ivp
@@ -256,6 +253,9 @@ def analyze_subsets(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def make_plots(out_dir: Path, records: list[dict[str, Any]], analysis: dict[str, Any]) -> list[str]:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
     pdir = out_dir / "plots"
     pdir.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"figure.dpi": 150, "savefig.dpi": 180, "font.size": 8.6, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.alpha": 0.25})
