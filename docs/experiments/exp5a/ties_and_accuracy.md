@@ -1,4 +1,4 @@
-# Experiment 5A · Tie-Aware Rankings & Dense Error Convergence
+# Experiment 5A · Tie-Aware Rankings & Grid Refinement Diagnostics
 
 [Exp 5A hub](README.md) · [Validation ←](references_and_validation.md) · [Full results ←](full_results.md)
 

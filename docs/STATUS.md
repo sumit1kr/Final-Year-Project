@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [All 13 subdivisions](experiments/README.md) · [Corrections](CORRECTIONS.md)
 
-**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & INDEPENDENTLY AUDITED`** (`168` configs, `3,360` warmups + `2,520` recorded measured solves = `5,880` executions; pilot `36` configs / `252` obs separate; `166/168` tight IQR; tie-aware `13/28` fastest-in-set; crossover `[25,50]` / `[50,100]`; `μ=10` min-NFE penalty `+279%–+366%`; max hidden FD calls `817`). **Experiment 4B:** **`COMPLETED & MERGED`** (PR #10). **Experiment 4A:** **`COMPLETED & MERGED`** (PR #9). **Experiment 3A:** **`COMPLETED & MERGED`** (PR #8). **Exp 5B / 3B / 6:** `PLANNED / BLOCKED`.
+**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & INDEPENDENTLY AUDITED`** (`168` configs, `3,360` warmups + `2,520` recorded measured solves = `5,880` executions; pilot `36` configs / `252` obs separate; `166/168` tight IQR; tie-aware `13/28` fastest-in-set; crossover `[25,50]` / `[50,100]`; `μ=10` min-NFE penalty `+279%–+366%`; max hidden FD calls `817`). **Phase 4 read-only analysis** (reuses those `168` configs, `0` new solves): `50/56` FD slower (`28/32` equal-4); solver-aware `Log D/E` `27/28` in-set (`20/28` unique, `7` ties), `ΔR²_oof = +0.0001` from `njev+nlu` after solver slopes. **Experiment 4B:** **`COMPLETED & MERGED`** (PR #10). **Experiment 4A:** **`COMPLETED & MERGED`** (PR #9). **Experiment 3A:** **`COMPLETED & MERGED`** (PR #8). **Exp 5B / 3B / 6:** `PLANNED / BLOCKED`.
 
 | Period | Research progression and original sources |
 |---|---|
