@@ -37,6 +37,31 @@ def solver_family(solver_key: str) -> str:
     return solver_key
 
 
+VALID_JAC_MODES = ("none", "analytical", "finite_diff")
+
+
+def encode_fd_indicator(records: list[dict[str, Any]]) -> np.ndarray:
+    """Encode finite-difference Jacobian indicator with strict category validation."""
+    vals: list[float] = []
+    for r in records:
+        jm = r.get("jac_mode")
+        if jm not in VALID_JAC_MODES:
+            raise ValueError(f"Unsupported jac_mode {jm!r} for {r.get('config_id')}; expected one of {VALID_JAC_MODES}")
+        vals.append(1.0 if jm == "finite_diff" else 0.0)
+    return np.array(vals, dtype=np.float64)
+
+
+def sanitize_json(obj: Any) -> Any:
+    """Recursively convert non-finite floats (NaN/Inf/-Inf) to JSON null (None)."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: sanitize_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [sanitize_json(v) for v in obj]
+    return obj
+
+
 def build_design(records: list[dict[str, Any]], spec: str, log_space: bool = False) -> tuple[np.ndarray, list[str]]:
     """Build design matrix X (with explicit intercept column) and feature names.
 
@@ -57,7 +82,7 @@ def build_design(records: list[dict[str, Any]], spec: str, log_space: bool = Fal
     njev = _x("njev")
     nlu = _x("nlu")
     steps = _x("accepted_steps")
-    is_fd = np.array([1.0 if r["jac_mode"] == "fd" else 0.0 for r in records], dtype=np.float64)
+    is_fd = encode_fd_indicator(records)
 
     cols: list[np.ndarray] = [np.ones(n, dtype=np.float64)]
     names: list[str] = ["intercept"]
@@ -526,12 +551,13 @@ def main(argv: list[str] | None = None) -> int:
         "schema_version": "exp5a_phase4_solver_aware_v1",
         "source_json": str(args.input_json.relative_to(ROOT).as_posix()) if args.input_json.is_relative_to(ROOT) else str(args.input_json),
         "transformation_note": "Linear models: runtime_ms ~ X. Log models: log(runtime_ms) ~ log1p(X), inverse exp(yhat) (naive back-transform).",
-        "categorical_encoding": "Reference coding with RK45 as reference; interaction models use per-family NFE slopes (full rank).",
+        "categorical_encoding": "Reference coding with RK45 as reference; interaction models use per-family NFE slopes (full rank). jac_mode validated against ('none', 'analytical', 'finite_diff'); is_fd_jac=1 iff jac_mode=='finite_diff' (56 ones, 112 zeros).",
+        "non_finite_stats_note": "Any undefined or non-finite statistics (e.g., VIF for constant columns or Inf condition numbers) are serialized as JSON null with allow_nan=False.",
         "linear_models": lin_results,
         "log_models": log_results,
         "subgroup_sensitivity_linear": subgroup_eval,
     }
-    json_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    json_path.write_text(json.dumps(sanitize_json(summary), indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
     figs = [] if args.no_plots else make_plots(args.fig_dir, lin_results, log_results, records)
     print(f"Saved {len(lin_results)} linear + {len(log_results)} log models to {json_path}")

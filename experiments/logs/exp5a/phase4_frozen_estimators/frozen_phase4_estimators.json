@@ -1,0 +1,343 @@
+{
+  "schema_version": "exp5a_phase4_frozen_estimators_v1",
+  "freeze_purpose": "Freeze exploratory Models A\u2013E (linear & log-log) prior to any Phase 5 matched-accuracy measurements.",
+  "validation_disclaimer": "Post-hoc exploratory estimators fitted on one analytical system (2D Van der Pol) and one CPU. No independent external validation is claimed.",
+  "source_commit_at_freeze": "144956137f18bfdf893293ce43810a1d469b8b80",
+  "training_evidence_path": "experiments/logs/exp5a/phase3_full/exp5a_full_168_results.json",
+  "training_evidence_sha256_lf": "8bd0acacf09a861f7d5929dcc0ee7b73315db89e4facdad32d0bd1639115cfc6",
+  "fitting_script_path": "experiments/exp5a_phase4_solver_aware.py",
+  "fitting_script_sha256_lf": "84dd4556f4acd145b98dd9fcf5189d84f7acb14e730229ebffabb53b7ec14e0c",
+  "solver_family_encoding": {
+    "reference_family": "RK45",
+    "families_ordered": [
+      "RK45",
+      "DOP853",
+      "Radau",
+      "BDF"
+    ],
+    "rule": "Radau_* -> Radau, BDF_* -> BDF, RK45 -> RK45, DOP853 -> DOP853; indicators for DOP853, Radau, BDF."
+  },
+  "tie_handling_rule": {
+    "tie_abs_tol": 1e-09,
+    "units": "ms",
+    "definition": "Predicted minimum set contains all configurations with |pred - min(pred)| <= tie_abs_tol."
+  },
+  "estimators": [
+    {
+      "estimator_id": "lin_A_nfe",
+      "spec": "A_nfe",
+      "label": "A: runtime ~ NFE",
+      "log_space": false,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "runtime_ms_median",
+      "target_units": "ms",
+      "feature_transform": "identity (raw counters); 0/1 indicators",
+      "inverse_transform": "identity (ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "nfe"
+      ],
+      "coefficients_ordered": [
+        39.7653067854543,
+        0.0032058645942630542
+      ],
+      "intercept": 39.7653067854543,
+      "matrix_rank": 2,
+      "n_params": 2,
+      "verified_in_sample_r2_runtime_scale": 0.6671636912997561,
+      "verified_in_sample_r2_transformed_scale": 0.6671636912997561
+    },
+    {
+      "estimator_id": "lin_B_nfe_njev_nlu",
+      "spec": "B_nfe_njev_nlu",
+      "label": "B: runtime ~ NFE + njev + nlu",
+      "log_space": false,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "runtime_ms_median",
+      "target_units": "ms",
+      "feature_transform": "identity (raw counters); 0/1 indicators",
+      "inverse_transform": "identity (ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "nfe",
+        "njev",
+        "nlu"
+      ],
+      "coefficients_ordered": [
+        2.25980052043984,
+        0.0033374501198211257,
+        -0.3366910817178024,
+        0.2615629748721689
+      ],
+      "intercept": 2.25980052043984,
+      "matrix_rank": 4,
+      "n_params": 4,
+      "verified_in_sample_r2_runtime_scale": 0.9553460543730116,
+      "verified_in_sample_r2_transformed_scale": 0.9553460543730116
+    },
+    {
+      "estimator_id": "lin_C_nfe_plus_fam",
+      "spec": "C_nfe_plus_fam",
+      "label": "C: runtime ~ NFE + C(family)",
+      "log_space": false,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "runtime_ms_median",
+      "target_units": "ms",
+      "feature_transform": "identity (raw counters); 0/1 indicators",
+      "inverse_transform": "identity (ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "nfe",
+        "ind_DOP853",
+        "ind_Radau",
+        "ind_BDF"
+      ],
+      "coefficients_ordered": [
+        1.2498390514675557,
+        0.0035967670415614703,
+        -6.003717536236589,
+        59.519391371825186,
+        49.500874739784976
+      ],
+      "intercept": 1.2498390514675557,
+      "matrix_rank": 5,
+      "n_params": 5,
+      "verified_in_sample_r2_runtime_scale": 0.7953984748060622,
+      "verified_in_sample_r2_transformed_scale": 0.7953984748060622
+    },
+    {
+      "estimator_id": "lin_D_nfe_x_fam",
+      "spec": "D_nfe_x_fam",
+      "label": "D: runtime ~ NFE * C(family)",
+      "log_space": false,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "runtime_ms_median",
+      "target_units": "ms",
+      "feature_transform": "identity (raw counters); 0/1 indicators",
+      "inverse_transform": "identity (ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "ind_DOP853",
+        "ind_Radau",
+        "ind_BDF",
+        "nfe_RK45",
+        "nfe_DOP853",
+        "nfe_Radau",
+        "nfe_BDF"
+      ],
+      "coefficients_ordered": [
+        2.7672668389173873,
+        0.5412457095701074,
+        -0.8661024625980538,
+        0.870798572981801,
+        0.0035015153309204128,
+        0.003072539752738579,
+        0.013418693339032117,
+        0.020881508123362563
+      ],
+      "intercept": 2.7672668389173873,
+      "matrix_rank": 8,
+      "n_params": 8,
+      "verified_in_sample_r2_runtime_scale": 0.9992154552921274,
+      "verified_in_sample_r2_transformed_scale": 0.9992154552921274
+    },
+    {
+      "estimator_id": "lin_E_nfe_x_fam_plus_njev_nlu",
+      "spec": "E_nfe_x_fam_plus_njev_nlu",
+      "label": "E: runtime ~ NFE * C(family) + njev + nlu",
+      "log_space": false,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "runtime_ms_median",
+      "target_units": "ms",
+      "feature_transform": "identity (raw counters); 0/1 indicators",
+      "inverse_transform": "identity (ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "ind_DOP853",
+        "ind_Radau",
+        "ind_BDF",
+        "nfe_RK45",
+        "nfe_DOP853",
+        "nfe_Radau",
+        "nfe_BDF",
+        "njev",
+        "nlu"
+      ],
+      "coefficients_ordered": [
+        2.7672668389179345,
+        0.5412457095717557,
+        -2.6857233219399568,
+        0.7833412345197666,
+        0.0035015153309204128,
+        0.0030725397527386344,
+        0.013183280105810713,
+        0.020094338842429393,
+        -0.039541692754143605,
+        0.01830416129178013
+      ],
+      "intercept": 2.7672668389179345,
+      "matrix_rank": 10,
+      "n_params": 10,
+      "verified_in_sample_r2_runtime_scale": 0.9993202951046244,
+      "verified_in_sample_r2_transformed_scale": 0.9993202951046244
+    },
+    {
+      "estimator_id": "log_A_nfe",
+      "spec": "A_nfe",
+      "label": "A: runtime ~ NFE [log]",
+      "log_space": true,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "log(runtime_ms_median)",
+      "target_units": "log(ms)",
+      "feature_transform": "log1p(x) for numeric counters; 0/1 indicators",
+      "inverse_transform": "exp(yhat) (naive back-transform, ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "nfe"
+      ],
+      "coefficients_ordered": [
+        -2.5770603199607196,
+        0.7608285254582587
+      ],
+      "intercept": -2.5770603199607196,
+      "matrix_rank": 2,
+      "n_params": 2,
+      "verified_in_sample_r2_runtime_scale": 0.5951577120664754,
+      "verified_in_sample_r2_transformed_scale": 0.6556327649654345
+    },
+    {
+      "estimator_id": "log_B_nfe_njev_nlu",
+      "spec": "B_nfe_njev_nlu",
+      "label": "B: runtime ~ NFE + njev + nlu [log]",
+      "log_space": true,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "log(runtime_ms_median)",
+      "target_units": "log(ms)",
+      "feature_transform": "log1p(x) for numeric counters; 0/1 indicators",
+      "inverse_transform": "exp(yhat) (naive back-transform, ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "nfe",
+        "njev",
+        "nlu"
+      ],
+      "coefficients_ordered": [
+        -3.9774261058200975,
+        0.8235614430419798,
+        -0.20544316732374718,
+        0.3843953272657783
+      ],
+      "intercept": -3.9774261058200975,
+      "matrix_rank": 4,
+      "n_params": 4,
+      "verified_in_sample_r2_runtime_scale": 0.9098338456499544,
+      "verified_in_sample_r2_transformed_scale": 0.9659020629167608
+    },
+    {
+      "estimator_id": "log_C_nfe_plus_fam",
+      "spec": "C_nfe_plus_fam",
+      "label": "C: runtime ~ NFE + C(family) [log]",
+      "log_space": true,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "log(runtime_ms_median)",
+      "target_units": "log(ms)",
+      "feature_transform": "log1p(x) for numeric counters; 0/1 indicators",
+      "inverse_transform": "exp(yhat) (naive back-transform, ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "nfe",
+        "ind_DOP853",
+        "ind_Radau",
+        "ind_BDF"
+      ],
+      "coefficients_ordered": [
+        -5.023478019571635,
+        0.947154931562175,
+        -0.10165889485981251,
+        1.189362426032221,
+        1.6562066122474632
+      ],
+      "intercept": -5.023478019571635,
+      "matrix_rank": 5,
+      "n_params": 5,
+      "verified_in_sample_r2_runtime_scale": 0.9980760781208579,
+      "verified_in_sample_r2_transformed_scale": 0.9988091421292812
+    },
+    {
+      "estimator_id": "log_D_nfe_x_fam",
+      "spec": "D_nfe_x_fam",
+      "label": "D: runtime ~ NFE * C(family) [log]",
+      "log_space": true,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "log(runtime_ms_median)",
+      "target_units": "log(ms)",
+      "feature_transform": "log1p(x) for numeric counters; 0/1 indicators",
+      "inverse_transform": "exp(yhat) (naive back-transform, ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "ind_DOP853",
+        "ind_Radau",
+        "ind_BDF",
+        "nfe_RK45",
+        "nfe_DOP853",
+        "nfe_Radau",
+        "nfe_BDF"
+      ],
+      "coefficients_ordered": [
+        -4.862120122072351,
+        -0.13388491682927572,
+        0.7671014605258433,
+        1.5816070724010969,
+        0.9283853676469722,
+        0.932150480352026,
+        0.9787861628080845,
+        0.9356489476612506
+      ],
+      "intercept": -4.862120122072351,
+      "matrix_rank": 8,
+      "n_params": 8,
+      "verified_in_sample_r2_runtime_scale": 0.9981360055731562,
+      "verified_in_sample_r2_transformed_scale": 0.9992811638751598
+    },
+    {
+      "estimator_id": "log_E_nfe_x_fam_plus_njev_nlu",
+      "spec": "E_nfe_x_fam_plus_njev_nlu",
+      "label": "E: runtime ~ NFE * C(family) + njev + nlu [log]",
+      "log_space": true,
+      "coefficient_scope": "full_data_168_configs (NOT LOMO fold coefficients)",
+      "target": "log(runtime_ms_median)",
+      "target_units": "log(ms)",
+      "feature_transform": "log1p(x) for numeric counters; 0/1 indicators",
+      "inverse_transform": "exp(yhat) (naive back-transform, ms)",
+      "feature_names_ordered": [
+        "intercept",
+        "ind_DOP853",
+        "ind_Radau",
+        "ind_BDF",
+        "nfe_RK45",
+        "nfe_DOP853",
+        "nfe_Radau",
+        "nfe_BDF",
+        "njev",
+        "nlu"
+      ],
+      "coefficients_ordered": [
+        -4.862120122072354,
+        -0.13388491682927706,
+        0.712610152219604,
+        1.5890773835731877,
+        0.9283853676469724,
+        0.9321504803520277,
+        0.9732962463811554,
+        0.9204089709957203,
+        -0.023159421583426154,
+        0.03451460949769147
+      ],
+      "intercept": -4.862120122072354,
+      "matrix_rank": 10,
+      "n_params": 10,
+      "verified_in_sample_r2_runtime_scale": 0.9982309479676736,
+      "verified_in_sample_r2_transformed_scale": 0.9994079370813659
+    }
+  ]
+}

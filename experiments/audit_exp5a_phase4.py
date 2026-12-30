@@ -160,6 +160,29 @@ def main() -> int:
 
     # Verify log-log D->E tiny incremental delta
     assert abs(log_by["E_nfe_x_fam_plus_njev_nlu"]["lomo_r2_runtime_scale"] - log_by["D_nfe_x_fam"]["lomo_r2_runtime_scale"]) < 0.001
+
+    # 4. Verify Model I full rank (9) and strict JSON compliance across all Phase 4 JSONs
+    for grp_name in ("linear_models", "log_models"):
+        mi = next(m for m in sa[grp_name] if m["spec"] == "I_nfe_x_fam_plus_jac_mode")
+        assert mi["matrix_rank"] == 9, f"{grp_name} Model I rank={mi['matrix_rank']}"
+        assert mi["condition_number"] is not None and math.isfinite(mi["condition_number"])
+        assert abs(mi["coef_stats"]["is_fd_jac"]["full"]) > 1e-4
+
+    frozen_path = ROOT / "experiments" / "logs" / "exp5a" / "phase4_frozen_estimators" / "frozen_phase4_estimators.json"
+    frozen_sha_path = ROOT / "experiments" / "logs" / "exp5a" / "phase4_frozen_estimators" / "frozen_phase4_estimators.sha256"
+    import hashlib
+    expected_fsha = frozen_sha_path.read_text(encoding="utf-8").split()[0]
+    actual_fsha = hashlib.sha256(frozen_path.read_bytes()).hexdigest()
+    assert actual_fsha == expected_fsha, f"Frozen manifest SHA mismatch: {actual_fsha} != {expected_fsha}"
+
+    for jp in (P4_PAIRS_JSON, P4_SA_JSON, P4_RANK_JSON, frozen_path):
+        bad = []
+        json.loads(jp.read_text(encoding="utf-8"), parse_constant=lambda t: bad.append(t))
+        assert not bad, f"Non-standard JSON token in {jp}: {bad}"
+
+    frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
+    assert len(frozen["estimators"]) == 10
+    print("  [OK] Model I full rank (9), strict JSON (0 NaN/Inf), and 10 frozen estimators SHA verified.")
     print("  [OK] Ranking parity (Min NFE 13/28, Lin B 17, D 22, E 21, Log C 26, D 27, E 27) & LOMO fold checks passed.")
     print("Experiment 5A Phase 4 independent audit PASSED.")
     return 0
