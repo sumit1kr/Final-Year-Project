@@ -1,0 +1,2143 @@
+{
+  "schema_version": "exp5a_phase5c_exec_manifest_v1",
+  "created_utc": "20261230T103934Z",
+  "unique_configs": 72,
+  "warmups_per_config": 20,
+  "measured_per_config": 15,
+  "total_planned_warmups": 1440,
+  "total_planned_measured": 1080,
+  "total_planned_solves": 2520,
+  "max_dense_vs_teval_parity_diff": 0.0,
+  "timed_rhs_note": "Timed execution uses bare vdp.rhs (no internal Python eval cap); 500k cap enforced in separate untimed diagnostic pass; external 60s watchdog active.",
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "configs": [
+    {
+      "cand_id": "p5b_mu10_BDF_ana_lad11",
+      "phase": "ladder",
+      "mu": 10,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 3e-09,
+      "atol": 3e-11,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.1640841365393695e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 8946,
+      "teval300_reported_nfev": 8946,
+      "teval300_actual_state_vecs": 8946,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 22,
+      "nlu": 512,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_BDF_ana_T1e-05_r02",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 3.174177405425122e-08,
+      "atol": 3.174177405425122e-10,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.0270189979983888e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 5696,
+      "teval300_reported_nfev": 5696,
+      "teval300_actual_state_vecs": 5696,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 25,
+      "nlu": 348,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_BDF_ana_T1e-04_b2",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 2.2795070569547783e-07,
+      "atol": 2.2795070569547783e-09,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 9.9801655617582e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4071,
+      "teval300_reported_nfev": 4071,
+      "teval300_actual_state_vecs": 4071,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 24,
+      "nlu": 254,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_BDF_ana_T1e-03_b4",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 1.6171136721378643e-06,
+      "atol": 1.6171136721378644e-08,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 0.0009230416706410743,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2931,
+      "teval300_reported_nfev": 2931,
+      "teval300_actual_state_vecs": 2931,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 35,
+      "nlu": 187,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_BDF_fd_lad11",
+      "phase": "ladder",
+      "mu": 10,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 3e-09,
+      "atol": 3e-11,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.1640874088013737e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 8946,
+      "teval300_reported_nfev": 8946,
+      "teval300_actual_state_vecs": 9013,
+      "teval300_hidden_fd_evals": 67,
+      "njev": 22,
+      "nlu": 512,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_BDF_fd_T1e-05_r02",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 3.174177405425122e-08,
+      "atol": 3.174177405425122e-10,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.0270185320010666e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 5696,
+      "teval300_reported_nfev": 5696,
+      "teval300_actual_state_vecs": 5772,
+      "teval300_hidden_fd_evals": 76,
+      "njev": 25,
+      "nlu": 348,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_BDF_fd_T1e-04_b2",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 2.2795070569547783e-07,
+      "atol": 2.2795070569547783e-09,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 9.979997307674934e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4073,
+      "teval300_reported_nfev": 4073,
+      "teval300_actual_state_vecs": 4146,
+      "teval300_hidden_fd_evals": 73,
+      "njev": 24,
+      "nlu": 254,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_BDF_fd_T1e-03_b4",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 1.6171136721378643e-06,
+      "atol": 1.6171136721378644e-08,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 0.000923050875329611,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2931,
+      "teval300_reported_nfev": 2931,
+      "teval300_actual_state_vecs": 3037,
+      "teval300_hidden_fd_evals": 106,
+      "njev": 35,
+      "nlu": 187,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_DOP853_T1e-06_r07",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1.8923461118751547e-07,
+      "atol": 1.8923461118751546e-09,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 9.662529509996418e-07,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 5084,
+      "teval300_reported_nfev": 4877,
+      "teval300_actual_state_vecs": 4877,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_DOP853_T1e-05_r06",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 8.178682227128935e-07,
+      "atol": 8.178682227128935e-09,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 9.319319727453233e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4016,
+      "teval300_reported_nfev": 3860,
+      "teval300_actual_state_vecs": 3860,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_DOP853_T1e-04_r06",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1.4355600054460844e-05,
+      "atol": 1.4355600054460845e-07,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 9.958882010058658e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3284,
+      "teval300_reported_nfev": 3188,
+      "teval300_actual_state_vecs": 3188,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_DOP853_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 0.00015098036484771052,
+      "atol": 1.5098036484771053e-06,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 0.0009500609160896918,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3002,
+      "teval300_reported_nfev": 2945,
+      "teval300_actual_state_vecs": 2945,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_RK45_T1e-06_b2",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 2.2795070569547782e-08,
+      "atol": 2.2795070569547783e-10,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.0715114790663969e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 7970,
+      "teval300_reported_nfev": 7970,
+      "teval300_actual_state_vecs": 7970,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_RK45_T1e-05_b3",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 2.615056628615208e-07,
+      "atol": 2.615056628615208e-09,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.0200016561488789e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 5198,
+      "teval300_reported_nfev": 5198,
+      "teval300_actual_state_vecs": 5198,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_RK45_T1e-04_b3",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 3.487234060579146e-06,
+      "atol": 3.487234060579146e-08,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 0.00010381934978411907,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3386,
+      "teval300_reported_nfev": 3386,
+      "teval300_actual_state_vecs": 3386,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_RK45_T1e-03_b4",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 4.3703967305949876e-05,
+      "atol": 4.3703967305949875e-07,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 0.0009725271616713286,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2348,
+      "teval300_reported_nfev": 2348,
+      "teval300_actual_state_vecs": 2348,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_Radau_ana_T1e-06_r05",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 3.495443973255101e-06,
+      "atol": 3.495443973255101e-08,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.0871894649134059e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4779,
+      "teval300_reported_nfev": 4779,
+      "teval300_actual_state_vecs": 4779,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 128,
+      "nlu": 448,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_Radau_ana_T1e-05_b4",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 3.234455469122653e-05,
+      "atol": 3.2344554691226533e-07,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.0087302795188644e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2974,
+      "teval300_reported_nfev": 2974,
+      "teval300_actual_state_vecs": 2974,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 92,
+      "nlu": 370,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_Radau_ana_T1e-04_r07",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 0.00014596320829898083,
+      "atol": 1.4596320829898083e-06,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 9.041086807259968e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2236,
+      "teval300_reported_nfev": 2236,
+      "teval300_actual_state_vecs": 2236,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 68,
+      "nlu": 310,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_Radau_ana_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 0.0008602806544914778,
+      "atol": 8.602806544914779e-06,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 0.0011190797771882001,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 1622,
+      "teval300_reported_nfev": 1622,
+      "teval300_actual_state_vecs": 1622,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 52,
+      "nlu": 268,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_Radau_fd_T1e-06_r05",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 3.495443973255101e-06,
+      "atol": 3.495443973255101e-08,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.0900915050127397e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4789,
+      "teval300_reported_nfev": 4789,
+      "teval300_actual_state_vecs": 5046,
+      "teval300_hidden_fd_evals": 257,
+      "njev": 128,
+      "nlu": 446,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_Radau_fd_T1e-05_b4",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 3.234455469122653e-05,
+      "atol": 3.2344554691226533e-07,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 1.008587131294507e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2974,
+      "teval300_reported_nfev": 2974,
+      "teval300_actual_state_vecs": 3159,
+      "teval300_hidden_fd_evals": 185,
+      "njev": 92,
+      "nlu": 370,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu10_Radau_fd_T1e-04_r07",
+      "phase": "b2_refinement",
+      "mu": 10,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 0.00014596320829898083,
+      "atol": 1.4596320829898083e-06,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 9.040763300400858e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2236,
+      "teval300_reported_nfev": 2236,
+      "teval300_actual_state_vecs": 2373,
+      "teval300_hidden_fd_evals": 137,
+      "njev": 68,
+      "nlu": 310,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu10_Radau_fd_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 10,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 0.0008602806544914778,
+      "atol": 8.602806544914779e-06,
+      "y0": [
+        4.488119945134095e-14,
+        7.552812306161887
+      ],
+      "dur": 38.156739133878595,
+      "tr_err": 0.0011190167050121659,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 1622,
+      "teval300_reported_nfev": 1622,
+      "teval300_actual_state_vecs": 1727,
+      "teval300_hidden_fd_evals": 105,
+      "njev": 52,
+      "nlu": 268,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_BDF_ana_lad11",
+      "phase": "ladder",
+      "mu": 25,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 3e-09,
+      "atol": 3e-11,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 1.140696217128488e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 10850,
+      "teval300_reported_nfev": 10850,
+      "teval300_actual_state_vecs": 10850,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 54,
+      "nlu": 653,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_BDF_ana_T1e-04_b4",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 4.3703967305949874e-08,
+      "atol": 4.370396730594987e-10,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.521181278340148e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 6908,
+      "teval300_reported_nfev": 6908,
+      "teval300_actual_state_vecs": 6908,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 49,
+      "nlu": 436,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_BDF_ana_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 3.487234060579146e-07,
+      "atol": 3.487234060579146e-09,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 0.0010980398119982133,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4594,
+      "teval300_reported_nfev": 4594,
+      "teval300_actual_state_vecs": 4594,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 46,
+      "nlu": 302,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_BDF_fd_lad11",
+      "phase": "ladder",
+      "mu": 25,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 3e-09,
+      "atol": 3e-11,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 1.1406906790732963e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 10850,
+      "teval300_reported_nfev": 10850,
+      "teval300_actual_state_vecs": 11013,
+      "teval300_hidden_fd_evals": 163,
+      "njev": 54,
+      "nlu": 653,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_BDF_fd_T1e-04_b4",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 4.3703967305949874e-08,
+      "atol": 4.370396730594987e-10,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.521078697555866e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 6908,
+      "teval300_reported_nfev": 6908,
+      "teval300_actual_state_vecs": 7056,
+      "teval300_hidden_fd_evals": 148,
+      "njev": 49,
+      "nlu": 436,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_BDF_fd_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 3.487234060579146e-07,
+      "atol": 3.487234060579146e-09,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 0.0010980396265275333,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4594,
+      "teval300_reported_nfev": 4594,
+      "teval300_actual_state_vecs": 4733,
+      "teval300_hidden_fd_evals": 139,
+      "njev": 46,
+      "nlu": 302,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu25_DOP853_T1e-05_r07",
+      "phase": "b2_refinement",
+      "mu": 25,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 4.7202686829347663e-07,
+      "atol": 4.720268682934767e-09,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.212874274128673e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 14417,
+      "teval300_reported_nfev": 12950,
+      "teval300_actual_state_vecs": 12950,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_DOP853_T1e-04_b2",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 2.279507056954778e-06,
+      "atol": 2.2795070569547782e-08,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 0.00010930149618950538,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 13964,
+      "teval300_reported_nfev": 12722,
+      "teval300_actual_state_vecs": 12722,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu25_DOP853_T1e-03_r05",
+      "phase": "b2_refinement",
+      "mu": 25,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 3.3270256329819924e-05,
+      "atol": 3.3270256329819926e-07,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 0.001113939028507562,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 10754,
+      "teval300_reported_nfev": 9662,
+      "teval300_actual_state_vecs": 9662,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu25_RK45_T1e-05_r01",
+      "phase": "b2_refinement",
+      "mu": 25,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 3.3584674003704454e-08,
+      "atol": 3.3584674003704455e-10,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.903706846245259e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 17642,
+      "teval300_reported_nfev": 17642,
+      "teval300_actual_state_vecs": 17642,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu25_RK45_T1e-04_r04",
+      "phase": "b2_refinement",
+      "mu": 25,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 4.072709523388468e-07,
+      "atol": 4.072709523388468e-09,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.40754667750762e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 11990,
+      "teval300_reported_nfev": 11990,
+      "teval300_actual_state_vecs": 11990,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu25_RK45_T1e-03_r04",
+      "phase": "b2_refinement",
+      "mu": 25,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1.0304959382097044e-05,
+      "atol": 1.0304959382097044e-07,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 0.0010107229278467204,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 9614,
+      "teval300_reported_nfev": 9614,
+      "teval300_actual_state_vecs": 9614,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu25_Radau_ana_T1e-05_r03",
+      "phase": "b2_refinement",
+      "mu": 25,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 2.9743614585034967e-06,
+      "atol": 2.9743614585034967e-08,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.751203329282178e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 6219,
+      "teval300_reported_nfev": 6219,
+      "teval300_actual_state_vecs": 6219,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 165,
+      "nlu": 556,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_Radau_ana_T1e-04_b2",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 2.2795070569547782e-05,
+      "atol": 2.2795070569547783e-07,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.30256136586215e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4047,
+      "teval300_reported_nfev": 4047,
+      "teval300_actual_state_vecs": 4047,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 116,
+      "nlu": 448,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_Radau_ana_T1e-03_b4",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 0.00018551571554236673,
+      "atol": 1.8551571554236674e-06,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 0.0008437691617900803,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2681,
+      "teval300_reported_nfev": 2681,
+      "teval300_actual_state_vecs": 2681,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 87,
+      "nlu": 370,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu25_Radau_fd_T1e-05_r03",
+      "phase": "b2_refinement",
+      "mu": 25,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 2.9743614585034967e-06,
+      "atol": 2.9743614585034967e-08,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.719149512007377e-06,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 6241,
+      "teval300_reported_nfev": 6241,
+      "teval300_actual_state_vecs": 6575,
+      "teval300_hidden_fd_evals": 334,
+      "njev": 166,
+      "nlu": 560,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_Radau_fd_T1e-04_b2",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 2.2795070569547782e-05,
+      "atol": 2.2795070569547783e-07,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 9.03255375994029e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4080,
+      "teval300_reported_nfev": 4080,
+      "teval300_actual_state_vecs": 4319,
+      "teval300_hidden_fd_evals": 239,
+      "njev": 119,
+      "nlu": 456,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu25_Radau_fd_T1e-03_b4",
+      "phase": "bisection",
+      "mu": 25,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 0.00018551571554236673,
+      "atol": 1.8551571554236674e-06,
+      "y0": [
+        2.0434370341659847e-13,
+        17.36813972020444
+      ],
+      "dur": 85.19157438352023,
+      "tr_err": 0.0008475908341856888,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2681,
+      "teval300_reported_nfev": 2681,
+      "teval300_actual_state_vecs": 2856,
+      "teval300_hidden_fd_evals": 175,
+      "njev": 87,
+      "nlu": 370,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_BDF_ana_T1e-04_b3",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 4.711951202502904e-09,
+      "atol": 4.711951202502904e-11,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 9.752949789282779e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 11505,
+      "teval300_reported_nfev": 11505,
+      "teval300_actual_state_vecs": 11505,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 76,
+      "nlu": 708,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_BDF_ana_T1e-03_b2",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 7.400828044922854e-08,
+      "atol": 7.400828044922854e-10,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.0010046402174161042,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 7073,
+      "teval300_reported_nfev": 7073,
+      "teval300_actual_state_vecs": 7073,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 66,
+      "nlu": 450,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_BDF_ana_T1e-02_b3",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 8.602806544914777e-07,
+      "atol": 8.602806544914778e-09,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.009826099284465902,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4535,
+      "teval300_reported_nfev": 4535,
+      "teval300_actual_state_vecs": 4535,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 64,
+      "nlu": 315,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_BDF_fd_T1e-04_b3",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 4.711951202502904e-09,
+      "atol": 4.711951202502904e-11,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 9.753456373671438e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 11505,
+      "teval300_reported_nfev": 11505,
+      "teval300_actual_state_vecs": 11734,
+      "teval300_hidden_fd_evals": 229,
+      "njev": 76,
+      "nlu": 708,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_BDF_fd_T1e-03_b2",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 7.400828044922854e-08,
+      "atol": 7.400828044922854e-10,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.0010046169301508488,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 7073,
+      "teval300_reported_nfev": 7073,
+      "teval300_actual_state_vecs": 7272,
+      "teval300_hidden_fd_evals": 199,
+      "njev": 66,
+      "nlu": 450,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_BDF_fd_T1e-02_b3",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 8.602806544914777e-07,
+      "atol": 8.602806544914778e-09,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.00982610251899839,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 4535,
+      "teval300_reported_nfev": 4535,
+      "teval300_actual_state_vecs": 4728,
+      "teval300_hidden_fd_evals": 193,
+      "njev": 64,
+      "nlu": 315,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu50_DOP853_T1e-04_r05",
+      "phase": "b2_refinement",
+      "mu": 50,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1.9944886523749493e-06,
+      "atol": 1.9944886523749493e-08,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 9.69635678773372e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 38432,
+      "teval300_reported_nfev": 32042,
+      "teval300_actual_state_vecs": 32042,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu50_DOP853_T1e-03_r08",
+      "phase": "b2_refinement",
+      "mu": 50,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 2.4291135161325544e-06,
+      "atol": 2.4291135161325543e-08,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.0011264429107826458,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 38096,
+      "teval300_reported_nfev": 31730,
+      "teval300_actual_state_vecs": 31730,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_DOP853_T1e-02_b2",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1.3160740129524926e-05,
+      "atol": 1.3160740129524926e-07,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.010822683657960085,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 36965,
+      "teval300_reported_nfev": 30722,
+      "teval300_actual_state_vecs": 30722,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu50_RK45_T1e-04_r01",
+      "phase": "b2_refinement",
+      "mu": 50,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1.0349277670798646e-07,
+      "atol": 1.0349277670798647e-09,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 9.430693113369508e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 36692,
+      "teval300_reported_nfev": 36692,
+      "teval300_actual_state_vecs": 36692,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_RK45_lad05",
+      "phase": "ladder",
+      "mu": 50,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 3e-06,
+      "atol": 3.0000000000000004e-08,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.0010715877782023432,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 33440,
+      "teval300_reported_nfev": 33440,
+      "teval300_actual_state_vecs": 33440,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu50_RK45_T1e-02_r02",
+      "phase": "b2_refinement",
+      "mu": 50,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 2.7532532255801773e-05,
+      "atol": 2.753253225580177e-07,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.010812273581702506,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 31982,
+      "teval300_reported_nfev": 31982,
+      "teval300_actual_state_vecs": 31982,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu50_Radau_ana_T1e-04_r01",
+      "phase": "b2_refinement",
+      "mu": 50,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 7.127551317990065e-06,
+      "atol": 7.127551317990066e-08,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 9.936366440300983e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 5836,
+      "teval300_reported_nfev": 5836,
+      "teval300_actual_state_vecs": 5836,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 165,
+      "nlu": 538,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_Radau_ana_T1e-03_b1",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 0.00017320508075688776,
+      "atol": 1.7320508075688776e-06,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.0010675908804870088,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3189,
+      "teval300_reported_nfev": 3189,
+      "teval300_actual_state_vecs": 3189,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 100,
+      "nlu": 412,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_Radau_ana_lad01",
+      "phase": "ladder",
+      "mu": 50,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 0.0003,
+      "atol": 2.9999999999999997e-06,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.010924659813716486,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 2866,
+      "teval300_reported_nfev": 2866,
+      "teval300_actual_state_vecs": 2866,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 94,
+      "nlu": 392,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu50_Radau_fd_T1e-04_r01",
+      "phase": "b2_refinement",
+      "mu": 50,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 7.127551317990065e-06,
+      "atol": 7.127551317990066e-08,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 9.946123307976088e-05,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 5836,
+      "teval300_reported_nfev": 5836,
+      "teval300_actual_state_vecs": 6167,
+      "teval300_hidden_fd_evals": 331,
+      "njev": 165,
+      "nlu": 538,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu50_Radau_fd_T1e-02_b1",
+      "phase": "bisection",
+      "mu": 50,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 0.00017320508075688776,
+      "atol": 1.7320508075688776e-06,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.0010629420205708923,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3189,
+      "teval300_reported_nfev": 3189,
+      "teval300_actual_state_vecs": 3390,
+      "teval300_hidden_fd_evals": 201,
+      "njev": 100,
+      "nlu": 412,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu50_Radau_fd_T1e-02_r01",
+      "phase": "b2_refinement",
+      "mu": 50,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 0.00022025759956046,
+      "atol": 2.2025759956046e-06,
+      "y0": [
+        -1.2064427148267276e-13,
+        33.91221391834286
+      ],
+      "dur": 165.01666778645983,
+      "tr_err": 0.010242240431500167,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3005,
+      "teval300_reported_nfev": 3005,
+      "teval300_actual_state_vecs": 3208,
+      "teval300_hidden_fd_evals": 203,
+      "njev": 101,
+      "nlu": 418,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_BDF_ana_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 100,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 1.1472026904398772e-08,
+      "atol": 1.1472026904398772e-10,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.0009064230018092083,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 10973,
+      "teval300_reported_nfev": 10973,
+      "teval300_actual_state_vecs": 10973,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 92,
+      "nlu": 694,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_BDF_ana_T1e-02_b2",
+      "phase": "bisection",
+      "mu": 100,
+      "solver_key": "BDF_ana",
+      "method": "BDF",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 1.3160740129524926e-07,
+      "atol": 1.3160740129524926e-09,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.009111388569495038,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 7083,
+      "teval300_reported_nfev": 7083,
+      "teval300_actual_state_vecs": 7083,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 91,
+      "nlu": 473,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_BDF_fd_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 100,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 1.1472026904398772e-08,
+      "atol": 1.1472026904398772e-10,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.000905241873817181,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 10973,
+      "teval300_reported_nfev": 10973,
+      "teval300_actual_state_vecs": 11250,
+      "teval300_hidden_fd_evals": 277,
+      "njev": 92,
+      "nlu": 694,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_BDF_fd_T1e-02_b2",
+      "phase": "bisection",
+      "mu": 100,
+      "solver_key": "BDF_fd",
+      "method": "BDF",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 1.3160740129524926e-07,
+      "atol": 1.3160740129524926e-09,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.009111568645483892,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 7083,
+      "teval300_reported_nfev": 7083,
+      "teval300_actual_state_vecs": 7357,
+      "teval300_hidden_fd_evals": 274,
+      "njev": 91,
+      "nlu": 473,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_DOP853_T1e-03_b1",
+      "phase": "bisection",
+      "mu": 100,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 5.477225575051663e-07,
+      "atol": 5.477225575051663e-09,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.0010714834932267897,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 142436,
+      "teval300_reported_nfev": 115466,
+      "teval300_actual_state_vecs": 115466,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_DOP853_lad04",
+      "phase": "ladder",
+      "mu": 100,
+      "solver_key": "DOP853",
+      "method": "DOP853",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1e-05,
+      "atol": 1.0000000000000001e-07,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.008655383274722692,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 139127,
+      "teval300_reported_nfev": 112478,
+      "teval300_actual_state_vecs": 112478,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": true,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_RK45_T1e-03_b3",
+      "phase": "bisection",
+      "mu": 100,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 2.615056628615208e-07,
+      "atol": 2.615056628615208e-09,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.000973770886656219,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 128162,
+      "teval300_reported_nfev": 128162,
+      "teval300_actual_state_vecs": 128162,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b_mu100_RK45_lad04",
+      "phase": "ladder",
+      "mu": 100,
+      "solver_key": "RK45",
+      "method": "RK45",
+      "jac_mode": "none",
+      "use_ana": false,
+      "rtol": 1e-05,
+      "atol": 1.0000000000000001e-07,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.009198575772383187,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 124442,
+      "teval300_reported_nfev": 124442,
+      "teval300_actual_state_vecs": 124442,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 0,
+      "nlu": 0,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": true,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu100_Radau_ana_T1e-03_r03",
+      "phase": "b2_refinement",
+      "mu": 100,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 1.1373984891786292e-05,
+      "atol": 1.1373984891786292e-07,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.0009451532825354186,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 6054,
+      "teval300_reported_nfev": 6054,
+      "teval300_actual_state_vecs": 6054,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 168,
+      "nlu": 566,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu100_Radau_ana_T1e-02_r02",
+      "phase": "b2_refinement",
+      "mu": 100,
+      "solver_key": "Radau_ana",
+      "method": "Radau",
+      "jac_mode": "analytical",
+      "use_ana": true,
+      "rtol": 0.0001887277339559522,
+      "atol": 1.887277339559522e-06,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.010876294939662077,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3462,
+      "teval300_reported_nfev": 3462,
+      "teval300_actual_state_vecs": 3462,
+      "teval300_hidden_fd_evals": 0,
+      "njev": 114,
+      "nlu": 466,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu100_Radau_fd_T1e-03_r03",
+      "phase": "b2_refinement",
+      "mu": 100,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 1.1373984891786292e-05,
+      "atol": 1.1373984891786292e-07,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.0009451475482493717,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 6054,
+      "teval300_reported_nfev": 6054,
+      "teval300_actual_state_vecs": 6392,
+      "teval300_hidden_fd_evals": 338,
+      "njev": 168,
+      "nlu": 566,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "primary_10pct",
+        "secondary_25pct"
+      ]
+    },
+    {
+      "cand_id": "p5b2_mu100_Radau_fd_T1e-02_r02",
+      "phase": "b2_refinement",
+      "mu": 100,
+      "solver_key": "Radau_fd",
+      "method": "Radau",
+      "jac_mode": "finite_diff",
+      "use_ana": false,
+      "rtol": 0.0001887277339559522,
+      "atol": 1.887277339559522e-06,
+      "y0": [
+        8.637795340105114e-14,
+        67.13924937213245
+      ],
+      "dur": 325.6741421847438,
+      "tr_err": 0.010876415898035239,
+      "converged_2_doublings": true,
+      "dense_reported_nfev": 3462,
+      "teval300_reported_nfev": 3462,
+      "teval300_actual_state_vecs": 3691,
+      "teval300_hidden_fd_evals": 229,
+      "njev": 114,
+      "nlu": 466,
+      "accepted_steps": 299,
+      "overlaps_phase3_training": false,
+      "cohorts": [
+        "secondary_25pct"
+      ]
+    }
+  ]
+}

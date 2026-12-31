@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [All 13 subdivisions](experiments/README.md) · [Corrections](CORRECTIONS.md)
 
-**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & INDEPENDENTLY AUDITED`** (`168` configs, `3,360` warmups + `2,520` recorded measured solves = `5,880` executions; pilot `36` configs / `252` obs separate; `166/168` tight IQR; tie-aware `13/28` fastest-in-set; crossover `[25,50]` / `[50,100]`; `μ=10` min-NFE penalty `+279%–+366%`; max hidden FD calls `817`). **Phase 4 read-only analysis** (reuses those `168` configs, `0` new solves): `50/56` FD slower (`28/32` equal-4); solver-aware `Log D/E` `27/28` in-set (`20/28` unique, `7` ties), `ΔR²_oof = +0.0001` from `njev+nlu` after solver slopes. **Experiment 4B:** **`COMPLETED & MERGED`** (PR #10). **Experiment 4A:** **`COMPLETED & MERGED`** (PR #9). **Experiment 3A:** **`COMPLETED & MERGED`** (PR #8). **Exp 5B / 3B / 6:** `PLANNED / BLOCKED`.
+**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & INDEPENDENTLY AUDITED`** (Phase 3 equal-tol `168` configs / `2,520` measured solves; Phase 4 read-only; **[Phase 5 matched-accuracy](experiments/exp5a/phase5/README.md):** `780` untimed calib cands, `72` unique timed configs [`70` new, `2` P3 overlap], `1,440` warmups + **`1,080` measured solves**, `0` high-IQR; primary `±10%` `3/6` min-NFE in-set, `21/90` inv, max penalty `+170.82%/+186.64%`; frozen `Log D` `R²=0.9980`, `12/12` in-set [`8/12` unique], `1/180` inv). Cumulative recorded timings: **`6,687`** (`5,607` + `1,080`). **Exp 4B / 4A / 3A:** `COMPLETED & MERGED`. **Exp 5B / 3B / 6:** `PLANNED / BLOCKED`.
 
 | Period | Research progression and original sources |
 |---|---|

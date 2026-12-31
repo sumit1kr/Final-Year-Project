@@ -112,6 +112,11 @@ python -B -m unittest -v tests/test_exp5a_correctness.py
 python -B experiments/stage1_exp5a_runner.py --dry-run
 python -B experiments/audit_exp5a_phase4.py
 python -B -m unittest -v tests/test_exp5a_phase4.py
+python -B experiments/audit_exp5a_phase5a.py
+python -B experiments/audit_exp5a_phase5b.py
+python -B experiments/audit_exp5a_phase5b2.py
+python -B experiments/audit_exp5a_phase5c.py
+python -B -m unittest -v tests/test_exp5a_phase5a.py tests/test_exp5a_phase5b.py tests/test_exp5a_phase5b2.py tests/test_exp5a_phase5c.py
 ```
 
 `audit_exp5a.py` uses only the Python standard library to verify Phase 1/1B strict `8/14` preservation, `DOP853` `μ=50/100` cross-checks, Phase 2 pilot (`36` configs, `252` obs, separate), Phase 3 full matrix (`168` configs, `3,360` warmups, `2,520` measured obs, `5,880` executions), CSV/JSON parity, hidden FD evals, tie-aware min-NFE rankings (`15/28` tied groups, `13/28` fastest-in-set), crossover brackets, dense `2k/10k/20k` grid convergence, and descriptive bootstrap 95% CIs on `μ=10` penalties.

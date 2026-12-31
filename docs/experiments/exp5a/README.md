@@ -64,7 +64,7 @@ A system is **stiff** when it mixes a **very slow drift** with **sudden fast jum
 2. **[Full 168-Config Results & Crossover Analysis (Phase 3)](full_results.md)** — subset tables, pilot summary, high-IQR configs, and interpretation boundaries.
 3. **[Tie-Aware Rankings, Hidden FD Calls & Grid Refinement Diagnostics](ties_and_accuracy.md)** — all `15` tied groups, optimistic (`+365.72%`) and pessimistic (`+375.14%`) penalties, and `2k/10k/20k` grid sensitivity.
 4. **[Phase 4: Hidden Work, Solver-Aware OLS & Ranking Evaluation](phase4_hidden_work.md)** — read-only reuse of the existing `168` configs (`0` new solves): `56` analytical vs FD pairs, Models `A–K`, LOMO ranking (`Log D/E`: `27/28` in-set, `20/28` unique, `7` ties), and `17` plots.
-5. **[Proposed Protocol: Dense-Grid Convergence & Matched-Accuracy Stiffness](proposed_matched_accuracy_protocol.md)** — design only, **not executed**.
+5. **[Phase 5: Matched-Accuracy Stiffness Validation & Benchmark](phase5/README.md)** — `48` validation configs, `780` untimed calibration candidates (`576` + `204`), **`72` unique timed configs (`70` new + `2` P3 overlap; `1,080` measured solves, `0` high-IQR)**, `3/6` min-NFE in-set at `±10%`, and zero-refit frozen `Log D` `12/12` in-set (`8/12` unique, `1/180` inv).
 
 ```sh
 python -B experiments/audit_exp5a.py

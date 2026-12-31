@@ -1,0 +1,111 @@
+{
+  "schema_version": "exp5a_phase5c_crossover_bootstrap_v1",
+  "method": {
+    "rng": "numpy.random.default_rng",
+    "seed": 42,
+    "resamples": 2000,
+    "paired_statistic": "median(raw_implicit[i] - raw_explicit[i]) across 15 randomized rounds",
+    "ci_method": "percentile [2.5, 97.5]",
+    "solver_selection_rule": "Conditional winner comparison: fastest observed explicit solver vs fastest observed implicit solver within each (cohort, target, mu) group; descriptive only, not selection-adjusted."
+  },
+  "comparisons": [
+    {
+      "cohort": "primary_10pct_analysis",
+      "target": 0.0001,
+      "mu": 10,
+      "implicit_winner": "Radau_ana",
+      "implicit_median_ms": 30.4247,
+      "explicit_winner": "DOP853",
+      "explicit_median_ms": 12.3281,
+      "paired_diff_median_ms": 18.1817,
+      "boot_ci95_lo_ms": 17.490000000000002,
+      "boot_ci95_hi_ms": 18.732359999999996,
+      "strictly_positive": true,
+      "strictly_negative": false
+    },
+    {
+      "cohort": "primary_10pct_analysis",
+      "target": 0.0001,
+      "mu": 25,
+      "implicit_winner": "Radau_ana",
+      "implicit_median_ms": 53.1751,
+      "explicit_winner": "DOP853",
+      "explicit_median_ms": 43.5719,
+      "paired_diff_median_ms": 9.351399999999998,
+      "boot_ci95_lo_ms": 8.653800000000004,
+      "boot_ci95_hi_ms": 10.547400000000003,
+      "strictly_positive": true,
+      "strictly_negative": false
+    },
+    {
+      "cohort": "primary_10pct_analysis",
+      "target": 0.0001,
+      "mu": 50,
+      "implicit_winner": "Radau_ana",
+      "implicit_median_ms": 74.864,
+      "explicit_winner": "DOP853",
+      "explicit_median_ms": 102.3576,
+      "paired_diff_median_ms": -26.07910000000001,
+      "boot_ci95_lo_ms": -28.2496,
+      "boot_ci95_hi_ms": -24.988199999999992,
+      "strictly_positive": false,
+      "strictly_negative": true
+    },
+    {
+      "cohort": "secondary_25pct_analysis",
+      "target": 0.001,
+      "mu": 10,
+      "implicit_winner": "Radau_ana",
+      "implicit_median_ms": 22.0165,
+      "explicit_winner": "RK45",
+      "explicit_median_ms": 10.6798,
+      "paired_diff_median_ms": 11.348399999999998,
+      "boot_ci95_lo_ms": 11.238,
+      "boot_ci95_hi_ms": 11.9149,
+      "strictly_positive": true,
+      "strictly_negative": false
+    },
+    {
+      "cohort": "secondary_25pct_analysis",
+      "target": 0.001,
+      "mu": 25,
+      "implicit_winner": "Radau_ana",
+      "implicit_median_ms": 35.8476,
+      "explicit_winner": "DOP853",
+      "explicit_median_ms": 34.1759,
+      "paired_diff_median_ms": 1.5649999999999977,
+      "boot_ci95_lo_ms": 0.6998000000000033,
+      "boot_ci95_hi_ms": 2.0638000000000005,
+      "strictly_positive": true,
+      "strictly_negative": false
+    },
+    {
+      "cohort": "secondary_25pct_analysis",
+      "target": 0.001,
+      "mu": 50,
+      "implicit_winner": "Radau_ana",
+      "implicit_median_ms": 42.4644,
+      "explicit_winner": "DOP853",
+      "explicit_median_ms": 100.0363,
+      "paired_diff_median_ms": -57.76669999999999,
+      "boot_ci95_lo_ms": -58.67640000000001,
+      "boot_ci95_hi_ms": -57.410900000000005,
+      "strictly_positive": false,
+      "strictly_negative": true
+    },
+    {
+      "cohort": "secondary_25pct_analysis",
+      "target": 0.001,
+      "mu": 100,
+      "implicit_winner": "Radau_ana",
+      "implicit_median_ms": 78.5101,
+      "explicit_winner": "DOP853",
+      "explicit_median_ms": 350.0397,
+      "paired_diff_median_ms": -272.18420000000003,
+      "boot_ci95_lo_ms": -276.55850000000004,
+      "boot_ci95_hi_ms": -269.3408,
+      "strictly_positive": false,
+      "strictly_negative": true
+    }
+  ]
+}

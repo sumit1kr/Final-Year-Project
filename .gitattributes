@@ -11,3 +11,15 @@
 /experiments/logs/exp5a/phase2b/frozen_168_protocol.json -text
 /experiments/logs/exp5a/phase3_full/frozen_168_protocol.json -text
 /experiments/logs/exp5a/phase4_frozen_estimators/frozen_phase4_estimators.json -text
+/experiments/logs/exp5a/phase5a_accuracy_validation/frozen_phase5a_protocol.json -text
+/experiments/logs/exp5a/phase5a_refinement_4x/phase5a_refinement_4x_results.json -text
+/experiments/logs/exp5a/phase5b_calibration/frozen_phase5b_protocol.json -text
+/experiments/logs/exp5a/phase5b_calibration/phase5b_calibration_results.json -text
+/experiments/logs/exp5a/phase5b2_refinement/frozen_phase5b2_protocol.json -text
+/experiments/logs/exp5a/phase5b2_refinement/phase5b2_refinement_results.json -text
+/experiments/logs/exp5a/phase5b2_refinement/candidate_manifests.json -text
+/experiments/logs/exp5a/phase5c_method_a/frozen_phase5c_exec_manifest.json -text
+/experiments/logs/exp5a/phase5c_method_a/frozen_phase5c_predictions.json -text
+/experiments/logs/exp5a/phase5c_method_a/phase5c_method_a_results.json -text
+/experiments/logs/exp5a/phase5c_method_a/accepted_steps_correction_layer.json -text
+/experiments/logs/exp5a/phase5c_method_a/crossover_bootstrap_reproduction.json -text

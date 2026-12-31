@@ -1,0 +1,54 @@
+{
+  "schema_version": "exp5a_phase5b_calib_protocol_v1",
+  "created_utc": "20261230T102235Z",
+  "study": "5A-II shifted two-cycle intervals",
+  "mu_values": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "solvers": [
+    "RK45",
+    "DOP853",
+    "Radau_ana",
+    "Radau_fd",
+    "BDF_ana",
+    "BDF_fd"
+  ],
+  "targets": [
+    0.01,
+    0.001,
+    0.0001,
+    1e-05,
+    1e-06
+  ],
+  "rtol_ladder": [
+    0.001,
+    0.0003,
+    0.0001,
+    3e-05,
+    1e-05,
+    3e-06,
+    1e-06,
+    3e-07,
+    1e-07,
+    3e-08,
+    1e-08,
+    3e-09
+  ],
+  "atol_rule": "atol = 0.01 * rtol",
+  "initial_candidate_count": 288,
+  "max_bisect_attempts": 4,
+  "primary_band": "\u00b110%",
+  "secondary_band": "\u00b125%",
+  "max_eval_cap": 500000,
+  "matching_metric": "Converged unaligned transition-resolved time-weighted relative L2 (2 consecutive doublings < 1%)",
+  "phase1_summary_sha256": "f95689bbb059e354a6dc8bf1de4f941664a11d4ee24a978faaf797f89ecf7ed8",
+  "frozen_phase4_estimators_sha256": "33dfc83869fd67098538669d4f71ae24d908f79a47165a6df929dc485d189f17",
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  }
+}

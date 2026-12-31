@@ -46,5 +46,11 @@ All scripts stay in their original locations to keep imports and historical prov
 | **Exp 5A (P4)** | `exp5a_phase4_solver_aware.py` | Analysis/Plot | `phase3_full/` JSON | Models `A–K` CSV/JSON + `8` PNGs | **Yes (read-only)** |
 | **Exp 5A (P4)** | `exp5a_phase4_ranking.py` | Analysis/Plot | `phase3_full/` + `phase4_solver_aware/` | OOF preds, `28`-grp ranking + `3` PNGs | **Yes (read-only)** |
 | **Exp 5A (P4)** | `audit_exp5a_phase4.py` | Audit | `experiments/logs/exp5a/` | Pairs, `A–E` LOMO & ranking pass/fail | **Yes (read-only)** |
+| **Exp 5A (P5A)** | `stage1_exp5a_phase5a_accuracy.py` | Validation | `phase1_summary.json` | `48` configs, `2k→128k` + TR + `7` PNGs | No (untimed runs) |
+| **Exp 5A (P5A)** | `stage1_exp5a_phase5a_refinement.py` | Refinement | `phase5a_accuracy_validation/` | Nested `1×/2×/4×/8×` TR + `2` PNGs | No (untimed runs) |
+| **Exp 5A (P5B)** | `stage1_exp5a_phase5b_calibrate.py` | Calibration | `phase1_summary.json` | `576` untimed cands + `8` PNGs | No (untimed runs) |
+| **Exp 5A (P5B2)** | `stage1_exp5a_phase5b2_refine.py` | Refinement | `phase5b_calibration/` | `204` new cands + manifests + `2` PNGs | No (untimed runs) |
+| **Exp 5A (P5C)** | `stage1_exp5a_phase5c_bench.py` | Benchmark | `phase5b2_refinement/` | `72` configs / `1,080` timed + `10` PNGs | No (timed bench) |
+| **Exp 5A (P5)** | `audit_exp5a_phase5{a,b,b2,c}.py` | Audit | `experiments/logs/exp5a/phase5*/` | Strict JSON, SHA, parity & medians | **Yes (read-only)** |
 
 **Core report generator:** [`analysis/figures.py`](../analysis/figures.py) generates the 9 main figures (`--output-dir` defaults to `runs/regenerated_figures/main`; `--only D01` refreshes only the workflow diagram).
