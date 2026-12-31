@@ -284,6 +284,8 @@ def make_plots(fig_dir: Path, before_10: list[dict[str, Any]], after_10: list[di
 def main(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Experiment 5A Phase 5B2 bounded post-calibration refinement.")
+    ap.add_argument("--p1-summary", type=Path, default=P1_SUMMARY, help="Input Phase 1 summary JSON.")
+    ap.add_argument("--orig-b-json", type=Path, default=ORIG_B_JSON, help="Input Phase 5B calibration results JSON.")
     ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
     ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
     ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
@@ -294,8 +296,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.execute or os.environ.get("CONFIRM_EXP5A_PHASE5") != "1":
         print("BLOCKED: pass --execute with CONFIRM_EXP5A_PHASE5=1 to authorize Phase 5B2 refinement.")
         return 2
-    orig_b = json.loads(ORIG_B_JSON.read_text(encoding="utf-8"))
-    p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
+    orig_b = json.loads(args.orig_b_json.read_text(encoding="utf-8"))
+    p1 = json.loads(args.p1_summary.read_text(encoding="utf-8"))
     p3 = json.loads(P3_JSON.read_text(encoding="utf-8"))
 
     # Verify frozen Phase 4 estimator hash (never refit!)
@@ -539,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
     (OUT_DIR / "phase5b2_refinement_results.json").write_bytes(s_bytes)
     (OUT_DIR / "checksums.sha256").write_text(f"{hashlib.sha256(s_bytes).hexdigest()}  phase5b2_refinement_results.json\n", encoding="utf-8", newline="\n")
 
-    figs = make_plots(FIG_DIR, before_10, after_10, after_25)
+    figs = make_plots(out_dir / "plots", before_10, after_10, after_25)
     print(f"\n[DONE] B2 new={len(b2_cands)} | total pool={len(pool_all)} | figs={len(figs)}")
     print(f"Complete 6-solver groups: BEFORE ±10%={summary['before_complete_6_10pct']}/20 -> AFTER ±10%={summary['after_complete_6_10pct']}/20 | ±25%={summary['after_complete_6_25pct']}/20 | budget={summary['after_complete_6_budget']}/20")
     print(f"Method A ±10%: {mA_10['unique_configs']} unique configs ({mA_10['p3_overlap_count']} P3 overlap, {mA_10['genuinely_new_count']} new)")

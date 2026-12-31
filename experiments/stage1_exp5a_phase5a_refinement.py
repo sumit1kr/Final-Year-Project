@@ -236,6 +236,8 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
     from datetime import datetime, timezone
     ap = argparse.ArgumentParser(description="Experiment 5A Phase 5A nested 1x/2x/4x/8x refinement.")
+    ap.add_argument("--p1-summary", type=Path, default=P1_SUMMARY, help="Input Phase 1 summary JSON.")
+    ap.add_argument("--orig-json", type=Path, default=ORIG_JSON, help="Input Phase 5A accuracy results JSON.")
     ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
     ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
     ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
@@ -251,8 +253,8 @@ def main(argv: list[str] | None = None) -> int:
     if out_dir.exists() and any(out_dir.iterdir()):
         print(f"BLOCKED: output directory is non-empty: {out_dir}")
         return 2
-    p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
-    orig = json.loads(ORIG_JSON.read_text(encoding="utf-8"))
+    p1 = json.loads(args.p1_summary.read_text(encoding="utf-8"))
+    orig = json.loads(args.orig_json.read_text(encoding="utf-8"))
     orig_by = {r["config_id"]: r for r in orig["records"]}
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -390,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
         for r in records:
             w.writerow({k: r.get(k) for k in cols})
 
-    figs = make_plots(FIG_DIR, records, bdf_mu100_diag)
+    figs = make_plots(out_dir / "plots", records, bdf_mu100_diag)
     print(f"[DONE] 48 configs | converged(2 doublings)={summary['converged_2_doublings_count']}/48 | used_8x={summary['used_8x_count']} | max_rc12={summary['max_rc_1x_to_2x_pct']:.4f}% | max_rc24={summary['max_rc_2x_to_4x_pct']:.4f}% | figs={len(figs)}")
     print("\n=== BDF mu=100 PHASE DECOMPOSITION ===")
     for k, v in bdf_mu100_diag.items():

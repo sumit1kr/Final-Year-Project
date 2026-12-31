@@ -326,6 +326,7 @@ def make_plots(fig_dir: Path, all_cands: list[dict[str, Any]], matches_10: list[
 def main(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Experiment 5A Phase 5B untimed calibration.")
+    ap.add_argument("--p1-summary", type=Path, default=P1_SUMMARY, help="Input Phase 1 summary JSON.")
     ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
     ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
     ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
@@ -341,7 +342,7 @@ def main(argv: list[str] | None = None) -> int:
     if out_dir.exists() and any(out_dir.iterdir()):
         print(f"BLOCKED: output directory is non-empty: {out_dir}")
         return 2
-    p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
+    p1 = json.loads(args.p1_summary.read_text(encoding="utf-8"))
     out_dir.mkdir(parents=True, exist_ok=True)
     OUT_DIR = out_dir
 
@@ -506,7 +507,7 @@ def main(argv: list[str] | None = None) -> int:
         for c in all_cands:
             w.writerow({k: c.get(k) for k in cols})
 
-    figs = make_plots(FIG_DIR, all_cands, matches_10, matches_25)
+    figs = make_plots(out_dir / "plots", all_cands, matches_10, matches_25)
     print(f"\n[DONE] ladder={summary['initial_ladder_count']} bisect={summary['bisection_count']} total={summary['total_candidate_count']} figs={len(figs)}")
     print(f"Complete 6-solver groups: ±10%={summary['complete_6_primary_10pct']}/20 | ±25%={summary['complete_6_secondary_25pct']}/20 | budget(err<=T)={summary['complete_6_budget_eligible']}/20")
     print(f"Non-monotonic events: {len(non_monotonic_flags)}")

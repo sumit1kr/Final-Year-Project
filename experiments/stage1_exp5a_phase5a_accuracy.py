@@ -289,6 +289,7 @@ def make_plots(fig_dir: Path, records: list[dict[str, Any]], ref_sols: dict[int,
 def main(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Experiment 5A Phase 5A untimed accuracy validation.")
+    ap.add_argument("--p1-summary", type=Path, default=P1_SUMMARY, help="Input Phase 1 summary JSON.")
     ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
     ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
     ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
@@ -304,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
     if out_base.exists() and any(out_base.iterdir()):
         print(f"BLOCKED: output directory is non-empty: {out_base}")
         return 2
-    p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
+    p1 = json.loads(args.p1_summary.read_text(encoding="utf-8"))
     out_base.mkdir(parents=True, exist_ok=True)
     OUT_BASE = out_base
 
@@ -528,7 +529,7 @@ def main(argv: list[str] | None = None) -> int:
                 "trans_converged": r["trans_converged"],
             })
 
-    figs = make_plots(FIG_DIR, records, ref_sols, cand_sols_100_primary)
+    figs = make_plots(out_base / "plots", records, ref_sols, cand_sols_100_primary)
     u_ok = sum(1 for r in records if r["unif_converged"])
     t_ok = sum(1 for r in records if r["trapz_converged"])
     tr_ok = sum(1 for r in records if r["trans_converged"])

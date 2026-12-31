@@ -70,6 +70,21 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def normalize_calibration_accepted_steps(cand: dict[str, Any]) -> tuple[int | None, int]:
+    """Preserve null accepted_steps for historical records whose accepted_steps=299 was output intervals.
+
+    Fresh calibration records include explicit 'output_intervals', allowing genuine internal
+    accepted_steps to be propagated cleanly.
+    """
+    if "output_intervals" in cand and cand["output_intervals"] is not None:
+        raw_acc = cand.get("accepted_steps")
+        return (int(raw_acc) if raw_acc is not None else None), int(cand["output_intervals"])
+    raw_acc = cand.get("accepted_steps")
+    if raw_acc == 299:
+        return None, 299
+    return (int(raw_acc) if raw_acc is not None else None), 299
+
+
 def q_lin(vals: list[float], p: float) -> float:
     s = sorted(vals)
     idx = p * (len(s) - 1)
@@ -472,6 +487,9 @@ def make_plots(fig_dir: Path, prim: dict[str, Any], sec: dict[str, Any], recs: l
 def main(argv: list[str] | None = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Experiment 5A Phase 5C Method A matched-accuracy benchmark.")
+    ap.add_argument("--p1-summary", type=Path, default=P1_SUMMARY, help="Input Phase 1 summary JSON.")
+    ap.add_argument("--orig-b-json", type=Path, default=ORIG_B_JSON, help="Input Phase 5B calibration results JSON.")
+    ap.add_argument("--b2-dir", type=Path, default=B2_DIR, help="Input Phase 5B2 refinement directory.")
     ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
     ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
     ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
@@ -491,10 +509,10 @@ def main(argv: list[str] | None = None) -> int:
     OUT_DIR = out_dir
 
     # PART 1: Pre-execution verification
-    orig_b = json.loads(ORIG_B_JSON.read_text(encoding="utf-8"))
-    b2 = json.loads((B2_DIR / "phase5b2_refinement_results.json").read_text(encoding="utf-8"))
-    manifests = json.loads((B2_DIR / "candidate_manifests.json").read_text(encoding="utf-8"))
-    p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
+    orig_b = json.loads(args.orig_b_json.read_text(encoding="utf-8"))
+    b2 = json.loads((args.b2_dir / "phase5b2_refinement_results.json").read_text(encoding="utf-8"))
+    manifests = json.loads((args.b2_dir / "candidate_manifests.json").read_text(encoding="utf-8"))
+    p1 = json.loads(args.p1_summary.read_text(encoding="utf-8"))
     frozen_est = json.loads(FROZEN_EST_JSON.read_text(encoding="utf-8"))
 
     exp_fsha = FROZEN_EST_SHA.read_text(encoding="utf-8").split()[0]
@@ -530,7 +548,8 @@ def main(argv: list[str] | None = None) -> int:
                     "teval300_actual_state_vecs": int(c["teval300_actual_state_vecs"]),
                     "teval300_hidden_fd_evals": int(c["teval300_hidden_fd_evals"]),
                     "njev": int(c["njev"]), "nlu": int(c["nlu"]),
-                    "accepted_steps": int(c["accepted_steps"]),
+                    "accepted_steps": normalize_calibration_accepted_steps(c)[0],
+                    "output_intervals": normalize_calibration_accepted_steps(c)[1],
                     "overlaps_phase3_training": bool(cfg["overlaps_phase3_training"]),
                     "cohorts": [],
                 }
@@ -692,15 +711,15 @@ def main(argv: list[str] | None = None) -> int:
 
     cols = ["cand_id", "mu", "solver_key", "jac_mode", "rtol", "atol", "tr_err",
             "teval300_reported_nfev", "teval300_actual_state_vecs", "teval300_hidden_fd_evals",
-            "njev", "nlu", "accepted_steps", "runtime_ms_median", "runtime_ms_iqr",
+            "njev", "nlu", "accepted_steps", "output_intervals", "runtime_ms_median", "runtime_ms_iqr",
             "runtime_iqr_pct", "high_variability_flag", "overlaps_phase3_training"]
     with (OUT_DIR / "phase5c_method_a_results.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for r in records:
-            w.writerow({k: r[k] for k in cols})
+            w.writerow({k: r.get(k) for k in cols})
 
-    figs = make_plots(FIG_DIR, prim_analysis, sec_analysis, records, preds_by_cid, eval_sec)
+    figs = make_plots(out_dir / "plots", prim_analysis, sec_analysis, records, preds_by_cid, eval_sec)
     print(f"\n[DONE] {n_uniq} unique configs | {n_uniq*WARMUPS} warmups | {len(exec_log)} measured | wall={wall_total_s:.1f}s | high_iqr={payload['high_iqr_count']} | figs={len(figs)}")
     print(f"PRIMARY ±10% (6 grps): TC={prim_analysis['tie_compatible_full']}/6 | min-NFE in-set={prim_analysis['fastest_in_min_nfe_set']}/6 | inv={prim_analysis['pairwise_inv']}/{prim_analysis['pairwise_total']} | maxPen={prim_analysis['max_opt_penalty_pct']:.2f}%/{prim_analysis['max_pess_penalty_pct']:.2f}%")
     print(f"SECONDARY ±25% (12 grps): TC={sec_analysis['tie_compatible_full']}/12 | min-NFE in-set={sec_analysis['fastest_in_min_nfe_set']}/12 | inv={sec_analysis['pairwise_inv']}/{sec_analysis['pairwise_total']} | maxPen={sec_analysis['max_opt_penalty_pct']:.2f}%/{sec_analysis['max_pess_penalty_pct']:.2f}%")
