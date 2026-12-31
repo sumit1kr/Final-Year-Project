@@ -178,7 +178,8 @@ def evaluate_candidate(
         "dense_minus_teval_nfev": (dense_nfe - teval_nfe) if teval_nfe is not None else None,
         "njev": int(getattr(sol_t if teval_ok and sol_t is not None else sol, "njev", 0) or 0),
         "nlu": int(getattr(sol_t if teval_ok and sol_t is not None else sol, "nlu", 0) or 0),
-        "accepted_steps": int(len((sol_t if teval_ok and sol_t is not None else sol).t) - 1) if teval_ok else int(len(sol.t) - 1),
+        "accepted_steps": int(len(sol.t) - 1),
+        "output_intervals": int(len(t_ev_300) - 1),
     }
 
 
@@ -322,10 +323,27 @@ def make_plots(fig_dir: Path, all_cands: list[dict[str, Any]], matches_10: list[
     return created
 
 
-def main() -> int:
-    p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Experiment 5A Phase 5B untimed calibration.")
+    ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
+    ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
+    ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
+    args = ap.parse_args(argv)
+    if args.dry_run:
+        print(json.dumps({"dry_run": True, "initial_ladder": len(MU_VALUES) * len(SOLVERS) * len(RTOL_LADDER), "max_bisect": MAX_BISECT_ATTEMPTS}, indent=2))
+        return 0
+    if not args.execute or os.environ.get("CONFIRM_EXP5A_PHASE5") != "1":
+        print("BLOCKED: pass --execute with CONFIRM_EXP5A_PHASE5=1 to authorize Phase 5B calibration.")
+        return 2
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out_dir = (args.output_dir or (ROOT / "runs" / "exp5a_phase5b_calib" / ts)).resolve()
+    if out_dir.exists() and any(out_dir.iterdir()):
+        print(f"BLOCKED: output directory is non-empty: {out_dir}")
+        return 2
+    p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    OUT_DIR = out_dir
 
     # Freeze protocol BEFORE running any integration
     proto = {

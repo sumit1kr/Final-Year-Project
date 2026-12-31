@@ -21,7 +21,7 @@ All `10` frozen Phase 4 estimators ([`frozen_phase4_estimators.json`](../../../.
 | **`log_D_nfe_x_fam`** | **`0.9980`** | `2.63` | `4.21` | **`2.85%`** | **`2.59%`** | **`8.0%`** | **`8/12`** | **`12/12`** | **`11/12`** | **`1`** | **`1.24%`** | `8.27%` | **`0.9979 / 2.86%`** |
 | **`log_E_nfe_x_fam_plus_njev_nlu`** | **`0.9981`** | **`2.41`** | **`4.09`** | **`2.66%`** | **`2.42%`** | **`7.7%`** | **`8/12`** | **`12/12`** | **`11/12`** | **`1`** | **`1.24%`** | `8.27%` | **`0.9981 / 2.67%`** |
 
-*(Exact `MAE`/`RMSE` per estimator are stored in [`phase5c_method_a_results.json`](../../../../experiments/logs/exp5a/phase5c_method_a/phase5c_method_a_results.json). Primary `36` genuinely new configs show identical ranking: `log_D/E` hit `4/6` unique, `6/6` in-set, `6/6` TC, `0/90` inversions.)*
+*(Exact `MAE`/`RMSE` per estimator are stored in [`phase5c_method_a_results.json`](../../../../experiments/logs/exp5a/phase5c_method_a/phase5c_method_a_results.json). Primary `±10%` (`6` groups, `36` genuinely new configs): **Min-NFE** = `1/6` unique correct, `3/6` fastest-in-set, `2/6` TC, `21/90` inversions; **`Log D` & `Log E`** = **`4/6` unique correct, `6/6` fastest-in-set, `6/6` TC, `0/90` inversions**. Post-solve accounting only — not pre-execution prediction or external Neural ODE generalization.)*
 
 ## `2` Overlapping Phase 3 Configs (`p5b_mu100_DOP853_lad04`, `p5b_mu100_RK45_lad04`)
 

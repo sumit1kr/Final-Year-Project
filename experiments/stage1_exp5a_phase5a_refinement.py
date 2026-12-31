@@ -232,12 +232,31 @@ def make_plots(fig_dir: Path, records: list[dict[str, Any]], bdf_diag: dict[str,
     return created
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    from datetime import datetime, timezone
+    ap = argparse.ArgumentParser(description="Experiment 5A Phase 5A nested 1x/2x/4x/8x refinement.")
+    ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
+    ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
+    ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
+    args = ap.parse_args(argv)
+    if args.dry_run:
+        print(json.dumps({"dry_run": True, "configs": len(MU_VALUES) * len(TOL_TIERS) * len(SOLVERS), "mults": [1, 2, 4, 8]}, indent=2))
+        return 0
+    if not args.execute or os.environ.get("CONFIRM_EXP5A_PHASE5") != "1":
+        print("BLOCKED: pass --execute with CONFIRM_EXP5A_PHASE5=1 to authorize Phase 5A refinement.")
+        return 2
+    run_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out_dir = (args.output_dir or (ROOT / "runs" / "exp5a_phase5a_refinement" / run_ts)).resolve()
+    if out_dir.exists() and any(out_dir.iterdir()):
+        print(f"BLOCKED: output directory is non-empty: {out_dir}")
+        return 2
     p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
     orig = json.loads(ORIG_JSON.read_text(encoding="utf-8"))
     orig_by = {r["config_id"]: r for r in orig["records"]}
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    OUT_DIR = out_dir
     records: list[dict[str, Any]] = []
     bdf_mu100_diag: dict[str, Any] = {}
 

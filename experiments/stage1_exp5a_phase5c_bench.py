@@ -469,9 +469,26 @@ def make_plots(fig_dir: Path, prim: dict[str, Any], sec: dict[str, Any], recs: l
     return created
 
 
-def main() -> int:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Experiment 5A Phase 5C Method A matched-accuracy benchmark.")
+    ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
+    ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
+    ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
+    args = ap.parse_args(argv)
+    if args.dry_run:
+        print(json.dumps({"dry_run": True, "warmups_per_config": WARMUPS, "measured_per_config": MEASURED, "watchdog_s": WATCHDOG_S}, indent=2))
+        return 0
+    if not args.execute or os.environ.get("CONFIRM_EXP5A_PHASE5") != "1":
+        print("BLOCKED: pass --execute with CONFIRM_EXP5A_PHASE5=1 to authorize Phase 5C benchmark.")
+        return 2
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out_dir = (args.output_dir or (ROOT / "runs" / "exp5a_phase5c" / ts)).resolve()
+    if out_dir.exists() and any(out_dir.iterdir()):
+        print(f"BLOCKED: output directory is non-empty: {out_dir}")
+        return 2
+    out_dir.mkdir(parents=True, exist_ok=True)
+    OUT_DIR = out_dir
 
     # PART 1: Pre-execution verification
     orig_b = json.loads(ORIG_B_JSON.read_text(encoding="utf-8"))

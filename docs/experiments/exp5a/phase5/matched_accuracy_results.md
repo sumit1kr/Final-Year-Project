@@ -34,6 +34,6 @@
 | Secondary `±25%`, `T=1e-3` | `50` | `100.04` | `42.46` | `−57.77 [−58.68, −57.41]` | implicit |
 | Secondary `±25%`, `T=1e-3` | `100` | `350.04` | `78.51` | `−272.18 [−276.56, −269.34]` | implicit |
 
-Both controlled targets bracket the crossover inside **`[25, 50]`** (not claimed as a universal exact point).
+Both controlled targets bracket the crossover inside **`[25, 50]`** (not claimed as a universal exact point). *Bootstrap method (`crossover_bootstrap_reproduction.json`):* `numpy.random.default_rng(42)`, `B = 2,000` resamples, paired median `(implicit[i] − explicit[i])` across 15 rounds, percentile `[2.5, 97.5]`. Conditional winner comparisons are descriptive (not selection-adjusted).
 
 ![Controlled stiffness crossover](../../../figures/exp5a_phase5c_method_a/03_controlled_stiffness_crossover.png)

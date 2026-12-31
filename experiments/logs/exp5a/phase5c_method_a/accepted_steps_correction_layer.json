@@ -1,0 +1,40 @@
+{
+  "schema_version": "exp5a_phase5_accepted_steps_correction_v1",
+  "issue": "Phase 5B, 5B2, and 5C computed accepted_steps as len(sol_t.t) - 1 where sol_t used t_eval=300, yielding 299 output intervals instead of genuine internal solver steps.",
+  "historical_files_preserved_byte_exact": true,
+  "unaffected_outputs": [
+    "Models A-E frozen estimators and predictions",
+    "Measured wall-clock runtimes (ms), medians, IQRs, and variability flags",
+    "Reported NFE (t_eval=300 and dense_output=True), actual state vectors, hidden FD evals, njev, nlu",
+    "Transition-resolved accuracy metrics and calibration candidate selection",
+    "All tie-aware rankings, pairwise inversions, crossover brackets, and selection penalties"
+  ],
+  "dense_vs_teval_identical_steps_note": "In Phase 5B2, dense_vs_teval_identical_steps compared sol_t.t (t_eval=300) against sol.t (solver internal mesh), yielding 0/204 True. Output-state parity is instead captured by dense_vs_teval_max_abs_diff (0.0 across all 204 B2 and 72 P5C configs).",
+  "cohorts": {
+    "phase5b_calibration": {
+      "source": "experiments/logs/exp5a/phase5b_calibration/phase5b_calibration_results.json",
+      "total_records": 576,
+      "recorded_as_299": 576,
+      "corrected_output_intervals": 299,
+      "corrected_accepted_steps": null,
+      "reason_null": "Genuine internal step count len(sol.t)-1 was not saved separately in historical output."
+    },
+    "phase5b2_refinement": {
+      "source": "experiments/logs/exp5a/phase5b2_refinement/phase5b2_refinement_results.json",
+      "total_records": 204,
+      "recorded_as_299": 204,
+      "corrected_output_intervals": 299,
+      "corrected_accepted_steps": null,
+      "identical_steps_true_count": 0,
+      "reason_null": "Genuine internal step count len(sol.t)-1 was not saved separately in historical output."
+    },
+    "phase5c_method_a": {
+      "source": "experiments/logs/exp5a/phase5c_method_a/phase5c_method_a_results.json",
+      "total_records": 72,
+      "recorded_as_299": 72,
+      "corrected_output_intervals": 299,
+      "corrected_accepted_steps": null,
+      "reason_null": "Genuine internal step count len(sol.t)-1 was not saved separately in historical output."
+    }
+  }
+}

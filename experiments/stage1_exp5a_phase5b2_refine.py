@@ -146,7 +146,7 @@ def evaluate_b2_candidate(
     sol_t = solve_ivp(wrap_t, (0.0, dur), y0, **kw_t)
     teval_ok = bool(sol_t.success)
     max_traj_diff = float(np.max(np.abs(sol_t.y - sol.sol(t_ev_300)))) if teval_ok else None
-    same_steps = bool(len(sol_t.t) == len(sol.t) and np.allclose(sol_t.t, sol.t, rtol=1e-12, atol=1e-12)) if teval_ok else False
+    same_output_states = bool(max_traj_diff is not None and max_traj_diff == 0.0)
 
     dense_nfe = int(sol.nfev)
     dense_act = int(wrap.state_vectors_evaluated)
@@ -172,10 +172,11 @@ def evaluate_b2_candidate(
         "teval300_hidden_fd_evals": (teval_act - teval_nfe) if (teval_act is not None and teval_nfe is not None) else None,
         "dense_minus_teval_nfev": (dense_nfe - teval_nfe) if teval_nfe is not None else None,
         "dense_vs_teval_max_abs_diff": max_traj_diff,
-        "dense_vs_teval_identical_steps": same_steps,
+        "dense_vs_teval_exact_output_match": same_output_states,
         "njev": int(getattr(sol_t if teval_ok else sol, "njev", 0) or 0),
         "nlu": int(getattr(sol_t if teval_ok else sol, "nlu", 0) or 0),
-        "accepted_steps": int(len((sol_t if teval_ok else sol).t) - 1),
+        "accepted_steps": int(len(sol.t) - 1),
+        "output_intervals": int(len(t_ev_300) - 1),
     }
 
 
@@ -280,7 +281,19 @@ def make_plots(fig_dir: Path, before_10: list[dict[str, Any]], after_10: list[di
     return created
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="Experiment 5A Phase 5B2 bounded post-calibration refinement.")
+    ap.add_argument("--output-dir", type=Path, default=None, help="Isolated output directory (defaults to timestamped runs/ dir).")
+    ap.add_argument("--dry-run", action="store_true", help="Report planned scope without writing files or running solves.")
+    ap.add_argument("--execute", action="store_true", help="Authorize execution (also requires CONFIRM_EXP5A_PHASE5=1).")
+    args = ap.parse_args(argv)
+    if args.dry_run:
+        print(json.dumps({"dry_run": True, "max_new_per_slot": MAX_NEW_PER_SLOT, "global_budget": GLOBAL_NEW_BUDGET}, indent=2))
+        return 0
+    if not args.execute or os.environ.get("CONFIRM_EXP5A_PHASE5") != "1":
+        print("BLOCKED: pass --execute with CONFIRM_EXP5A_PHASE5=1 to authorize Phase 5B2 refinement.")
+        return 2
     orig_b = json.loads(ORIG_B_JSON.read_text(encoding="utf-8"))
     p1 = json.loads(P1_SUMMARY.read_text(encoding="utf-8"))
     p3 = json.loads(P3_JSON.read_text(encoding="utf-8"))
@@ -290,7 +303,13 @@ def main() -> int:
     act_fsha = sha256_file(FROZEN_EST_JSON)
     assert act_fsha == exp_fsha, f"Frozen estimator SHA mismatch: {act_fsha} != {exp_fsha}"
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out_dir = (args.output_dir or (ROOT / "runs" / "exp5a_phase5b2" / ts)).resolve()
+    if out_dir.exists() and any(out_dir.iterdir()):
+        print(f"BLOCKED: output directory is non-empty: {out_dir}")
+        return 2
+    out_dir.mkdir(parents=True, exist_ok=True)
+    OUT_DIR = out_dir
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
     proto = {
