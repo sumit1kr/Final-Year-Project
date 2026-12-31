@@ -106,12 +106,18 @@ class TestExp5APhase5C(unittest.TestCase):
                 audit_phase5c(p5c_dir=dst, verify_sidecars=False)
 
     def test_mutation_rejects_csv_discrepancy(self):
+        import csv
         with tempfile.TemporaryDirectory() as tmp:
             dst = self._copy_p5c(tmp)
             cp = dst / "phase5c_method_a_results.csv"
-            lines = cp.read_text(encoding="utf-8").splitlines()
-            lines[1] = lines[1].replace("RK45", "DOP853", 1) if "RK45" in lines[1] else lines[1].replace("DOP853", "RK45", 1)
-            cp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            with cp.open("r", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+                fields = list(rows[0].keys())
+            rows[0]["teval300_reported_nfev"] = str(int(rows[0]["teval300_reported_nfev"]) + 1)
+            with cp.open("w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=fields)
+                w.writeheader()
+                w.writerows(rows)
             with self.assertRaises(AssertionError):
                 audit_phase5c(p5c_dir=dst, verify_sidecars=False)
 
