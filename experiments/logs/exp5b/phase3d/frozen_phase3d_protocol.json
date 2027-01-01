@@ -1,0 +1,33 @@
+{
+  "schema_version": "exp5b_phase3d_frozen_protocol_v1",
+  "experiment": "Experiment 5B Phase 3D — Untimed Transition-Resolved Numerical Accuracy Validation",
+  "branch": "exp5b/learned-stiffness",
+  "created_utc": "2027-01-01T06:21:00Z",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "source_benchmark": "runs/exp5b_phase3b_full/20270101T050951Z_full_144cfg",
+  "configurations": 144,
+  "analytical_configs": 72,
+  "e3_configs": 72,
+  "reference_solver": {
+    "analytical": "Radau(jac=analytical, rtol=1e-12, atol=1e-14)",
+    "E3": "Radau(jac=exact_AD, rtol=1e-11, atol=1e-13)",
+    "self_conv_check": "Compare E3 reference against tighter tolerance or analytical cross-check."
+  },
+  "quadrature": {
+    "method": "Composite transition-resolved quadrature refining around BOTH reference and candidate rapid transitions.",
+    "levels": [1, 2, 4, 8, 16],
+    "convergence_rule": "Relative change < 1% across at least two consecutive doublings (1x->2x->4x or 2x->4x->8x or 4x->8x->16x).",
+    "near_zero_floor": 1e-12
+  },
+  "accuracy_thresholds": [1e-2, 1e-3, 1e-4],
+  "bootstrap": {
+    "resamples": 20000,
+    "seed_policy": "Deterministic per-pair seed derived from SHA-256 of pair config_id."
+  },
+  "prohibitions": [
+    "No new timed benchmarks.",
+    "No neural network training or checkpoint modification.",
+    "No Phase 4 estimator refitting.",
+    "No commits, pushes, or merges."
+  ]
+}

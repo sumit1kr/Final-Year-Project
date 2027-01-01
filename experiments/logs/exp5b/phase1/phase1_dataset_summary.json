@@ -1,0 +1,308 @@
+{
+  "schema_version": "exp5b_phase1_datasets_v1",
+  "created_utc": "20261231T051539Z",
+  "seed": 42,
+  "pilot_mus": [
+    1,
+    10,
+    50,
+    100
+  ],
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "by_mu": {
+    "1": {
+      "mu": 1,
+      "dataset_file": "vdp_mu1_dataset.npz",
+      "dataset_sha256": "32b5afc67fa8b35a0918bb38bca98746cb8fc546ea623e0912f38c6e67f7f7c1",
+      "two_cycle_duration": 13.326573713900192,
+      "period_est": 6.663286856950096,
+      "ref_validation": {
+        "radau_nfev": 122988,
+        "dop853_nfev": 4091,
+        "trapz_rel_l2": 4.007848051868044e-13,
+        "status": "VALIDATED"
+      },
+      "counts": {
+        "train": 2000,
+        "val": 300,
+        "test": 300,
+        "slow": 600,
+        "trans_pos": 300,
+        "trans_neg": 300,
+        "transient": 400,
+        "off_traj": 400
+      },
+      "independent_trajectories": {
+        "train_cycle": 1,
+        "train_transient": 2,
+        "val_cycle": 1,
+        "test_cycle": 1
+      },
+      "x_norm_train_only": {
+        "mean": [
+          0.1595254273869416,
+          -0.004428715810608961
+        ],
+        "std": [
+          1.4590069072958078,
+          1.3261583502633334
+        ]
+      },
+      "y_norm_train_only": {
+        "mean": [
+          -0.004428715810608961,
+          -0.19551433733701648
+        ],
+        "std": [
+          1.3261583502633334,
+          2.110253268462427
+        ]
+      },
+      "norm_roundtrip_max_err": {
+        "x": 4.440892098500626e-16,
+        "y": 8.881784197001252e-16
+      },
+      "leakage_and_duplicates": {
+        "train_exact_dup_pairs": 0,
+        "train_min_nn_dist": 2.6041201640765085e-08,
+        "train_val_min_dist": 2.6981724219246494e-05,
+        "train_test_min_dist": 5.2792533038232245e-05,
+        "val_test_min_dist": 1.2478341665313585e-05,
+        "exact_leakage_detected": false
+      },
+      "spectral_diagnostics": {
+        "rho_min": 0.4883877546011485,
+        "rho_median": 2.0663724125272536,
+        "rho_max": 2.9690636576728586,
+        "real_part_min": -2.9690636576728586,
+        "real_part_max": 1.2989975241070082,
+        "eig_mag_ratio_max": 561.788134136509
+      }
+    },
+    "10": {
+      "mu": 10,
+      "dataset_file": "vdp_mu10_dataset.npz",
+      "dataset_sha256": "9d69735f0ec7541b2a59c19c204b67ff42fff5acd3e5db5508cb2d451566fe6f",
+      "two_cycle_duration": 38.156739133878595,
+      "period_est": 19.078369566939298,
+      "ref_validation": {
+        "radau_nfev": 305717,
+        "dop853_nfev": 31043,
+        "trapz_rel_l2": 6.3568328950056355e-12,
+        "status": "VALIDATED"
+      },
+      "counts": {
+        "train": 2000,
+        "val": 300,
+        "test": 300,
+        "slow": 600,
+        "trans_pos": 300,
+        "trans_neg": 300,
+        "transient": 400,
+        "off_traj": 400
+      },
+      "independent_trajectories": {
+        "train_cycle": 1,
+        "train_transient": 2,
+        "val_cycle": 1,
+        "test_cycle": 1
+      },
+      "x_norm_train_only": {
+        "mean": [
+          0.215057021704877,
+          0.026462728302392276
+        ],
+        "std": [
+          1.515252862017895,
+          4.229850662192504
+        ]
+      },
+      "y_norm_train_only": {
+        "mean": [
+          0.026462728302392276,
+          -0.5063589566110164
+        ],
+        "std": [
+          4.229850662192504,
+          42.84344889940937
+        ]
+      },
+      "norm_roundtrip_max_err": {
+        "x": 1.7763568394002505e-15,
+        "y": 2.842170943040401e-14
+      },
+      "leakage_and_duplicates": {
+        "train_exact_dup_pairs": 1,
+        "train_min_nn_dist": 4.01388304811934e-12,
+        "train_val_min_dist": 4.462368498705664e-05,
+        "train_test_min_dist": 5.236353907380093e-06,
+        "val_test_min_dist": 3.420504871080964e-06,
+        "exact_leakage_detected": false
+      },
+      "spectral_diagnostics": {
+        "rho_min": 3.025164690632789,
+        "rho_median": 17.786838148521113,
+        "rho_max": 30.566992479093283,
+        "real_part_min": -30.566992479093283,
+        "real_part_max": 11.503497764738889,
+        "eig_mag_ratio_max": 2084.423089922269
+      }
+    },
+    "50": {
+      "mu": 50,
+      "dataset_file": "vdp_mu50_dataset.npz",
+      "dataset_sha256": "d0c810d240fb8cbeed860af2b4d99fc43dab9059ff06fd2ef9b8e1ad7bc3d267",
+      "two_cycle_duration": 165.01666778645983,
+      "period_est": 82.50833389322992,
+      "ref_validation": {
+        "radau_nfev": 417914,
+        "dop853_nfev": 236465,
+        "trapz_rel_l2": 6.516833861953825e-11,
+        "status": "VALIDATED"
+      },
+      "counts": {
+        "train": 2000,
+        "val": 300,
+        "test": 300,
+        "slow": 600,
+        "trans_pos": 300,
+        "trans_neg": 300,
+        "transient": 400,
+        "off_traj": 400
+      },
+      "independent_trajectories": {
+        "train_cycle": 1,
+        "train_transient": 2,
+        "val_cycle": 1,
+        "test_cycle": 1
+      },
+      "x_norm_train_only": {
+        "mean": [
+          0.26984059358032086,
+          0.23346205909920784
+        ],
+        "std": [
+          1.5189774457577412,
+          20.853858541304977
+        ]
+      },
+      "y_norm_train_only": {
+        "mean": [
+          0.23346205909920784,
+          -16.627135218029164
+        ],
+        "std": [
+          20.853858541304977,
+          1062.9481535465263
+        ]
+      },
+      "norm_roundtrip_max_err": {
+        "x": 7.105427357601002e-15,
+        "y": 9.094947017729282e-13
+      },
+      "leakage_and_duplicates": {
+        "train_exact_dup_pairs": 0,
+        "train_min_nn_dist": 5.574930112355878e-09,
+        "train_val_min_dist": 3.71938824032299e-06,
+        "train_test_min_dist": 1.4755602282717597e-05,
+        "val_test_min_dist": 1.1737645587540061e-07,
+        "exact_leakage_detected": false
+      },
+      "spectral_diagnostics": {
+        "rho_min": 5.791337148395901,
+        "rho_median": 92.15329393864326,
+        "rho_max": 150.4125179132033,
+        "real_part_min": -150.4125179132033,
+        "real_part_max": 49.97999199360178,
+        "eig_mag_ratio_max": 13590.636918892138
+      }
+    },
+    "100": {
+      "mu": 100,
+      "dataset_file": "vdp_mu100_dataset.npz",
+      "dataset_sha256": "379a8e4774bf002ee15e7a5a1d7d6ea24bc843cec26658e1659b739198aa9e8e",
+      "two_cycle_duration": 325.6741421847438,
+      "period_est": 162.8370710923719,
+      "ref_validation": {
+        "radau_nfev": 460110,
+        "dop853_nfev": 544385,
+        "trapz_rel_l2": 3.8639515938112717e-10,
+        "status": "VALIDATED"
+      },
+      "counts": {
+        "train": 2000,
+        "val": 300,
+        "test": 300,
+        "slow": 600,
+        "trans_pos": 300,
+        "trans_neg": 300,
+        "transient": 400,
+        "off_traj": 400
+      },
+      "independent_trajectories": {
+        "train_cycle": 1,
+        "train_transient": 2,
+        "val_cycle": 1,
+        "test_cycle": 1
+      },
+      "x_norm_train_only": {
+        "mean": [
+          0.26758598977352493,
+          -1.3579421880875198
+        ],
+        "std": [
+          1.524230575690446,
+          41.12316618351756
+        ]
+      },
+      "y_norm_train_only": {
+        "mean": [
+          -1.3579421880875198,
+          -18.942810151792248
+        ],
+        "std": [
+          41.12316618351756,
+          4018.437642989283
+        ]
+      },
+      "norm_roundtrip_max_err": {
+        "x": 1.4210854715202004e-14,
+        "y": 9.094947017729282e-13
+      },
+      "leakage_and_duplicates": {
+        "train_exact_dup_pairs": 0,
+        "train_min_nn_dist": 3.3303167794870085e-08,
+        "train_val_min_dist": 6.573881148598071e-06,
+        "train_test_min_dist": 5.685370849355083e-06,
+        "val_test_min_dist": 2.494790906286648e-07,
+        "exact_leakage_detected": false
+      },
+      "spectral_diagnostics": {
+        "rho_min": 6.809316304349304,
+        "rho_median": 184.77011932682814,
+        "rho_max": 299.8023484714495,
+        "real_part_min": -299.8023484714495,
+        "real_part_max": 99.98999899978836,
+        "eig_mag_ratio_max": 53915.85072192539
+      }
+    }
+  },
+  "plots_generated": [
+    "01_full_analytical_trajectories.png",
+    "02_phase_portraits_sampled.png",
+    "03_slow_vs_transition_sampling.png",
+    "04_zoomed_transitions_mu100.png",
+    "05_historical_vs_new_coverage.png",
+    "06_train_val_test_separation.png",
+    "07_off_trajectory_distribution.png",
+    "08_state_derivative_distributions.png",
+    "09_before_after_normalization.png",
+    "10_jacobian_spectral_diagnostics.png",
+    "11_sampling_coverage_nn_distances.png",
+    "12_reference_convergence.png"
+  ]
+}

@@ -23,3 +23,4 @@
 /experiments/logs/exp5a/phase5c_method_a/phase5c_method_a_results.json -text
 /experiments/logs/exp5a/phase5c_method_a/accepted_steps_correction_layer.json -text
 /experiments/logs/exp5a/phase5c_method_a/crossover_bootstrap_reproduction.json -text
+/experiments/logs/exp5b/** -text

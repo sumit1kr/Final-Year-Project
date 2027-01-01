@@ -1,0 +1,49 @@
+{
+  "schema_version": "exp5b_phase2d_frozen_protocol_v1",
+  "experiment": "Experiment 5B Phase 2D — Frozen-Checkpoint Structural Failure Isolation",
+  "branch": "exp5b/learned-stiffness",
+  "created_utc": "2026-12-31T07:26:00Z",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "variants": {
+    "V0": "Analytical reference: [v, mu*(1-x^2)*v - x]",
+    "V1": "Original frozen neural model: [NN_1(x,v), NN_2(x,v)]",
+    "V2": "Exact kinematic identity hybrid: [v, NN_2(x,v)]",
+    "V3": "Exact analytical acceleration hybrid: [NN_1(x,v), mu*(1-x^2)*v - x]"
+  },
+  "primary_models": {
+    "arm": "A",
+    "mus": [1, 10, 50, 100],
+    "source_dir": "runs/exp5b_phase2_train/20261231T063736Z_pilot_4model"
+  },
+  "secondary_robustness_models": {
+    "arm": "B",
+    "mus": [50, 100],
+    "source_dir": "runs/exp5b_phase2c_ablation/20261231T070634Z_abc_5model"
+  },
+  "horizons": ["short", "fixed_30", "two_cycle", "held_out_val"],
+  "exploratory_val_y0": [2.15, -0.10],
+  "sealed_confirmatory_ics_untouched": [[2.25, -0.15], [-2.20, 0.15]],
+  "solver": {
+    "method": "Radau",
+    "cross_check_method": "BDF",
+    "rtol": 1e-9,
+    "atol": 1e-11,
+    "max_rhs_evals": 300000,
+    "precision": "float64",
+    "jacobian": "exact_physical_coordinate_AD"
+  },
+  "equilibrium_search": {
+    "domain_x": [-3.0, 3.0],
+    "domain_v": [-1.0, 1.0],
+    "multistart_grid": "13 x 7 deterministic grid + origin + known stalled states",
+    "v2_1d_root_scan_x": "[-3.0, 3.0] with 241 sample points evaluating NN_2(x, 0) = 0",
+    "dedup_tol": 1e-3,
+    "residual_tol": 1e-6
+  },
+  "prohibitions": [
+    "No neural network training or optimizer updates.",
+    "No Arm D or W128 training.",
+    "No runtime benchmarks or full 21-model study.",
+    "No commits, pushes, or merges."
+  ]
+}

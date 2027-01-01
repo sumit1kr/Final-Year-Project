@@ -1,0 +1,47 @@
+{
+  "schema_version": "exp5b_phase2g_frozen_protocol_v1",
+  "experiment": "Experiment 5B Phase 2G — Position-Dependent Neural Damping (E3) & E2 Folded Equivalence",
+  "branch": "exp5b/learned-stiffness",
+  "created_utc": "2026-12-31T10:25:00Z",
+  "status": "FROZEN_BEFORE_TRAINING",
+  "mus": [10, 50, 100],
+  "total_new_models": 3,
+  "e2_folded": "Zero-training mathematically equivalent 1-input network obtained by folding v_norm_zero = (0 - mean_v)/std_v into first-layer bias: b_folded = b + W_v * v_norm_zero.",
+  "e3_architecture": {
+    "equations": "dx/dt = v; dv/dt = -x + v * (c_scale * g_theta(x_norm))",
+    "input_dim": 1,
+    "hidden_layers": 2,
+    "hidden_width": 64,
+    "activation": "softplus",
+    "output_dim": 1,
+    "expected_trainable_params": 4353,
+    "seed": 42,
+    "c_scale_policy": "c_scale = std(train_a) / std(train_v) strictly from training labels (no analytical mu)."
+  },
+  "training": {
+    "dataset": "runs/exp5b_phase1_data/pilot_v3",
+    "batch_size": 256,
+    "optimizer": "AdamW(lr=1e-3, weight_decay=0.0, betas=(0.9,0.999), eps=1e-8)",
+    "scheduler": "ReduceLROnPlateau(mode='min', factor=0.5, patience=50, threshold=1e-4, threshold_mode='rel', min_lr=1e-6)",
+    "max_epochs": 2000,
+    "early_stopping_patience": 200,
+    "loss": "MSE((a_pred - a_true) / a_std_train)",
+    "checkpoint_selection": "Strict validation acceleration MSE (min_delta=0.0).",
+    "precision_train": "float32",
+    "precision_eval": "float64",
+    "device": "cpu_single_thread",
+    "watchdog_timeout_sec": 300.0
+  },
+  "acceptance_criteria": {
+    "accel_r2_min": 0.99,
+    "two_cycle_unaligned_rel_l2_max": 0.05,
+    "period_err_pct_max": 2.0,
+    "peak_vel_err_pct_max": 5.0
+  },
+  "sealed_confirmatory_ics_untouched": [[2.25, -0.15], [-2.20, 0.15]],
+  "prohibitions": [
+    "No W128 models, no hyperparameter sweeps, no full multi-seed study.",
+    "No computational runtime benchmarks, no Exp 6, no commits/pushes/merges.",
+    "No symmetry constraints added during E3 training."
+  ]
+}

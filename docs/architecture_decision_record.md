@@ -53,7 +53,7 @@ The repository contains extensive, completed Phase 2 experimental artifacts that
    * File size: 20,693 bytes; tensor shapes: `net.0.weight` is `[64, 2]`, `net.2.weight` is `[64, 64]`, `net.4.weight` is `[2, 64]`; total parameter count: 4,482.
    * Multi-tier validation record (`experiments/logs/surrogate_validation_report.json` lines 368–400): Tier 1 derivative $R^2 = 0.9995$, Tier 2 trajectory $\text{NRMSE} = 0.00196$, Tier 4 stability: `CONVERGED` (1.694s), status: `all_tiers_passed: true`.
 3. **Van der Pol Model Ladder (`models/checkpoints/vdp_mu{1,5,10,25,50,100}_h64.pt`):**
-   * All 6 checkpoints have identical tensor structure ($D=2$, 4,482 parameters) and passed Phase 2 validation under Softplus.
+   * All 6 existing W64 checkpoints share identical tensor structure ($D=2$, 4,482 parameters, Softplus). **Historical Phase 2 admission correction:** only **`μ=1` and `μ=50`** passed all four validation tiers (`μ=5, 10, 25, 100` failed; `μ=2` W64 is missing — only `h8/h32/h128/h256` exist). See [`docs/experiments/exp5b/README.md`](experiments/exp5b/README.md) for the full audit.
 4. **Empirical Activation Incompatibility:**
    * Numerical evaluation confirms that loading existing checkpoint weights into an `MLPVectorField` with Softplus replicates reported validation metrics down to floating-point precision ($0.0414$ for LV, $0.00196$ for FHN).
    * In contrast, loading the identical checkpoint weights into `MLPVectorField` with GELU causes catastrophic failure: Lotka-Volterra trajectory NRMSE explodes to $55,058.3$ ($R^2 = 0.1282$), and FitzHugh-Nagumo derivative $R^2$ collapses to $-5.864$ ($\text{NRMSE} = 0.2334$).

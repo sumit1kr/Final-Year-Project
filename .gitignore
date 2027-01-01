@@ -78,3 +78,4 @@ New Text Document.txt
 # Local runs and the original 2A JSON containing machine-specific paths
 /runs/
 /experiments/logs/stage1_exp2a_results.json
+/experiments/logs/exp5b/phase3/frozen_e3_architecture_manifest.json

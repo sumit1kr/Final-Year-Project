@@ -1,0 +1,483 @@
+{
+  "schema_version": "exp5b_phase2f_results_v1",
+  "created_utc": "20261231T081559Z",
+  "by_mu": {
+    "10": {
+      "mu": 10,
+      "extended_6cyc": {
+        "horizon": 118.28589131502365,
+        "ana_num_up_crossings": 6,
+        "lrn_num_up_crossings": 5,
+        "ana_up_crossings": [
+          18.545435276900854,
+          37.62380484384001,
+          56.70217441077922,
+          75.78054397771841,
+          94.8589135446576,
+          113.9372831115968
+        ],
+        "lrn_up_crossings": [
+          19.5029901959516,
+          39.43989014924566,
+          59.376790102537505,
+          79.31369005582958,
+          99.25059000911973
+        ],
+        "ana_periods": [
+          19.07836956693916,
+          19.07836956693921,
+          19.078369566939188,
+          19.078369566939188,
+          19.0783695669392
+        ],
+        "lrn_periods": [
+          19.936899953294063,
+          19.936899953291842,
+          19.936899953292077,
+          19.93689995329015
+        ],
+        "ana_period_median": 19.078369566939188,
+        "lrn_period_median": 19.93689995329196,
+        "lrn_period_std": 1.3873801801175084e-12,
+        "signed_period_error_pct": 4.500019686380932,
+        "abs_period_error_pct": 4.500019686380932,
+        "cumulative_phase_drift_up": [
+          0.9575549190507466,
+          1.8160853054056503,
+          2.6746156917582837,
+          3.533146078111173,
+          4.391676464462137
+        ],
+        "peak_v_ana_6cyc": 14.180147286469387,
+        "peak_v_lrn_6cyc": 14.07937783027933,
+        "peak_v_err_pct_6cyc": 0.7106375847464552,
+        "poincare_v_at_up_x0": [
+          7.404240028261763,
+          7.404240026559502,
+          7.404240027579033,
+          7.4042400280887435,
+          7.404240026817491
+        ],
+        "poincare_return_diffs": [
+          1.7022614429151872e-09,
+          1.0195311261895768e-09,
+          5.09710496032767e-10,
+          1.2712524366520483e-09
+        ]
+      },
+      "attraction_ic_study": {
+        "cyc_2_0": {
+          "y0": [
+            2.0,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 19.936899953148156,
+          "period_diff_to_base": 1.4380319157680788e-10,
+          "last_poincare_v": 7.4042400271599575,
+          "poincare_v_diff_to_base": 3.424664996032334e-10
+        },
+        "inside_0p5_0": {
+          "y0": [
+            0.5,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 19.936899953193198,
+          "period_diff_to_base": 9.876188755697513e-11,
+          "last_poincare_v": 7.4042400279634935,
+          "poincare_v_diff_to_base": 1.1460024040843564e-09
+        },
+        "outside_2p5_0": {
+          "y0": [
+            2.5,
+            0.0
+          ],
+          "n_up_crossings": 3,
+          "last_period": 19.936899953148142,
+          "period_diff_to_base": 1.4381740243152308e-10,
+          "last_poincare_v": 7.404240027156048,
+          "poincare_v_diff_to_base": 3.3855673819971344e-10
+        },
+        "neg_m2_0": {
+          "y0": [
+            -2.0,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 19.936899953148234,
+          "period_diff_to_base": 1.4372503187587427e-10,
+          "last_poincare_v": 7.404240027149647,
+          "poincare_v_diff_to_base": 3.3215563632893463e-10
+        }
+      },
+      "timing_waveform_decomp": {
+        "unaligned_2cyc_rel_l2": 0.9759352882824536,
+        "unaligned_x_rel_l2": 0.5004841932891348,
+        "unaligned_v_rel_l2": 1.2862355623053794,
+        "period_scale_ratio": 1.0450001968638094,
+        "period_normalized_rel_l2": 0.4538626513663202,
+        "period_normalized_x_rel_l2": 0.07858096963272884,
+        "period_normalized_v_rel_l2": 0.6370282600488802,
+        "symmetric_phase_portrait_dist": 0.011183609440710757
+      },
+      "damping_and_energy": {
+        "zero_locations_at_v0": [
+          -0.9674290352941606,
+          0.9722284977766109
+        ],
+        "zero_err_from_pm1": [
+          0.03257096470583942,
+          0.02777150222338909
+        ],
+        "g_v_std_at_x0": 0.05872784163334718,
+        "g_v_std_at_x1": 0.09004229084050988,
+        "g_v_range_at_x1": 0.3121173242847906,
+        "energy_ana_1cyc": {
+          "injection": 200.8345727930992,
+          "dissipation": -200.82795026122415,
+          "net": 0.006622531875052573
+        },
+        "energy_lrn_1cyc": {
+          "injection": 197.1764624896856,
+          "dissipation": -197.1699779804867,
+          "net": 0.006484509198912747
+        },
+        "energy_injection_rel_err_pct": 1.8214544699842081
+      },
+      "numerical_convergence_vs_radau_1e11": {
+        "Radau_1e-05": 4.708380627423563e-06,
+        "Radau_1e-07": 1.1866430049708866e-08,
+        "Radau_1e-09": 6.871574664874193e-11,
+        "BDF_1e-05": 0.0021342372631876863,
+        "BDF_1e-07": 3.55887630768233e-05,
+        "BDF_1e-09": 6.350790542767726e-07
+      },
+      "zero_v_slice_diagnostic": {
+        "n_up_crossings_6cyc": 6,
+        "period_median": 19.382584068195854,
+        "signed_period_error_pct": 1.5945518834263395,
+        "abs_period_error_pct": 1.5945518834263395,
+        "peak_v_err_pct": 0.03859966281820101
+      }
+    },
+    "50": {
+      "mu": 50,
+      "extended_6cyc": {
+        "horizon": 511.5516701380255,
+        "ana_num_up_crossings": 6,
+        "lrn_num_up_crossings": 5,
+        "ana_up_crossings": [
+          82.1993698750167,
+          164.70770376824765,
+          247.21603766147834,
+          329.7243715547098,
+          412.23270544794025,
+          494.7410393411706
+        ],
+        "lrn_up_crossings": [
+          86.00715663378857,
+          171.89903278249759,
+          257.7909089312062,
+          343.682785079915,
+          429.5746612286236
+        ],
+        "ana_periods": [
+          82.50833389323095,
+          82.50833389323068,
+          82.50833389323148,
+          82.50833389323043,
+          82.50833389323037
+        ],
+        "lrn_periods": [
+          85.89187614870902,
+          85.89187614870863,
+          85.89187614870877,
+          85.8918761487086
+        ],
+        "ana_period_median": 82.50833389323068,
+        "lrn_period_median": 85.8918761487087,
+        "lrn_period_std": 1.631156050514306e-13,
+        "signed_period_error_pct": 4.1008490849620935,
+        "abs_period_error_pct": 4.1008490849620935,
+        "cumulative_phase_drift_up": [
+          3.8077867587718686,
+          7.191329014249931,
+          10.574871269727879,
+          13.958413525205174,
+          17.34195578068335
+        ],
+        "peak_v_ana_6cyc": 67.23714704763518,
+        "peak_v_lrn_6cyc": 66.52050654348554,
+        "peak_v_err_pct_6cyc": 1.0658401428631745,
+        "poincare_v_at_up_x0": [
+          33.148802056294734,
+          33.14880205630532,
+          33.14880205633863,
+          33.14880205628565,
+          33.1488020563347
+        ],
+        "poincare_return_diffs": [
+          1.0587086762825493e-11,
+          3.3310243452433497e-11,
+          5.297806637827307e-11,
+          4.9048765049519716e-11
+        ]
+      },
+      "attraction_ic_study": {
+        "cyc_2_0": {
+          "y0": [
+            2.0,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 85.89187614760164,
+          "period_diff_to_base": 1.1070682148783817e-09,
+          "last_poincare_v": 33.148801987094394,
+          "poincare_v_diff_to_base": 6.924030770960599e-08
+        },
+        "inside_0p5_0": {
+          "y0": [
+            0.5,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 85.89187614801904,
+          "period_diff_to_base": 6.896669901834684e-10,
+          "last_poincare_v": 33.14880205278897,
+          "poincare_v_diff_to_base": 3.545729043707979e-09
+        },
+        "outside_2p5_0": {
+          "y0": [
+            2.5,
+            0.0
+          ],
+          "n_up_crossings": 3,
+          "last_period": 85.89187614765268,
+          "period_diff_to_base": 1.056022824741376e-09,
+          "last_poincare_v": 33.14880205286,
+          "poincare_v_diff_to_base": 3.4747031918413995e-09
+        },
+        "neg_m2_0": {
+          "y0": [
+            -2.0,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 85.89187614804825,
+          "period_diff_to_base": 6.604494728890131e-10,
+          "last_poincare_v": 33.148802057378965,
+          "poincare_v_diff_to_base": 1.0442633424645464e-09
+        }
+      },
+      "timing_waveform_decomp": {
+        "unaligned_2cyc_rel_l2": 0.9903364113404174,
+        "unaligned_x_rel_l2": 0.47103422457581356,
+        "unaligned_v_rel_l2": 1.3189274520615923,
+        "period_scale_ratio": 1.0410084908496209,
+        "period_normalized_rel_l2": 0.9222387715797916,
+        "period_normalized_x_rel_l2": 0.13238604394853704,
+        "period_normalized_v_rel_l2": 1.2974882813174853,
+        "symmetric_phase_portrait_dist": 0.01757433134771872
+      },
+      "damping_and_energy": {
+        "zero_locations_at_v0": [
+          -0.9653603215887835,
+          0.9773798730374524
+        ],
+        "zero_err_from_pm1": [
+          0.03463967841121651,
+          0.02262012696254756
+        ],
+        "g_v_std_at_x0": 0.21376408536447317,
+        "g_v_std_at_x1": 0.5975520961827258,
+        "g_v_range_at_x1": 1.828474723114685,
+        "energy_ana_1cyc": {
+          "injection": 4518.685402914687,
+          "dissipation": -4518.685546723345,
+          "net": -0.00014380865832208656
+        },
+        "energy_lrn_1cyc": {
+          "injection": 1958.8224449070933,
+          "dissipation": -1921.9917555720992,
+          "net": 36.83068933499408
+        },
+        "energy_injection_rel_err_pct": 56.650612506823464
+      },
+      "numerical_convergence_vs_radau_1e11": {
+        "Radau_1e-05": 0.00014200226914948028,
+        "Radau_1e-07": 6.415065955204752e-07,
+        "Radau_1e-09": 4.916139795734155e-10,
+        "BDF_1e-05": 0.04250401789578275,
+        "BDF_1e-07": 0.0013095100959530695,
+        "BDF_1e-09": 1.5569148371132606e-05
+      },
+      "zero_v_slice_diagnostic": {
+        "n_up_crossings_6cyc": 6,
+        "period_median": 83.62774794257064,
+        "signed_period_error_pct": 1.3567284618648598,
+        "abs_period_error_pct": 1.3567284618648598,
+        "peak_v_err_pct": 0.45845310204236045
+      }
+    },
+    "100": {
+      "mu": 100,
+      "extended_6cyc": {
+        "horizon": 1009.5898407727058,
+        "ana_num_up_crossings": 6,
+        "lrn_num_up_crossings": 5,
+        "ana_up_crossings": [
+          162.59091344672285,
+          325.42798453909256,
+          488.26505563146094,
+          651.1021267238282,
+          813.9391978161942,
+          976.7762689085646
+        ],
+        "lrn_up_crossings": [
+          175.04253800473126,
+          349.52126110827277,
+          523.999984211818,
+          698.4787073153633,
+          872.9574304189092
+        ],
+        "ana_periods": [
+          162.8370710923697,
+          162.83707109236838,
+          162.83707109236724,
+          162.83707109236605,
+          162.83707109237037
+        ],
+        "lrn_periods": [
+          174.4787231035415,
+          174.47872310354518,
+          174.47872310354535,
+          174.47872310354592
+        ],
+        "ana_period_median": 162.83707109236838,
+        "lrn_period_median": 174.47872310354526,
+        "lrn_period_std": 1.7405251576580047e-12,
+        "signed_period_error_pct": 7.149263944064205,
+        "abs_period_error_pct": 7.149263944064205,
+        "cumulative_phase_drift_up": [
+          12.451624558008405,
+          24.093276569180205,
+          35.73492858035701,
+          47.37658059153512,
+          59.01823260271499
+        ],
+        "peak_v_ana_6cyc": 133.8016908637501,
+        "peak_v_lrn_6cyc": 131.38982566802167,
+        "peak_v_err_pct_6cyc": 1.8025670528965394,
+        "poincare_v_at_up_x0": [
+          65.7089214457443,
+          65.70892144619533,
+          65.70892144571623,
+          65.70892144589334,
+          65.70892144577368
+        ],
+        "poincare_return_diffs": [
+          4.510383178057964e-10,
+          4.791047558683204e-10,
+          1.7710988231556257e-10,
+          1.1965539670200087e-10
+        ]
+      },
+      "attraction_ic_study": {
+        "cyc_2_0": {
+          "y0": [
+            2.0,
+            0.0
+          ],
+          "n_up_crossings": 3,
+          "last_period": 174.47872310147642,
+          "period_diff_to_base": 2.068844651148538e-09,
+          "last_poincare_v": 65.70892129760311,
+          "poincare_v_diff_to_base": 1.4817057092386676e-07
+        },
+        "inside_0p5_0": {
+          "y0": [
+            0.5,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 174.47872310084125,
+          "period_diff_to_base": 2.704013013499207e-09,
+          "last_poincare_v": 65.70892129774039,
+          "poincare_v_diff_to_base": 1.480332940673179e-07
+        },
+        "outside_2p5_0": {
+          "y0": [
+            2.5,
+            0.0
+          ],
+          "n_up_crossings": 3,
+          "last_period": 174.47872310043823,
+          "period_diff_to_base": 3.1070328532223357e-09,
+          "last_poincare_v": 65.70892144600012,
+          "poincare_v_diff_to_base": 2.2643575903202873e-10
+        },
+        "neg_m2_0": {
+          "y0": [
+            -2.0,
+            0.0
+          ],
+          "n_up_crossings": 4,
+          "last_period": 174.47872310147693,
+          "period_diff_to_base": 2.068333060378791e-09,
+          "last_poincare_v": 65.7089212977886,
+          "poincare_v_diff_to_base": 1.4798507663726923e-07
+        }
+      },
+      "timing_waveform_decomp": {
+        "unaligned_2cyc_rel_l2": 1.0379539957510338,
+        "unaligned_x_rel_l2": 0.6382061391851533,
+        "unaligned_v_rel_l2": 1.4035096541306138,
+        "period_scale_ratio": 1.071492639440642,
+        "period_normalized_rel_l2": 0.9901819443710468,
+        "period_normalized_x_rel_l2": 0.13332087257933378,
+        "period_normalized_v_rel_l2": 1.504244527096118,
+        "symmetric_phase_portrait_dist": 0.06890106994960263
+      },
+      "damping_and_energy": {
+        "zero_locations_at_v0": [
+          -0.9560492544014093,
+          0.950440700488137
+        ],
+        "zero_err_from_pm1": [
+          0.04395074559859069,
+          0.049559299511863
+        ],
+        "g_v_std_at_x0": 0.6927319613393467,
+        "g_v_std_at_x1": 1.008889237095135,
+        "g_v_range_at_x1": 3.709972101881676,
+        "energy_ana_1cyc": {
+          "injection": 15074.76546669855,
+          "dissipation": -24118.445845960352,
+          "net": -9043.680379261801
+        },
+        "energy_lrn_1cyc": {
+          "injection": 20405.805377791858,
+          "dissipation": -89.94159192002506,
+          "net": 20315.863785871832
+        },
+        "energy_injection_rel_err_pct": 35.363999014578575
+      },
+      "numerical_convergence_vs_radau_1e11": {
+        "Radau_1e-05": 0.0010895878528838466,
+        "Radau_1e-07": 1.5390243625373995e-06,
+        "Radau_1e-09": 6.851211044203236e-09,
+        "BDF_1e-05": 0.38988716017648317,
+        "BDF_1e-07": 0.008542952497135861,
+        "BDF_1e-09": 0.00011825903113284156
+      },
+      "zero_v_slice_diagnostic": {
+        "n_up_crossings_6cyc": 6,
+        "period_median": 165.68211977792774,
+        "signed_period_error_pct": 1.747175054472409,
+        "abs_period_error_pct": 1.747175054472409,
+        "peak_v_err_pct": 1.3430354165032938
+      }
+    }
+  }
+}

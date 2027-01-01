@@ -1,0 +1,4018 @@
+{
+  "schema_version": "exp5b_phase2d_results_v1",
+  "created_utc": "20261231T072633Z",
+  "models": {
+    "A_1": {
+      "arm": "A",
+      "mu": 1,
+      "ckpt_sha256": "963add55fc3577395a389c02674487a055355a3fc9787a2e32f5c4aed1769d2b",
+      "slow_geometry": {
+        "slow_kinematic_id_max_abs": 0.004934216842735456,
+        "slow_kinematic_id_rmse": 0.002601108073720732,
+        "slow_accel_max_abs": 0.041277896348800525,
+        "slow_accel_rmse": 0.017862815825691703
+      },
+      "variants": {
+        "V0": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.0,
+              "eig_real": [
+                0.5,
+                0.5
+              ],
+              "eig_imag": [
+                0.8660254037844385,
+                -0.8660254037844385
+              ],
+              "stability": "UNSTABLE_FOCUS"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.0,
+                  0.0
+                ],
+                "residual_norm": 0.0,
+                "eig_real": [
+                  0.5,
+                  0.5
+                ],
+                "eig_imag": [
+                  0.8660254037844385,
+                  -0.8660254037844385
+                ],
+                "rho": 1.0,
+                "stability": "UNSTABLE_FOCUS",
+                "is_origin": 1
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1237,
+              "accepted_steps": 173,
+              "rel_l2": 4.240207571841859e-11,
+              "x_rel_l2": 3.426549499529694e-11,
+              "v_rel_l2": 6.754980982031597e-11,
+              "peak_v_ana": 1.3031479591005384,
+              "peak_v_lrn": 1.3031479590992907,
+              "peak_vel_err_pct": 9.574266884743613e-11,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                0.8403018016028697,
+                -1.3031521356517481
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 29473,
+              "accepted_steps": 4103,
+              "rel_l2": 6.52124277131979e-11,
+              "x_rel_l2": 3.2814036499007436e-11,
+              "v_rel_l2": 8.620596381060506e-11,
+              "peak_v_ana": 2.6784414789698725,
+              "peak_v_lrn": 2.6784414792128586,
+              "peak_vel_err_pct": 9.071920279481827e-09,
+              "n_upward_zc_ref": 4,
+              "n_upward_zc_lrn": 4,
+              "completed_oscillations": 3,
+              "period_ref": 6.663285519916034,
+              "period_lrn": 6.663285519917251,
+              "period_err_pct": 1.826132815939283e-11,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -2.007910228530741,
+                0.05196271710844328
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 13066,
+              "accepted_steps": 1814,
+              "rel_l2": 6.871273650438213e-11,
+              "x_rel_l2": 3.2421322782396205e-11,
+              "v_rel_l2": 9.160293577727212e-11,
+              "peak_v_ana": 2.6784414581006097,
+              "peak_v_lrn": 2.6784414585215948,
+              "peak_vel_err_pct": 1.5717536903604405e-08,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663281354431606,
+              "period_lrn": 6.663281354430092,
+              "period_err_pct": 2.272670363201091e-11,
+              "radau_vs_bdf_rel_l2": 1.6639055334082724e-08,
+              "y_end": [
+                2.008483167826703,
+                -0.02315686455730944
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 12983,
+              "accepted_steps": 1806,
+              "rel_l2": 6.725012686262985e-11,
+              "x_rel_l2": 3.125281100767886e-11,
+              "v_rel_l2": 8.992074514641734e-11,
+              "peak_v_ana": 2.6880151735198243,
+              "peak_v_lrn": 2.6880151733853017,
+              "peak_vel_err_pct": 5.00453332981787e-09,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663348149787043,
+              "period_lrn": 6.66334814978567,
+              "period_err_pct": 2.060711531184631e-11,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.97859341521626,
+                0.4078070831851909
+              ]
+            }
+          }
+        },
+        "V1": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.05822062242400557,
+              "eig_real": [
+                0.5830508949450077,
+                0.5830508949450077
+              ],
+              "eig_imag": [
+                0.8537896470811437,
+                -0.8537896470811437
+              ],
+              "stability": "UNSTABLE_FOCUS"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.0587349265774816,
+                  0.004786547619318183
+                ],
+                "residual_norm": 9.746463998445834e-16,
+                "eig_real": [
+                  0.5815039304326804,
+                  0.5815039304326804
+                ],
+                "eig_imag": [
+                  0.861491557488854,
+                  -0.861491557488854
+                ],
+                "rho": 1.0393817993082364,
+                "stability": "UNSTABLE_FOCUS",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1254,
+              "accepted_steps": 175,
+              "rel_l2": 0.0033505989669052644,
+              "x_rel_l2": 0.0014253244142989248,
+              "v_rel_l2": 0.007209931424532402,
+              "peak_v_ana": 1.3031479591005384,
+              "peak_v_lrn": 1.2939938681710539,
+              "peak_vel_err_pct": 0.7024598293353311,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                0.8460645239745009,
+                -1.2939980788398155
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 29844,
+              "accepted_steps": 4141,
+              "rel_l2": 0.01573952765783521,
+              "x_rel_l2": 0.012709075407680046,
+              "v_rel_l2": 0.018276317916125072,
+              "peak_v_ana": 2.6784414789698725,
+              "peak_v_lrn": 2.678655539111612,
+              "peak_vel_err_pct": 0.007991966351328697,
+              "n_upward_zc_ref": 4,
+              "n_upward_zc_lrn": 4,
+              "completed_oscillations": 3,
+              "period_ref": 6.663285519916034,
+              "period_lrn": 6.6658990254632595,
+              "period_err_pct": 0.03922247575034947,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -2.0030362426284762,
+                0.02652171365477545
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 13220,
+              "accepted_steps": 1836,
+              "rel_l2": 0.012215121114821086,
+              "x_rel_l2": 0.009797626035757028,
+              "v_rel_l2": 0.014227283929695926,
+              "peak_v_ana": 2.6784414581006097,
+              "peak_v_lrn": 2.678655378787648,
+              "peak_vel_err_pct": 0.00798675985212245,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663281354431606,
+              "period_lrn": 6.665900219753535,
+              "period_err_pct": 0.0393029377363307,
+              "radau_vs_bdf_rel_l2": 1.0404051863953135e-08,
+              "y_end": [
+                2.0014374699038595,
+                0.006466908432752647
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 13129,
+              "accepted_steps": 1814,
+              "rel_l2": 0.018308865446236038,
+              "x_rel_l2": 0.014921693187448222,
+              "v_rel_l2": 0.021173614763196742,
+              "peak_v_ana": 2.6880151735198243,
+              "peak_v_lrn": 2.687188461019055,
+              "peak_vel_err_pct": 0.030755499779673828,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663348149787043,
+              "period_lrn": 6.6660139463798345,
+              "period_err_pct": 0.040006863409596874,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.9628756110502685,
+                0.4716105445682277
+              ]
+            }
+          }
+        },
+        "V2": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.05804360459503646,
+              "eig_real": [
+                0.5849758702529455,
+                0.5849758702529455
+              ],
+              "eig_imag": [
+                0.8578095261602467,
+                -0.8578095261602467
+              ],
+              "stability": "UNSTABLE_FOCUS"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.05359999194003256,
+                  0.0
+                ],
+                "residual_norm": 1.942890293094024e-16,
+                "eig_real": [
+                  0.5838783581801723,
+                  0.5838783581801723
+                ],
+                "eig_imag": [
+                  0.8640651595050901,
+                  -0.8640651595050901
+                ],
+                "rho": 1.0428434863495721,
+                "stability": "UNSTABLE_FOCUS",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": [
+              0.053599991940032836
+            ]
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1251,
+              "accepted_steps": 175,
+              "rel_l2": 0.003882761510037926,
+              "x_rel_l2": 0.0017099272499018988,
+              "v_rel_l2": 0.008302975923919967,
+              "peak_v_ana": 1.3031479591005384,
+              "peak_v_lrn": 1.2922221006492003,
+              "peak_vel_err_pct": 0.8384204092127312,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                0.8476876330418398,
+                -1.2922263027057892
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 30017,
+              "accepted_steps": 4146,
+              "rel_l2": 0.020941971262512352,
+              "x_rel_l2": 0.016958024679553055,
+              "v_rel_l2": 0.024283656267926303,
+              "peak_v_ana": 2.6784414789698725,
+              "peak_v_lrn": 2.6783957821246447,
+              "peak_vel_err_pct": 0.0017060983257095887,
+              "n_upward_zc_ref": 4,
+              "n_upward_zc_lrn": 4,
+              "completed_oscillations": 3,
+              "period_ref": 6.663285519916034,
+              "period_lrn": 6.6673636380414045,
+              "period_err_pct": 0.06120281223401653,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -2.0029638828604486,
+                0.012488210904334995
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 13346,
+              "accepted_steps": 1845,
+              "rel_l2": 0.014810575276799156,
+              "x_rel_l2": 0.011898629409680962,
+              "v_rel_l2": 0.017237033673460127,
+              "peak_v_ana": 2.6784414581006097,
+              "peak_v_lrn": 2.678395633851019,
+              "peak_vel_err_pct": 0.0017108549993611367,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663281354431606,
+              "period_lrn": 6.667363110513876,
+              "period_err_pct": 0.06125744757206172,
+              "radau_vs_bdf_rel_l2": 1.074054321321808e-08,
+              "y_end": [
+                2.001281658194704,
+                0.0127514027413381
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 13198,
+              "accepted_steps": 1823,
+              "rel_l2": 0.020221360028568978,
+              "x_rel_l2": 0.01648987647593846,
+              "v_rel_l2": 0.023378620239829742,
+              "peak_v_ana": 2.6880151735198243,
+              "peak_v_lrn": 2.68686045758829,
+              "peak_vel_err_pct": 0.04295793948298707,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663348149787043,
+              "period_lrn": 6.6674786702595945,
+              "period_err_pct": 0.06198866365227001,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.9612277974226142,
+                0.4794338652733758
+              ]
+            }
+          }
+        },
+        "V3": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.004536611186081752,
+              "eig_real": [
+                0.4980750246920622,
+                0.4980750246920622
+              ],
+              "eig_imag": [
+                0.8624276688439293,
+                -0.8624276688439293
+              ],
+              "stability": "UNSTABLE_FOCUS"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.004573544629198659,
+                  0.004573640297452763
+                ],
+                "residual_norm": 2.3418766925686896e-17,
+                "eig_real": [
+                  0.4980840278653603,
+                  0.4980840278653603
+                ],
+                "eig_imag": [
+                  0.8624971733416489,
+                  -0.8624971733416489
+                ],
+                "rho": 0.9959864822561174,
+                "stability": "UNSTABLE_FOCUS",
+                "is_origin": 1
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1237,
+              "accepted_steps": 173,
+              "rel_l2": 0.0009188356444309803,
+              "x_rel_l2": 0.0008801095872707872,
+              "v_rel_l2": 0.0010738031172851349,
+              "peak_v_ana": 1.3031479591005384,
+              "peak_v_lrn": 1.3048347499127972,
+              "peak_vel_err_pct": 0.1294397002642068,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                0.8387467206127774,
+                -1.3048389344806408
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 29379,
+              "accepted_steps": 4087,
+              "rel_l2": 0.00585410793102432,
+              "x_rel_l2": 0.00480533224604358,
+              "v_rel_l2": 0.006742416238553252,
+              "peak_v_ana": 2.6784414789698725,
+              "peak_v_lrn": 2.6788250786529977,
+              "peak_vel_err_pct": 0.01432174964945331,
+              "n_upward_zc_ref": 4,
+              "n_upward_zc_lrn": 4,
+              "completed_oscillations": 3,
+              "period_ref": 6.663285519916034,
+              "period_lrn": 6.661715109794953,
+              "period_err_pct": 0.02356810489941239,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -2.0077213966006897,
+                0.06593612494552606
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 13044,
+              "accepted_steps": 1816,
+              "rel_l2": 0.0030341184039589415,
+              "x_rel_l2": 0.0025075053468976657,
+              "v_rel_l2": 0.00348190419213532,
+              "peak_v_ana": 2.6784414581006097,
+              "peak_v_lrn": 2.678825057097881,
+              "peak_vel_err_pct": 0.014321724154582232,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663281354431606,
+              "period_lrn": 6.661717519087189,
+              "period_err_pct": 0.023469447877621816,
+              "radau_vs_bdf_rel_l2": 1.6477352629354912e-08,
+              "y_end": [
+                2.0084062060437486,
+                -0.029429069229311527
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 12939,
+              "accepted_steps": 1801,
+              "rel_l2": 0.0022652244266829135,
+              "x_rel_l2": 0.0019002704932990218,
+              "v_rel_l2": 0.0025804807427482444,
+              "peak_v_ana": 2.6880151735198243,
+              "peak_v_lrn": 2.6883586820263106,
+              "peak_vel_err_pct": 0.012779262180891138,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 6.663348149787043,
+              "period_lrn": 6.661783806333544,
+              "period_err_pct": 0.023476838044992964,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.9801175655335364,
+                0.3997036584389551
+              ]
+            }
+          }
+        }
+      }
+    },
+    "A_10": {
+      "arm": "A",
+      "mu": 10,
+      "ckpt_sha256": "a96f259daacae8e8c7cb0b2ad42050b9fce5d49330ee442e40a4f76fccf24936",
+      "slow_geometry": {
+        "slow_kinematic_id_max_abs": 0.010577205678909851,
+        "slow_kinematic_id_rmse": 0.003802225356215534,
+        "slow_accel_max_abs": 0.396725485535641,
+        "slow_accel_rmse": 0.17106303797522593
+      },
+      "variants": {
+        "V0": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.0,
+              "eig_real": [
+                0.10102051443364424,
+                9.898979485566356
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.0,
+                  0.0
+                ],
+                "residual_norm": 0.0,
+                "eig_real": [
+                  0.10102051443364424,
+                  9.898979485566356
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 9.898979485566356,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 1
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1775,
+              "accepted_steps": 246,
+              "rel_l2": 1.015197303085683e-11,
+              "x_rel_l2": 9.189761899306452e-12,
+              "v_rel_l2": 1.1987827072775578e-10,
+              "peak_v_ana": 0.07532160587363752,
+              "peak_v_lrn": 0.07532160587591906,
+              "peak_vel_err_pct": 3.0290592516148775e-09,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.8610687248525124,
+                -0.07532163192003134
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 26613,
+              "accepted_steps": 3628,
+              "rel_l2": 6.954110499093328e-11,
+              "x_rel_l2": 9.949410494937103e-12,
+              "v_rel_l2": 9.952126350291038e-11,
+              "peak_v_ana": 14.180147286364885,
+              "peak_v_lrn": 14.180147288257485,
+              "peak_vel_err_pct": 1.334682790237037e-08,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.9065895374821535,
+                0.0721733833810891
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 34530,
+              "accepted_steps": 4708,
+              "rel_l2": 7.062719064606585e-11,
+              "x_rel_l2": 9.883709210738132e-12,
+              "v_rel_l2": 9.93911881853933e-11,
+              "peak_v_ana": 14.180147284437329,
+              "peak_v_lrn": 14.180147286382482,
+              "peak_vel_err_pct": 1.3717441241546342e-08,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 19.07836951660416,
+              "period_lrn": 19.07836951660351,
+              "period_err_pct": 3.4077681672674408e-12,
+              "radau_vs_bdf_rel_l2": 9.104480097634733e-07,
+              "y_end": [
+                2.002210166376181,
+                -0.06632891356334678
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 27591,
+              "accepted_steps": 3730,
+              "rel_l2": 6.726142282817363e-11,
+              "x_rel_l2": 1.1200709730613307e-11,
+              "v_rel_l2": 1.0368867764234827e-10,
+              "peak_v_ana": 14.180147285458998,
+              "peak_v_lrn": 14.180147283651737,
+              "peak_vel_err_pct": 1.2745014979818925e-08,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.3257397695582938,
+                0.16640703537766607
+              ]
+            }
+          }
+        },
+        "V1": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.06406273338461888,
+              "eig_real": [
+                0.1509374300357571,
+                9.879903266580275
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -0.08078690307690371,
+                  -0.003093579434935074
+                ],
+                "residual_norm": 5.905353392389702e-15,
+                "eig_real": [
+                  0.14194235279840228,
+                  9.844927589842934
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 9.844927589842934,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1775,
+              "accepted_steps": 246,
+              "rel_l2": 0.005928086314825361,
+              "x_rel_l2": 0.003502263351506376,
+              "v_rel_l2": 0.1325631396664199,
+              "peak_v_ana": 0.07532160587363752,
+              "peak_v_lrn": 0.06734793895626415,
+              "peak_vel_err_pct": 10.586161599834067,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.8724156768998208,
+                -0.06734797537942794
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 26845,
+              "accepted_steps": 3668,
+              "rel_l2": 1.0034479526727136,
+              "x_rel_l2": 0.4357821095615673,
+              "v_rel_l2": 1.3715293610992798,
+              "peak_v_ana": 14.180147286364885,
+              "peak_v_lrn": 14.245891982581762,
+              "peak_vel_err_pct": 0.4636390221425579,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.8322910678416922,
+                0.0763686357111874
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 35007,
+              "accepted_steps": 4789,
+              "rel_l2": 1.0401813080741757,
+              "x_rel_l2": 0.5140414488129235,
+              "v_rel_l2": 1.3782958663330251,
+              "peak_v_ana": 14.180147284437329,
+              "peak_v_lrn": 14.245891978389693,
+              "peak_vel_err_pct": 0.4636390062359867,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 19.07836951660416,
+              "period_lrn": 18.428227896512222,
+              "period_err_pct": 3.407742048009447,
+              "radau_vs_bdf_rel_l2": 1.4837511078506412e-06,
+              "y_end": [
+                1.9202702658025796,
+                -0.06259479177963678
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 28492,
+              "accepted_steps": 3860,
+              "rel_l2": 0.8033789453310093,
+              "x_rel_l2": 0.2737091051463919,
+              "v_rel_l2": 1.2054414426193825,
+              "peak_v_ana": 14.180147285458998,
+              "peak_v_lrn": 14.245891973198,
+              "peak_vel_err_pct": 0.46363896238524943,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.0891636678863912,
+                0.3411119918783042
+              ]
+            }
+          }
+        },
+        "V2": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.06384740652763554,
+              "eig_real": [
+                0.1227472088623891,
+                9.880929842940683
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -0.05387254479923294,
+                  0.0
+                ],
+                "residual_norm": 1.3100631690576847e-14,
+                "eig_real": [
+                  0.11729398443502781,
+                  9.872863250725853
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 9.872863250725853,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": [
+              -0.0538725447991923
+            ]
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1768,
+              "accepted_steps": 245,
+              "rel_l2": 0.0075846876794943285,
+              "x_rel_l2": 0.005749990294338619,
+              "v_rel_l2": 0.13716179072956602,
+              "peak_v_ana": 0.07532160587363752,
+              "peak_v_lrn": 0.06653865657317716,
+              "peak_vel_err_pct": 11.660597511947612,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.8801429751065943,
+                -0.0665386899471322
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 26719,
+              "accepted_steps": 3641,
+              "rel_l2": 0.9333373011760426,
+              "x_rel_l2": 0.27869441702146985,
+              "v_rel_l2": 1.311526748127278,
+              "peak_v_ana": 14.180147286364885,
+              "peak_v_lrn": 14.235997056914991,
+              "peak_vel_err_pct": 0.39385888892570864,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.8731125976128307,
+                0.07292977167977092
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 34907,
+              "accepted_steps": 4761,
+              "rel_l2": 0.9651317540428853,
+              "x_rel_l2": 0.31950420988737627,
+              "v_rel_l2": 1.3269744787247217,
+              "peak_v_ana": 14.180147284437329,
+              "peak_v_lrn": 14.235997055353142,
+              "peak_vel_err_pct": 0.3938588915582576,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 19.078369552881988,
+              "period_lrn": 18.812223293541052,
+              "period_err_pct": 1.3950157459903654,
+              "radau_vs_bdf_rel_l2": 1.6004928384572638e-06,
+              "y_end": [
+                1.9713621884529084,
+                -0.058436302455880995
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 27955,
+              "accepted_steps": 3779,
+              "rel_l2": 0.5965268673983805,
+              "x_rel_l2": 0.10068423065381917,
+              "v_rel_l2": 0.9193871028257568,
+              "peak_v_ana": 14.180147285458998,
+              "peak_v_lrn": 14.235997051839016,
+              "peak_vel_err_pct": 0.39385885954293653,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.2973920735579758,
+                0.18424594417147014
+              ]
+            }
+          }
+        },
+        "V3": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.005248093787615066,
+              "eig_real": [
+                0.12902659624556811,
+                9.898137048567392
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -0.041147760016917174,
+                  -0.0041217547018405215
+                ],
+                "residual_norm": 4.40674396470904e-16,
+                "eig_real": [
+                  0.1288312251873851,
+                  9.880710782306695
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 9.880710782306695,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  3.1597388222765117,
+                  -0.03517093288040222
+                ],
+                "residual_norm": 3.1197871978629847e-15,
+                "eig_real": [
+                  0.04685181191682375,
+                  -89.85262709611884
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 89.85262709611884,
+                "stability": "SADDLE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 2,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1788,
+              "accepted_steps": 247,
+              "rel_l2": 0.0021630768655680754,
+              "x_rel_l2": 0.002159761158750037,
+              "v_rel_l2": 0.003958193980951485,
+              "peak_v_ana": 0.07532160587363752,
+              "peak_v_lrn": 0.07584856697365455,
+              "peak_vel_err_pct": 0.6996147969827932,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.8537249910652163,
+                -0.07584859476266755
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 26580,
+              "accepted_steps": 3622,
+              "rel_l2": 0.7917322909412527,
+              "x_rel_l2": 0.21350590748104312,
+              "v_rel_l2": 1.1174877608837013,
+              "peak_v_ana": 14.180147286364885,
+              "peak_v_lrn": 14.19293664241004,
+              "peak_vel_err_pct": 0.09019198310762079,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.8786505655705168,
+                0.07406401970407706
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 34729,
+              "accepted_steps": 4742,
+              "rel_l2": 0.8621067941910286,
+              "x_rel_l2": 0.2784883270018989,
+              "v_rel_l2": 1.186966079809749,
+              "peak_v_ana": 14.180147284437329,
+              "peak_v_lrn": 14.192936639116816,
+              "peak_vel_err_pct": 0.09019197348904517,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 19.0783695459998,
+              "period_lrn": 18.76566791368994,
+              "period_err_pct": 1.6390375055683148,
+              "radau_vs_bdf_rel_l2": 8.527737305314866e-07,
+              "y_end": [
+                1.9577547356887646,
+                -0.06895779509134449
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 27969,
+              "accepted_steps": 3784,
+              "rel_l2": 0.8253172654378991,
+              "x_rel_l2": 0.22863279731668584,
+              "v_rel_l2": 1.2535802349258405,
+              "peak_v_ana": 14.180147285458998,
+              "peak_v_lrn": 14.192936642908329,
+              "peak_vel_err_pct": 0.09019199301579268,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.1897356034818074,
+                0.24157021675483373
+              ]
+            }
+          }
+        }
+      }
+    },
+    "A_50": {
+      "arm": "A",
+      "mu": 50,
+      "ckpt_sha256": "7262d6ff08482e0eade6fce45fddf22c9b2a7c08ed1179cb4fc81b365b00e464",
+      "slow_geometry": {
+        "slow_kinematic_id_max_abs": 0.04359682126266562,
+        "slow_kinematic_id_rmse": 0.018374593283381428,
+        "slow_accel_max_abs": 17.643318274928937,
+        "slow_accel_rmse": 4.8252654810921705
+      },
+      "variants": {
+        "V0": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.0,
+              "eig_real": [
+                0.020008006406406764,
+                49.97999199359359
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.0,
+                  0.0
+                ],
+                "residual_norm": 0.0,
+                "eig_real": [
+                  0.020008006406406764,
+                  49.97999199359359
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 49.97999199359359,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 1
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1435,
+              "accepted_steps": 203,
+              "rel_l2": 5.2440509310291725e-11,
+              "x_rel_l2": 5.2372418654447376e-11,
+              "v_rel_l2": 3.980568348609228e-10,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.013638560411262502,
+              "peak_vel_err_pct": 4.503392661209972e-09,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.973122733411431,
+                -0.013638561171207568
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 2289,
+              "accepted_steps": 274,
+              "rel_l2": 3.391784837441012e-11,
+              "x_rel_l2": 3.3780783641287103e-11,
+              "v_rel_l2": 3.1178354012476617e-10,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.024628866815206832,
+              "peak_vel_err_pct": 2.870025320182496e-09,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.484905758565633,
+                -0.024628874180687172
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 47509,
+              "accepted_steps": 6272,
+              "rel_l2": 1.1664882069770123e-09,
+              "x_rel_l2": 4.630981230887502e-11,
+              "v_rel_l2": 1.6489646945421878e-09,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 67.23714809557916,
+              "peak_vel_err_pct": 1.7179462463239258e-08,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 82.50833414299565,
+              "period_lrn": 82.5083341429629,
+              "period_err_pct": 3.970025629383206e-11,
+              "radau_vs_bdf_rel_l2": 3.064882813577909e-05,
+              "y_end": [
+                2.000088874410536,
+                -0.013331359048068033
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 37616,
+              "accepted_steps": 4923,
+              "rel_l2": 8.014482151121214e-10,
+              "x_rel_l2": 3.8948369822505375e-11,
+              "v_rel_l2": 1.2461168650171504e-09,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 67.23714811098027,
+              "peak_vel_err_pct": 1.955950114947994e-08,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.5005808180042974,
+                0.023960023740028546
+              ]
+            }
+          }
+        },
+        "V1": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.874427927202336,
+              "eig_real": [
+                0.30181661453475783,
+                52.113367598992554
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -1.727851891660743,
+                  -0.020236898501050173
+                ],
+                "residual_norm": 2.4161445387956786e-13,
+                "eig_real": [
+                  -0.26712689864262984,
+                  -102.57674073034572
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 102.57674073034572,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.0698349579920954,
+                  0.0003107861222043279
+                ],
+                "residual_norm": 1.1723972171859773e-12,
+                "eig_real": [
+                  1.1271208958630563,
+                  -12.23123116392206
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 12.23123116392206,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.056295487546405565,
+                  -0.031084659785174804
+                ],
+                "residual_norm": 7.141147172315965e-13,
+                "eig_real": [
+                  0.2919788048107179,
+                  52.03584596957804
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 52.03584596957804,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.7584439697473189,
+                  0.011700417460179637
+                ],
+                "residual_norm": 1.705419655639047e-13,
+                "eig_real": [
+                  0.09164768874050822,
+                  -106.92146254677697
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 106.92146254677697,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.1293020707676864,
+                  0.010679530606677753
+                ],
+                "residual_norm": 1.7195134386841482e-12,
+                "eig_real": [
+                  -0.08859618635716515,
+                  -164.97116268359252
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 164.97116268359252,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1525,
+              "accepted_steps": 215,
+              "rel_l2": 0.020449590514470307,
+              "x_rel_l2": 0.01195407759651865,
+              "v_rel_l2": 2.450750309421451,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.01982566592238717,
+              "peak_vel_err_pct": 45.364798963007,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.0143355781752694,
+                0.019273167564259956
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 2167,
+              "accepted_steps": 278,
+              "rel_l2": 0.2008674676848708,
+              "x_rel_l2": 0.20003686298317744,
+              "v_rel_l2": 1.8674957774118959,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.019825665922406706,
+              "peak_vel_err_pct": 19.50232192276682,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.115803683611806,
+                0.012058833271033527
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 3102,
+              "accepted_steps": 388,
+              "rel_l2": 1.417867378979883,
+              "x_rel_l2": 1.6230542013557445,
+              "v_rel_l2": 1.0000547638499508,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 0.019825665922438084,
+              "peak_vel_err_pct": 99.97051382087524,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 82.50833389323037,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 3.2761100614032203e-10,
+              "y_end": [
+                2.129301981291897,
+                0.010679540074128309
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 3284,
+              "accepted_steps": 450,
+              "rel_l2": 1.2497783178976307,
+              "x_rel_l2": 1.4808977521230298,
+              "v_rel_l2": 1.0000998161010135,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 0.008466746487481767,
+              "peak_vel_err_pct": 99.98740763591704,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.129302079273436,
+                0.010679529706693346
+              ]
+            }
+          }
+        },
+        "V2": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.8737929412332655,
+              "eig_real": [
+                0.2637744218576188,
+                52.1139472941079
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -1.8124030954585124,
+                  0.0
+                ],
+                "residual_norm": 7.105427357601002e-15,
+                "eig_real": [
+                  -0.2610193776170746,
+                  -115.62684557838406
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 115.62684557838406,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.0700843593152607,
+                  -1.7591839255183281e-72
+                ],
+                "residual_norm": 7.105427357601002e-15,
+                "eig_real": [
+                  1.1284452979938333,
+                  -12.257107736631253
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 12.257107736631253,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  0.06197384377335934,
+                  0.0
+                ],
+                "residual_norm": 1.2434497875801753e-13,
+                "eig_real": [
+                  0.2782857884170582,
+                  51.77518612725167
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 51.77518612725167,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.6727834406567053,
+                  -8.727058502457547e-30
+                ],
+                "residual_norm": 1.7053025658242404e-13,
+                "eig_real": [
+                  0.1672260749791974,
+                  -93.88339220554596
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 93.88339220554596,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.212704785145407,
+                  -5.999084704008639e-43
+                ],
+                "residual_norm": 1.7053025658242404e-13,
+                "eig_real": [
+                  -0.15040475657107777,
+                  -178.050829438865
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 178.050829438865,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": [
+              -1.812403095458491,
+              -1.070084359315203,
+              0.06197384377328322,
+              1.6727834406567759,
+              2.2127047851454362
+            ]
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1568,
+              "accepted_steps": 219,
+              "rel_l2": 0.02497418568236153,
+              "x_rel_l2": 0.01890344283519759,
+              "v_rel_l2": 2.410781517292123,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.019801996713110687,
+              "peak_vel_err_pct": 45.19125271938731,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.0379163109934675,
+                0.018100468917310288
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 3298,
+              "accepted_steps": 368,
+              "rel_l2": 0.24564838225857624,
+              "x_rel_l2": 0.24527393901338504,
+              "v_rel_l2": 1.4011784937846712,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.019801996713219583,
+              "peak_vel_err_pct": 19.598425447810808,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.20897070031274,
+                0.0005579090928028351
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 4121,
+              "accepted_steps": 477,
+              "rel_l2": 1.3722465942312847,
+              "x_rel_l2": 1.6631910738265676,
+              "v_rel_l2": 1.0000105428509454,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 0.0198019967131132,
+              "peak_vel_err_pct": 99.97054902345297,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 82.50833414299565,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 1.3586644287541335e-10,
+              "y_end": [
+                2.2127047851394472,
+                8.980295920311378e-13
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 4364,
+              "accepted_steps": 534,
+              "rel_l2": 1.3281705571943738,
+              "x_rel_l2": 1.5171561540614107,
+              "v_rel_l2": 1.0000027530327773,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 0.008393664440200368,
+              "peak_vel_err_pct": 99.9875163288782,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.2127047851441146,
+                1.9289938703665786e-13
+              ]
+            }
+          }
+        },
+        "V3": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.03331809901979457,
+              "eig_real": [
+                0.05751488592594001,
+                49.97994761163586
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -0.47853554716537583,
+                  -0.012413313411696365
+                ],
+                "residual_norm": 9.746120502906707e-16,
+                "eig_real": [
+                  0.08326031292769898,
+                  38.50876247060524
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 38.50876247060524,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1458,
+              "accepted_steps": 205,
+              "rel_l2": 0.0071722115301691034,
+              "x_rel_l2": 0.0071718861268952406,
+              "v_rel_l2": 0.012380284477636857,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.013934862804462746,
+              "peak_vel_err_pct": 2.1725342330346176,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.9482831895249104,
+                -0.013934864346167095
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 4606,
+              "accepted_steps": 560,
+              "rel_l2": 0.12444398819798565,
+              "x_rel_l2": 0.12379833988006536,
+              "v_rel_l2": 1.2941019603877382,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.21229130154476192,
+              "peak_vel_err_pct": 761.9613039597003,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.0245678045903401,
+                -0.2122946767334436
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 69234,
+              "accepted_steps": 9193,
+              "rel_l2": 1.4739112743008786,
+              "x_rel_l2": 1.358008469046461,
+              "v_rel_l2": 1.5813295534671004,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 67.29694791583206,
+              "peak_vel_err_pct": 0.08893867974464444,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 3,
+              "completed_oscillations": 2,
+              "period_ref": 82.50833414299565,
+              "period_lrn": 54.013002888074766,
+              "period_err_pct": 34.536306605749026,
+              "radau_vs_bdf_rel_l2": 1.5034200937982337e-05,
+              "y_end": [
+                1.9222932054505482,
+                -0.014261941217261459
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 60174,
+              "accepted_steps": 7930,
+              "rel_l2": 1.4391599741357557,
+              "x_rel_l2": 1.2849168204327572,
+              "v_rel_l2": 1.6334573589306531,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 67.2969478968923,
+              "peak_vel_err_pct": 0.08893863103217438,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": null,
+              "period_lrn": 54.01300302722687,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.2368144336237616,
+                0.04638025678293673
+              ]
+            }
+          }
+        }
+      }
+    },
+    "A_100": {
+      "arm": "A",
+      "mu": 100,
+      "ckpt_sha256": "ab957d4e121cd37c42b9c5f1c88eac5248c5430daa4b6c1e0add7e2616c6c5f6",
+      "slow_geometry": {
+        "slow_kinematic_id_max_abs": 0.0930480259622285,
+        "slow_kinematic_id_rmse": 0.03797994480654639,
+        "slow_accel_max_abs": 32.54186791874692,
+        "slow_accel_rmse": 13.562014719517903
+      },
+      "variants": {
+        "V0": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.0,
+              "eig_real": [
+                0.010001000200048793,
+                99.98999899979995
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.0,
+                  0.0
+                ],
+                "residual_norm": 0.0,
+                "eig_real": [
+                  0.010001000200048793,
+                  99.98999899979995
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 99.98999899979995,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 1
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1329,
+              "accepted_steps": 187,
+              "rel_l2": 6.807825831904416e-12,
+              "x_rel_l2": 6.805198981026997e-12,
+              "v_rel_l2": 5.670680823644853e-11,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.006741841844902371,
+              "peak_vel_err_pct": 1.5434563743928383e-10,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.986614417731931,
+                -0.00674184202801358
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 1605,
+              "accepted_steps": 208,
+              "rel_l2": 4.664359733765996e-11,
+              "x_rel_l2": 4.662177326800645e-11,
+              "v_rel_l2": 3.699234666941902e-10,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.008213523306297526,
+              "peak_vel_err_pct": 4.3742955355130995e-09,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.7794315698757304,
+                -0.008213523801787203
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 52904,
+              "accepted_steps": 6906,
+              "rel_l2": 3.6267952565948017e-09,
+              "x_rel_l2": 6.480390850811567e-11,
+              "v_rel_l2": 5.537925497954489e-09,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 133.80169121270413,
+              "peak_vel_err_pct": 1.588377498294573e-08,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 162.8659186470798,
+              "period_lrn": 162.86591864700742,
+              "period_err_pct": 4.4447662543876836e-11,
+              "radau_vs_bdf_rel_l2": 0.00017688862011526604,
+              "y_end": [
+                2.0000222213165317,
+                -0.006666419785089131
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 41852,
+              "accepted_steps": 5427,
+              "rel_l2": 3.202996897473523e-09,
+              "x_rel_l2": 6.14030483715031e-11,
+              "v_rel_l2": 4.983469225805668e-09,
+              "peak_v_ana": 133.80169100731572,
+              "peak_v_lrn": 133.80169102873384,
+              "peak_vel_err_pct": 1.600735902248133e-08,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.513823923537192,
+                0.01171817295456398
+              ]
+            }
+          }
+        },
+        "V1": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 22.30926835800898,
+              "eig_real": [
+                0.36854409609367167,
+                100.31474386270574
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -1.8601622597277134,
+                  -0.044972195493571315
+                ],
+                "residual_norm": 1.3663736853771341e-11,
+                "eig_real": [
+                  -0.15404215322226378,
+                  -254.96522770559437
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 254.96522770559437,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.7342197631499001,
+                  -0.018312340687487577
+                ],
+                "residual_norm": 2.775853309220056e-13,
+                "eig_real": [
+                  0.13655594289633655,
+                  -213.05065763389769
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 213.05065763389769,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.7864093413544959,
+                  0.010450041912891169
+                ],
+                "residual_norm": 2.772027472009762e-13,
+                "eig_real": [
+                  1.3705453374881174,
+                  39.20769928222083
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 39.20769928222083,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.7501691108587558,
+                  0.02463172063399828
+                ],
+                "residual_norm": 6.192383290174629e-12,
+                "eig_real": [
+                  0.3648842936091796,
+                  -209.2357883377953
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 209.2357883377953,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.427442372356573,
+                  -0.042860201199888516
+                ],
+                "residual_norm": 7.24782195841049e-13,
+                "eig_real": [
+                  -0.5221508454314403,
+                  -417.15900149152503
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 417.15900149152503,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1906,
+              "accepted_steps": 260,
+              "rel_l2": 0.05838017134198485,
+              "x_rel_l2": 0.044419232288294995,
+              "v_rel_l2": 11.278365079828292,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.07147906845542158,
+              "peak_vel_err_pct": 960.2305734830984,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.1422156689874874,
+                0.06189250322489919
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 4555,
+              "accepted_steps": 545,
+              "rel_l2": 0.2686743395709177,
+              "x_rel_l2": 0.267916275803452,
+              "v_rel_l2": 5.194691744851348,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.07147906845541825,
+              "peak_vel_err_pct": 770.2607369938313,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.4274421020263413,
+                -0.04286004410155804
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 4671,
+              "accepted_steps": 559,
+              "rel_l2": 1.7400871503652753,
+              "x_rel_l2": 1.7656405791582437,
+              "v_rel_l2": 1.0068153039344996,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 0.07147906845542085,
+              "peak_vel_err_pct": 99.94657835202311,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 162.86045931904016,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 5.226731479760626e-11,
+              "y_end": [
+                2.4274423723565657,
+                -0.042860201199886254
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 4857,
+              "accepted_steps": 586,
+              "rel_l2": 1.127551168009061,
+              "x_rel_l2": 1.6074318242081678,
+              "v_rel_l2": 0.9999243405790916,
+              "peak_v_ana": 133.80169100731572,
+              "peak_v_lrn": 0.060320267585276775,
+              "peak_vel_err_pct": 99.95491815751271,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.427442372356557,
+                -0.04286020119988263
+              ]
+            }
+          }
+        },
+        "V2": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 22.308528114554406,
+              "eig_real": [
+                0.18716002284084254,
+                100.31681101760695
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -2.0404031931455955,
+                  0.0
+                ],
+                "residual_norm": 1.1688428003253648e-12,
+                "eig_real": [
+                  -0.6109352034756625,
+                  -314.9469528222805
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 314.9469528222805,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.6869191184263101,
+                  -4.39429181144986e-41
+                ],
+                "residual_norm": 2.7711166694643907e-13,
+                "eig_real": [
+                  0.4248084392724536,
+                  -197.37333103998427
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 197.37333103998427,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.7952879837844208,
+                  0.0
+                ],
+                "residual_norm": 2.7711166694643907e-13,
+                "eig_real": [
+                  1.2669307048591918,
+                  37.666439512432206
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 37.666439512432206,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.6867673058775416,
+                  0.0
+                ],
+                "residual_norm": 1.3926637620897964e-12,
+                "eig_real": [
+                  0.43181815822686076,
+                  -190.2292930134756
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 190.2292930134756,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.3445603255369023,
+                  -5.870993683137079e-45
+                ],
+                "residual_norm": 5.631051180898794e-12,
+                "eig_real": [
+                  -0.4547855541820809,
+                  -391.90677567742785
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 391.90677567742785,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": [
+              -2.0404031931456075,
+              -1.6869191184262582,
+              -0.7952879837843764,
+              1.6867673058775592,
+              2.344560325536858
+            ]
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1984,
+              "accepted_steps": 263,
+              "rel_l2": 0.058344181147411356,
+              "x_rel_l2": 0.044361160413713616,
+              "v_rel_l2": 11.282115481279172,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.07147906454638735,
+              "peak_vel_err_pct": 960.2305155014025,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.1375416349858245,
+                0.06262524560910784
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 4973,
+              "accepted_steps": 561,
+              "rel_l2": 0.22928110666202117,
+              "x_rel_l2": 0.22880976996797428,
+              "v_rel_l2": 3.7865421452318295,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.07147906454638732,
+              "peak_vel_err_pct": 770.2606894012114,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.344559402096469,
+                4.199667185885511e-07
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 5291,
+              "accepted_steps": 591,
+              "rel_l2": 1.4589461471435943,
+              "x_rel_l2": 1.7250345285363833,
+              "v_rel_l2": 1.000015964635733,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 0.07147906454638735,
+              "peak_vel_err_pct": 99.94657835494462,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 162.8659186470798,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 7.326957754249198e-11,
+              "y_end": [
+                2.344560325536871,
+                1.6596141029586633e-15
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 5163,
+              "accepted_steps": 607,
+              "rel_l2": 1.3634999603724574,
+              "x_rel_l2": 1.5695865513604998,
+              "v_rel_l2": 1.0000067049523091,
+              "peak_v_ana": 133.80169100731572,
+              "peak_v_lrn": 0.06037297865821171,
+              "peak_vel_err_pct": 99.95487876258983,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.3445603255368694,
+                -2.5010094395345816e-16
+              ]
+            }
+          }
+        },
+        "V3": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.18173615984795988,
+              "eig_real": [
+                0.18942823975001488,
+                99.9898886786016
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -1.5876408589313635,
+                  0.010440860238171087
+                ],
+                "residual_norm": 2.0412578766763984e-13,
+                "eig_real": [
+                  -0.16358186686338172,
+                  -152.0754862117131
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 152.0754862117131,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.1069237906933742,
+                  0.049135405839353746
+                ],
+                "residual_norm": 3.269564396349495e-14,
+                "eig_real": [
+                  0.47037934671365633,
+                  -22.958358596490704
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 22.958358596490704,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.678246118847284,
+                  -0.012560527291414374
+                ],
+                "residual_norm": 1.1359594524535452e-14,
+                "eig_real": [
+                  0.2824145091418302,
+                  53.9475864002117
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 53.9475864002117,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.06640362440822,
+                  -0.07771675757773706
+                ],
+                "residual_norm": 1.5899153483977906e-13,
+                "eig_real": [
+                  0.8210253368987317,
+                  -14.812737504429178
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 14.812737504429178,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.3119809834854357,
+                  -0.018189265399739755
+                ],
+                "residual_norm": 7.800057519991153e-15,
+                "eig_real": [
+                  -0.1564488656523224,
+                  -72.18254292466823
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 72.18254292466823,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.084858593589904,
+                  -0.006229715437355335
+                ],
+                "residual_norm": 1.3236540599778581e-13,
+                "eig_real": [
+                  0.13745550286256503,
+                  -334.6681816106151
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 334.6681816106151,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.7554713437047753,
+                  -0.004179628693260601
+                ],
+                "residual_norm": 4.411770664245662e-11,
+                "eig_real": [
+                  -0.28212960307178037,
+                  -659.2640821848944
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 659.2640821848944,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 7,
+            "num_artificial_stable": 3,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1346,
+              "accepted_steps": 189,
+              "rel_l2": 0.0033333661603175764,
+              "x_rel_l2": 0.0033333308989203,
+              "v_rel_l2": 0.0056520752136363485,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.006812440124491317,
+              "peak_vel_err_pct": 1.0471660597146895,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.97433865683356,
+                -0.0068124405271151696
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 2582,
+              "accepted_steps": 312,
+              "rel_l2": 0.15344964245574103,
+              "x_rel_l2": 0.1534341912499024,
+              "v_rel_l2": 0.580747758619425,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.01637330371146107,
+              "peak_vel_err_pct": 99.34567787277648,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.3508901536874314,
+                -0.016373305405899326
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 3489,
+              "accepted_steps": 430,
+              "rel_l2": 1.2634625917412496,
+              "x_rel_l2": 1.268924648833746,
+              "v_rel_l2": 1.0024647311353214,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 0.01818926539975742,
+              "peak_vel_err_pct": 99.98640580306736,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 162.8370710923719,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 1.1294013223396774e-09,
+              "y_end": [
+                1.3119809834854093,
+                -0.018189265399741247
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 3676,
+              "accepted_steps": 488,
+              "rel_l2": 1.493191872514047,
+              "x_rel_l2": 1.7592046793353397,
+              "v_rel_l2": 0.9999815794688954,
+              "peak_v_ana": 133.80169100731572,
+              "peak_v_lrn": 0.09977356886674736,
+              "peak_vel_err_pct": 99.92543175791307,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.7554713437046128,
+                -0.0041796286931940025
+              ]
+            }
+          }
+        }
+      }
+    },
+    "B_50": {
+      "arm": "B",
+      "mu": 50,
+      "ckpt_sha256": "d9da9d9c19e9bb98f666bbf265eb7a90e3c1f175569b4d4fc267def8b4e2fab9",
+      "slow_geometry": {
+        "slow_kinematic_id_max_abs": 0.021513265604184095,
+        "slow_kinematic_id_rmse": 0.006665845969054692,
+        "slow_accel_max_abs": 16.948343387814713,
+        "slow_accel_rmse": 4.691123405481501
+      },
+      "variants": {
+        "V0": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.0,
+              "eig_real": [
+                0.020008006406406764,
+                49.97999199359359
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.0,
+                  0.0
+                ],
+                "residual_norm": 0.0,
+                "eig_real": [
+                  0.020008006406406764,
+                  49.97999199359359
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 49.97999199359359,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 1
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1435,
+              "accepted_steps": 203,
+              "rel_l2": 5.2440509310291725e-11,
+              "x_rel_l2": 5.2372418654447376e-11,
+              "v_rel_l2": 3.980568348609228e-10,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.013638560411262502,
+              "peak_vel_err_pct": 4.503392661209972e-09,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.973122733411431,
+                -0.013638561171207568
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 2289,
+              "accepted_steps": 274,
+              "rel_l2": 3.391784837441012e-11,
+              "x_rel_l2": 3.3780783641287103e-11,
+              "v_rel_l2": 3.1178354012476617e-10,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.024628866815206832,
+              "peak_vel_err_pct": 2.870025320182496e-09,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.484905758565633,
+                -0.024628874180687172
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 47509,
+              "accepted_steps": 6272,
+              "rel_l2": 1.1664882069770123e-09,
+              "x_rel_l2": 4.630981230887502e-11,
+              "v_rel_l2": 1.6489646945421878e-09,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 67.23714809557916,
+              "peak_vel_err_pct": 1.7179462463239258e-08,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 82.50833414299565,
+              "period_lrn": 82.5083341429629,
+              "period_err_pct": 3.970025629383206e-11,
+              "radau_vs_bdf_rel_l2": 3.064882813577909e-05,
+              "y_end": [
+                2.000088874410536,
+                -0.013331359048068033
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 37616,
+              "accepted_steps": 4923,
+              "rel_l2": 8.014482151121214e-10,
+              "x_rel_l2": 3.8948369822505375e-11,
+              "v_rel_l2": 1.2461168650171504e-09,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 67.23714811098027,
+              "peak_vel_err_pct": 1.955950114947994e-08,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.5005808180042974,
+                0.023960023740028546
+              ]
+            }
+          }
+        },
+        "V1": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.21587989673087446,
+              "eig_real": [
+                0.3084560375333609,
+                51.9852919822346
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -1.7939962273621182,
+                  -0.005857240297737591
+                ],
+                "residual_norm": 3.1956659805541937e-10,
+                "eig_real": [
+                  -0.2648518693887496,
+                  -112.78202605642821
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 112.78202605642821,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.0792507402116998,
+                  0.010317644251070759
+                ],
+                "residual_norm": 7.164218939837045e-15,
+                "eig_real": [
+                  1.0807179170380703,
+                  -13.165947190677224
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 13.165947190677224,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.06743535561474488,
+                  -0.02142658481946234
+                ],
+                "residual_norm": 5.826457632595239e-13,
+                "eig_real": [
+                  0.29717034488650285,
+                  51.85229434340272
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 51.85229434340272,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.6660740661869289,
+                  2.341695237893053e-05
+                ],
+                "residual_norm": 8.842705164107353e-12,
+                "eig_real": [
+                  0.15658089582744594,
+                  -92.83717048592732
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 92.83717048592732,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.2529603560884173,
+                  -0.004810753555846466
+                ],
+                "residual_norm": 2.5295323051340642e-12,
+                "eig_real": [
+                  -0.14679947798828152,
+                  -184.54435828289223
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 184.54435828289223,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1603,
+              "accepted_steps": 221,
+              "rel_l2": 0.02597030689273325,
+              "x_rel_l2": 0.019642828899826555,
+              "v_rel_l2": 2.509432981670608,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.021175598672831135,
+              "peak_vel_err_pct": 55.262711277784774,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.0405894371358064,
+                0.019359469291675743
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 3452,
+              "accepted_steps": 378,
+              "rel_l2": 0.26080967813208716,
+              "x_rel_l2": 0.2605013933499126,
+              "v_rel_l2": 1.3159554496603143,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.021175598672837845,
+              "peak_vel_err_pct": 14.021222201051728,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.247447423936766,
+                -0.0038799454955961857
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 4294,
+              "accepted_steps": 491,
+              "rel_l2": 1.4610012659846543,
+              "x_rel_l2": 1.6823560385365095,
+              "v_rel_l2": 1.0000082803446289,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 0.021175598672868508,
+              "peak_vel_err_pct": 99.96850610224216,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 82.50833389323051,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 1.6795764377062464e-10,
+              "y_end": [
+                2.252960356074396,
+                -0.004810753553466031
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 4474,
+              "accepted_steps": 548,
+              "rel_l2": 1.3400629586572719,
+              "x_rel_l2": 1.53489068405259,
+              "v_rel_l2": 0.9999586187137375,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 0.009899365759937825,
+              "peak_vel_err_pct": 99.9852769398465,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.252960356084274,
+                -0.004810753555146309
+              ]
+            }
+          }
+        },
+        "V2": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.2144944902682724,
+              "eig_real": [
+                0.26523599193041747,
+                51.98584112842415
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -1.8180065693143428,
+                  0.0
+                ],
+                "residual_norm": 2.4158453015843406e-13,
+                "eig_real": [
+                  -0.25102877559855585,
+                  -116.51534459677677
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 116.51534459677677,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.0887756664368535,
+                  2.5308818721237764e-42
+                ],
+                "residual_norm": 4.796163466380676e-13,
+                "eig_real": [
+                  0.9264190257423994,
+                  -14.1289945012096
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 14.1289945012096,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  0.015465470236781097,
+                  0.0
+                ],
+                "residual_norm": 1.2434497875801753e-13,
+                "eig_real": [
+                  0.26851535735423226,
+                  51.94235269407464
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 51.94235269407464,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.6659390689264135,
+                  0.0
+                ],
+                "residual_norm": 2.4158453015843406e-13,
+                "eig_real": [
+                  0.1731910558993377,
+                  -92.81717894194789
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 92.81717894194789,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.223326506182472,
+                  -3.3204098394667394e-43
+                ],
+                "residual_norm": 3.623767952376511e-13,
+                "eig_real": [
+                  -0.15464374976232875,
+                  -179.9018985155953
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 179.9018985155953,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": [
+              -1.8180065693143268,
+              -1.0887756664368642,
+              0.015465470236876009,
+              1.6659390689263598,
+              2.2233265061824086
+            ]
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1579,
+              "accepted_steps": 221,
+              "rel_l2": 0.02599623393748721,
+              "x_rel_l2": 0.019678822970568267,
+              "v_rel_l2": 2.509137611758787,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.02117513905722476,
+              "peak_vel_err_pct": 55.25934130622959,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.040559418534724,
+                0.019361054331107085
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 3261,
+              "accepted_steps": 367,
+              "rel_l2": 0.25083340398093656,
+              "x_rel_l2": 0.2504538365014411,
+              "v_rel_l2": 1.42570845077549,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.02117513905723319,
+              "peak_vel_err_pct": 14.023088367319618,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.2198389784273185,
+                0.000536101569408178
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 4065,
+              "accepted_steps": 475,
+              "rel_l2": 1.3753288518039004,
+              "x_rel_l2": 1.6682750903790493,
+              "v_rel_l2": 1.0000111631482358,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 0.021175139057212838,
+              "peak_vel_err_pct": 99.96850678581616,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 82.50833414299565,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 1.376259415787571e-10,
+              "y_end": [
+                2.2233265061793728,
+                4.801299591062479e-13
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 4356,
+              "accepted_steps": 532,
+              "rel_l2": 1.3313057729394064,
+              "x_rel_l2": 1.521830598269438,
+              "v_rel_l2": 1.0000033000585742,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 0.009914619401218574,
+              "peak_vel_err_pct": 99.98525425351654,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.2233265061816883,
+                1.2299882031093258e-13
+              ]
+            }
+          }
+        },
+        "V3": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.02441809691779903,
+              "eig_real": [
+                0.06272079639570904,
+                49.9799501030177
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -0.3517952704794716,
+                  -0.00802965478138803
+                ],
+                "residual_norm": 3.3766115072321297e-16,
+                "eig_real": [
+                  0.0756707489809827,
+                  43.78267907666983
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 43.78267907666983,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1439,
+              "accepted_steps": 204,
+              "rel_l2": 6.874333407520769e-05,
+              "x_rel_l2": 6.874037129497614e-05,
+              "v_rel_l2": 0.00011667145553283686,
+              "peak_v_ana": 0.013638560410648305,
+              "peak_v_lrn": 0.013642225690424514,
+              "peak_vel_err_pct": 0.02687438898131357,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.9728069083097126,
+                -0.013642226469505955
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 2184,
+              "accepted_steps": 265,
+              "rel_l2": 0.0074288378038636195,
+              "x_rel_l2": 0.007426808526944793,
+              "v_rel_l2": 0.019164178473699216,
+              "peak_v_ana": 0.024628866814499977,
+              "peak_v_lrn": 0.02486853374334493,
+              "peak_vel_err_pct": 0.9731139099905747,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.479594044441722,
+                -0.02486853994521592
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 47654,
+              "accepted_steps": 6303,
+              "rel_l2": 1.039373825364942,
+              "x_rel_l2": 0.40476858943204824,
+              "v_rel_l2": 1.4130287586581498,
+              "peak_v_ana": 67.23714808402818,
+              "peak_v_lrn": 67.29737814919869,
+              "peak_vel_err_pct": 0.08957855424689305,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 82.50833414299565,
+              "period_lrn": 81.89916762959139,
+              "period_err_pct": 0.73830906869179,
+              "radau_vs_bdf_rel_l2": 2.5247022108831215e-05,
+              "y_end": [
+                1.983628541355056,
+                -0.013516992688773266
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 37588,
+              "accepted_steps": 4937,
+              "rel_l2": 0.9705996226769583,
+              "x_rel_l2": 0.44606140908709635,
+              "v_rel_l2": 1.4134680236036923,
+              "peak_v_ana": 67.23714809782902,
+              "peak_v_lrn": 67.2528918133302,
+              "peak_vel_err_pct": 0.023415204164023463,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.4556036191248853,
+                0.02600194147758503
+              ]
+            }
+          }
+        }
+      }
+    },
+    "B_100": {
+      "arm": "B",
+      "mu": 100,
+      "ckpt_sha256": "3bfea7f9340e8cd515eeb15b84a450f1cbc82a0c124cc2cfb5ea0692fe5047a0",
+      "slow_geometry": {
+        "slow_kinematic_id_max_abs": 0.055387902193538334,
+        "slow_kinematic_id_rmse": 0.024713465273444788,
+        "slow_accel_max_abs": 25.750034831555126,
+        "slow_accel_rmse": 11.17949298715647
+      },
+      "variants": {
+        "V0": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.0,
+              "eig_real": [
+                0.010001000200048793,
+                99.98999899979995
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  0.0,
+                  0.0
+                ],
+                "residual_norm": 0.0,
+                "eig_real": [
+                  0.010001000200048793,
+                  99.98999899979995
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 99.98999899979995,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 1
+              }
+            ],
+            "num_equilibria": 1,
+            "num_artificial_stable": 0,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1329,
+              "accepted_steps": 187,
+              "rel_l2": 6.807825831904416e-12,
+              "x_rel_l2": 6.805198981026997e-12,
+              "v_rel_l2": 5.670680823644853e-11,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.006741841844902371,
+              "peak_vel_err_pct": 1.5434563743928383e-10,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.986614417731931,
+                -0.00674184202801358
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 1605,
+              "accepted_steps": 208,
+              "rel_l2": 4.664359733765996e-11,
+              "x_rel_l2": 4.662177326800645e-11,
+              "v_rel_l2": 3.699234666941902e-10,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.008213523306297526,
+              "peak_vel_err_pct": 4.3742955355130995e-09,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.7794315698757304,
+                -0.008213523801787203
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 52904,
+              "accepted_steps": 6906,
+              "rel_l2": 3.6267952565948017e-09,
+              "x_rel_l2": 6.480390850811567e-11,
+              "v_rel_l2": 5.537925497954489e-09,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 133.80169121270413,
+              "peak_vel_err_pct": 1.588377498294573e-08,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 2,
+              "completed_oscillations": 1,
+              "period_ref": 162.8659186470798,
+              "period_lrn": 162.86591864700742,
+              "period_err_pct": 4.4447662543876836e-11,
+              "radau_vs_bdf_rel_l2": 0.00017688862011526604,
+              "y_end": [
+                2.0000222213165317,
+                -0.006666419785089131
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 41852,
+              "accepted_steps": 5427,
+              "rel_l2": 3.202996897473523e-09,
+              "x_rel_l2": 6.14030483715031e-11,
+              "v_rel_l2": 4.983469225805668e-09,
+              "peak_v_ana": 133.80169100731572,
+              "peak_v_lrn": 133.80169102873384,
+              "peak_vel_err_pct": 1.600735902248133e-08,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 1,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                -1.513823923537192,
+                0.01171817295456398
+              ]
+            }
+          }
+        },
+        "V1": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 4.163941653457189,
+              "eig_real": [
+                0.18582341959778148,
+                100.43446061619723
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -1.9850009393538877,
+                  -0.03323897051241577
+                ],
+                "residual_norm": 2.7711309030563567e-13,
+                "eig_real": [
+                  -0.34863311362829563,
+                  -297.0865156268009
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 297.0865156268009,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.691593335654331,
+                  0.003156435708965939
+                ],
+                "residual_norm": 6.146868863223042e-13,
+                "eig_real": [
+                  0.2339152784423959,
+                  -197.24654245335256
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 197.24654245335256,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.8864026748394668,
+                  0.043934291618206014
+                ],
+                "residual_norm": 2.771472487333488e-13,
+                "eig_real": [
+                  1.2033713828787818,
+                  21.845956087210634
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 21.845956087210634,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.7724802962611805,
+                  0.018218524815530497
+                ],
+                "residual_norm": 1.2825297149322295e-12,
+                "eig_real": [
+                  0.3131181776340952,
+                  -217.8610911291091
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 217.8610911291091,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.4107642375072396,
+                  -0.02508778502018271
+                ],
+                "residual_norm": 8.419936832263814e-12,
+                "eig_real": [
+                  -0.4708679779598697,
+                  -421.9224628892896
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 421.9224628892896,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1839,
+              "accepted_steps": 253,
+              "rel_l2": 0.04991250848739212,
+              "x_rel_l2": 0.037109203626003506,
+              "v_rel_l2": 9.93729197685869,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.06063067528489278,
+              "peak_vel_err_pct": 799.3191575805105,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.117076885453922,
+                0.0579125396293882
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 5086,
+              "accepted_steps": 551,
+              "rel_l2": 0.25801727673511987,
+              "x_rel_l2": 0.25759750015631355,
+              "v_rel_l2": 3.7929982609159425,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.060630675284891224,
+              "peak_vel_err_pct": 638.1810829106219,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.4107629243523268,
+                -0.02508713167631308
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 5580,
+              "accepted_steps": 586,
+              "rel_l2": 1.7071756828288496,
+              "x_rel_l2": 1.7574292475148272,
+              "v_rel_l2": 1.0009558278608093,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 0.06063067528489255,
+              "peak_vel_err_pct": 99.9546861667106,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 162.86127312708476,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 6.85318132708495e-11,
+              "y_end": [
+                2.410764237507256,
+                -0.025087785020190285
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 5360,
+              "accepted_steps": 606,
+              "rel_l2": 1.1362640655760297,
+              "x_rel_l2": 1.5996963640479542,
+              "v_rel_l2": 0.9999526234051983,
+              "peak_v_ana": 133.80169100731572,
+              "peak_v_lrn": 0.05435628228488444,
+              "peak_vel_err_pct": 99.95937548929638,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.4107642375072933,
+                -0.025087785020198622
+              ]
+            }
+          }
+        },
+        "V2": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 4.162178835240459,
+              "eig_real": [
+                0.02041003976270872,
+                100.43463185847712
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -2.063987642449925,
+                  0.0
+                ],
+                "residual_norm": 5.631051180898794e-12,
+                "eig_real": [
+                  -0.5904777778328594,
+                  -324.0321709983332
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 324.0321709983332,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.7000051337138757,
+                  2.4263826918327994e-37
+                ],
+                "residual_norm": 1.5063505998114124e-12,
+                "eig_real": [
+                  0.37038797746018304,
+                  -200.08531580868888
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 200.08531580868888,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.916854589836477,
+                  3.2096241783723297e-53
+                ],
+                "residual_norm": 3.3999469906120794e-12,
+                "eig_real": [
+                  2.280659773147411,
+                  15.006233248888483
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 15.006233248888483,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.716569027735786,
+                  -1.24327007910914e-28
+                ],
+                "residual_norm": 1.6697754290362354e-13,
+                "eig_real": [
+                  0.35400300498201887,
+                  -200.43718433568853
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 200.43718433568853,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.355600689416833,
+                  -1.3231248939584652e-48
+                ],
+                "residual_norm": 2.5082158572331537e-12,
+                "eig_real": [
+                  -0.4133964620952497,
+                  -404.3488109024641
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 404.3488109024641,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 5,
+            "num_artificial_stable": 2,
+            "v2_1d_roots_x": [
+              -2.0639876424499186,
+              -1.7000051337138808,
+              -0.9168545898365804,
+              1.7165690277358545,
+              2.3556006894168084
+            ]
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1841,
+              "accepted_steps": 252,
+              "rel_l2": 0.05100798296187281,
+              "x_rel_l2": 0.03859648274753868,
+              "v_rel_l2": 9.928197678668692,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.060630673698095355,
+              "peak_vel_err_pct": 799.3191340439539,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.1194990526675244,
+                0.057709192711397496
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 5833,
+              "accepted_steps": 581,
+              "rel_l2": 0.2324677504627808,
+              "x_rel_l2": 0.23203058512452363,
+              "v_rel_l2": 3.672741515102998,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.06063067369809532,
+              "peak_vel_err_pct": 638.1810635913134,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.355596878275023,
+                1.5755015944035746e-06
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 5790,
+              "accepted_steps": 598,
+              "rel_l2": 1.4625628802262682,
+              "x_rel_l2": 1.7303885921925177,
+              "v_rel_l2": 1.0000149475177111,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 0.060630673698095355,
+              "peak_vel_err_pct": 99.95468616789654,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 162.8659186470798,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 7.635095425134353e-11,
+              "y_end": [
+                2.3556006894168013,
+                7.877286632809839e-17
+              ]
+            },
+            "held_out_val": {
+              "status": "SOLVER_FAILED: Required step size is less than spacing between numbers.",
+              "actual_rhs": 84165
+            }
+          }
+        },
+        "V3": {
+          "equilibria": {
+            "origin": {
+              "residual_norm": 0.12115047202615647,
+              "eig_real": [
+                0.17532711231471865,
+                99.98991502524046
+              ],
+              "eig_imag": [
+                0.0,
+                0.0
+              ],
+              "stability": "UNSTABLE_NODE"
+            },
+            "equilibria": [
+              {
+                "state": [
+                  -2.6456010017899043,
+                  0.004409919566749281
+                ],
+                "residual_norm": 1.307665114471155e-11,
+                "eig_real": [
+                  0.2122076530532695,
+                  -599.9226530411091
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 599.9226530411091,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.646206256875558,
+                  0.009626965097547025
+                ],
+                "residual_norm": 4.329926730177876e-14,
+                "eig_real": [
+                  -0.12824321743354972,
+                  -171.012092241384
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 171.012092241384,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -1.0946413595069182,
+                  0.05521806816137561
+                ],
+                "residual_norm": 9.037399819246777e-13,
+                "eig_real": [
+                  0.5572847853079352,
+                  -20.369800344871457
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 20.369800344871457,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  -0.5482277677448868,
+                  -0.007838024966945904
+                ],
+                "residual_norm": 7.772354148366362e-15,
+                "eig_real": [
+                  0.22701090859588646,
+                  69.91780016595965
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 69.91780016595965,
+                "stability": "UNSTABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.0858857741576802,
+                  -0.06061392213686903
+                ],
+                "residual_norm": 1.199199165725165e-13,
+                "eig_real": [
+                  0.4680090310490961,
+                  -18.58782877273611
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 18.58782877273611,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  1.3111567297788265,
+                  -0.01823249117541054
+                ],
+                "residual_norm": 1.7406087768693022e-14,
+                "eig_real": [
+                  -0.11449102812090928,
+                  -71.96653871468965
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 71.96653871468965,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.120036765841924,
+                  -0.006066684389869398
+                ],
+                "residual_norm": 2.4046518324426962e-14,
+                "eig_real": [
+                  0.09795486186362723,
+                  -349.4599719341344
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 349.4599719341344,
+                "stability": "SADDLE",
+                "is_origin": 0
+              },
+              {
+                "state": [
+                  2.658690575398753,
+                  -0.004381035147403379
+                ],
+                "residual_norm": 1.2923072310399501e-13,
+                "eig_real": [
+                  -0.18068559533639927,
+                  -606.8656450142397
+                ],
+                "eig_imag": [
+                  0.0,
+                  0.0
+                ],
+                "rho": 606.8656450142397,
+                "stability": "STABLE_NODE",
+                "is_origin": 0
+              }
+            ],
+            "num_equilibria": 8,
+            "num_artificial_stable": 3,
+            "v2_1d_roots_x": null
+          },
+          "rollouts": {
+            "short": {
+              "status": "CONVERGED",
+              "actual_rhs": 1346,
+              "accepted_steps": 189,
+              "rel_l2": 0.003329142950316293,
+              "x_rel_l2": 0.0033291077496105056,
+              "v_rel_l2": 0.0056440770537250174,
+              "peak_v_ana": 0.006741841844891966,
+              "peak_v_lrn": 0.006811080021003329,
+              "peak_vel_err_pct": 1.0269919957232838,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.9745740169938044,
+                -0.006811080406899708
+              ]
+            },
+            "fixed_30": {
+              "status": "CONVERGED",
+              "actual_rhs": 2373,
+              "accepted_steps": 292,
+              "rel_l2": 0.12698403639660716,
+              "x_rel_l2": 0.12697411287398191,
+              "v_rel_l2": 0.42762515868314405,
+              "peak_v_ana": 0.008213523305938242,
+              "peak_v_lrn": 0.014665522997164629,
+              "peak_vel_err_pct": 78.55337412340081,
+              "n_upward_zc_ref": 0,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                1.3973549997536305,
+                -0.014665525142314171
+              ]
+            },
+            "two_cycle": {
+              "status": "CONVERGED",
+              "actual_rhs": 3502,
+              "accepted_steps": 431,
+              "rel_l2": 1.2626626230948237,
+              "x_rel_l2": 1.268109533284039,
+              "v_rel_l2": 1.0024624057395826,
+              "peak_v_ana": 133.80169119145137,
+              "peak_v_lrn": 0.01823249117544932,
+              "peak_vel_err_pct": 99.98637349721585,
+              "n_upward_zc_ref": 2,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": 162.8370710923719,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": 1.7548357653739743e-09,
+              "y_end": [
+                1.311156729778819,
+                -0.018232491175410728
+              ]
+            },
+            "held_out_val": {
+              "status": "CONVERGED",
+              "actual_rhs": 3674,
+              "accepted_steps": 489,
+              "rel_l2": 1.460601621016843,
+              "x_rel_l2": 1.7119596803784642,
+              "v_rel_l2": 0.9999808747169885,
+              "peak_v_ana": 133.80169100731572,
+              "peak_v_lrn": 0.09977356887264754,
+              "peak_vel_err_pct": 99.92543175790865,
+              "n_upward_zc_ref": 1,
+              "n_upward_zc_lrn": 0,
+              "completed_oscillations": 0,
+              "period_ref": null,
+              "period_lrn": null,
+              "period_err_pct": null,
+              "radau_vs_bdf_rel_l2": null,
+              "y_end": [
+                2.6586905753986185,
+                -0.004381035147403885
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

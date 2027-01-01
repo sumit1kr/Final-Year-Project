@@ -2,7 +2,7 @@ name: Verify evidence and regression tests
 
 on:
   push:
-    branches: [main, "phase0/**", "exp3a/**", "exp4a/**", "exp4b/**", "exp5a/**", "fix/**"]
+    branches: [main, "phase0/**", "exp3a/**", "exp4a/**", "exp4b/**", "exp5a/**", "exp5b/**", "fix/**"]
   pull_request:
     branches: [main]
 
@@ -57,3 +57,13 @@ jobs:
           python -B experiments/audit_exp5a_phase5b.py
           python -B experiments/audit_exp5a_phase5b2.py
           python -B experiments/audit_exp5a_phase5c.py
+      - name: Run Exp 5B public audit
+        run: python -B experiments/audit_exp5b.py
+      - name: Run complete Exp 5B regression test discovery
+        run: python -B -m unittest discover -s tests -p "test_exp5b_*.py" -v
+      - name: Verify Exp 5B Phase 3, 3A, 3B and 3D-v2 dry-run safeguards
+        run: |
+          python -B experiments/stage1_exp5b_phase3_benchmark.py --dry-run
+          python -B experiments/stage1_exp5b_phase3a_pilot.py --dry-run
+          python -B experiments/stage1_exp5b_phase3b_full.py --dry-run
+          python -B experiments/stage1_exp5b_phase3d_v2_nested.py --dry-run

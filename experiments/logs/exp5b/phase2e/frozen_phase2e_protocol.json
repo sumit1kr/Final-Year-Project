@@ -1,0 +1,45 @@
+{
+  "schema_version": "exp5b_phase2e_frozen_protocol_v1",
+  "experiment": "Experiment 5B Phase 2E — Controlled Structure-Preserving Neural ODE Pilot (6 New Models)",
+  "branch": "exp5b/learned-stiffness",
+  "created_utc": "2026-12-31T07:40:00Z",
+  "status": "FROZEN_BEFORE_TRAINING",
+  "arms": {
+    "A_baseline": "Existing frozen Phase 2 unconstrained MLP (dx/dt=NN1, dv/dt=NN2); no retraining.",
+    "E1_second_order": "dx/dt = v, dv/dt = y_mean_a + y_std_a * h_theta(z_n) (4,417 trainable params).",
+    "E2_structured_damping": "dx/dt = v, dv/dt = -x + v * (c_scale * g_theta(z_n)), where c_scale = std(train_a) / std(train_v) computed strictly from training statistics (4,417 trainable params; NOT Hamiltonian; encodes physical prior of linear restoring force -x and multiplicative velocity damping)."
+  },
+  "mus": [10, 50, 100],
+  "total_new_models": 6,
+  "architecture": {
+    "input_dim": 2,
+    "output_dim": 1,
+    "hidden_layers": 2,
+    "hidden_width": 64,
+    "activation": "softplus",
+    "expected_trainable_params": 4417,
+    "seed": 42,
+    "matched_init_policy": "E1 and E2 share identical initial trainable parameter SHA-256 hash for each matched mu."
+  },
+  "training": {
+    "dataset": "runs/exp5b_phase1_data/pilot_v3",
+    "batch_size": 256,
+    "optimizer": "AdamW(lr=1e-3, weight_decay=0.0, betas=(0.9,0.999), eps=1e-8)",
+    "scheduler": "ReduceLROnPlateau(mode='min', factor=0.5, patience=50, threshold=1e-4, threshold_mode='rel', min_lr=1e-6)",
+    "max_epochs": 2000,
+    "early_stopping_patience": 200,
+    "loss": "MSE((a_pred - a_true) / a_std_train) — identical physical acceleration loss for E1 and E2.",
+    "checkpoint_selection": "Strict validation acceleration MSE (min_delta=0.0).",
+    "precision_train": "float32",
+    "precision_eval": "float64",
+    "device": "cpu_single_thread",
+    "watchdog_timeout_sec": 300.0
+  },
+  "mathematical_guarantee_E2": "For any finite g_theta(x,v), dx/dt=0 => v=0 => dv/dt=-x=0 => x=0. Therefore (0,0) is the unique equilibrium in R^2. Origin Jacobian J(0,0)=[[0,1],[-1,g_theta(0,0)]]. Unstable iff g_theta(0,0) > 0.",
+  "sealed_confirmatory_ics_untouched": [[2.25, -0.15], [-2.20, 0.15]],
+  "prohibitions": [
+    "Do not divide acceleration labels by v near zero.",
+    "Do not directly supervise g_theta with mu*(1-x^2).",
+    "No W128 training, no 21-model study, no runtime benchmarks, no Exp 6, no commits/pushes."
+  ]
+}

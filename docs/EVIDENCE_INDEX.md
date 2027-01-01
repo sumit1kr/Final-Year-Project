@@ -19,6 +19,7 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Exp 3A final multi-seed trained `15` models (`11` validated, `4` failed) & benchmarked `22` configs (`330` solves, `0` flags) | Measurement & derived | Independently audited; `11/11` solver inversions | [Final results](experiments/exp3a/final.md) · [Train logs](../experiments/logs/exp3a_final/train/) · [Bench JSON](../experiments/logs/exp3a_final/bench/exp3a_final_primary_results_public.json) · [Bench CSV](../experiments/logs/exp3a_final/bench/exp3a_final_primary_results.csv) · [Audit](../experiments/audit_exp3a_final.py) · [Checkpoints](../models/checkpoints/exp3a/final/) |
 | Exp 4A `float64` primary (`10` configs, `150` solves) & separate `float32` sensitivity (`10` configs, `150` solves) | Measurement & derived | Independently audited; `LV T1` blow-up & `float32 T5` degradation verified | [Exp 4A hub](experiments/exp4a/README.md) · [Results](experiments/exp4a/results.md) · [Logs](../experiments/logs/exp4a/) · [Audit](../experiments/audit_exp4a.py) · [Runner](../experiments/stage1_exp4a_runner.py) |
 | Exp 4B matched-accuracy solver comparison (`135` calib; `2,230` warmups + `1,620` recorded measured solves = `3,850` total benchmark executions) | Measurement & derived | Independently audited & merged (PR #10); Method A (`2/9`, `11/27`) & Method B (`5/10`, `9/30`) kept separate | [Exp 4B hub](experiments/exp4b/README.md) · [Calibration](experiments/exp4b/calibration.md) · [Method A](experiments/exp4b/method_a.md) · [Method B](experiments/exp4b/method_b.md) · [Logs](../experiments/logs/exp4b/) · [Audit](../experiments/audit_exp4b.py) · [Plots](../experiments/exp4b_plots.py) |
+| Exp 5B learned Van der Pol stiffness (`18` trained + `3` derived `E2 Folded`; `120` pilot + `2,160` full benchmark solves) | Measurement & derived | Branch `exp5b/learned-stiffness` (unmerged); `144/144` converged; `E3` `STRICT_PHYSICAL_FIDELITY = FAILED`; Phase 3D-v2 `144/144` final-two converged | [Exp 5B hub](experiments/exp5b/README.md) · [Logs](../experiments/logs/exp5b/) · [Audit](../experiments/audit_exp5b.py) · [Phase 3D-v2](../experiments/logs/exp5b/phase3d_v2/phase3d_v2_nested_summary.json) |
 
 ## Research inventory (separated, no double-counting)
 
@@ -40,7 +41,10 @@ Each path identifies one artifact in the [checksum list](../analysis/checksums.s
 | Exp 5A Phase 4 read-only analysis | Reuses `168` Phase 3 | `0` new | `0` new | Hidden work (`56` pairs), solver-aware OLS (`A–K`), OOF ranking (`28` groups) |
 | Exp 5A Phase 5 (A/B/B2 untimed) | Analytical `VdP` | `48` val + `780` cal | `0` (untimed) | Nested TR convergence (`48/48`), `576` calib + `204` B2 refinement |
 | Exp 5A Phase 5C Method A timed | Analytical `VdP` | `72` unique | `1,080` | `70` new + `2` P3 overlap; `1,440` warmups separate; `0` high-IQR |
-| **Total recorded timing observations** | — | — | **`6,687`** | `5,607` (Exp 1–5A P3) + `1,080` (5A P5C); excl. warmups, calib & `120` baseline diags |
+| Exp 5B Phase 3A pilot (exploratory, separate) | `E3` + Analytical `VdP` | `24` | `120` | `120` warmups separate (`24/24` converged) |
+| Exp 5B Phase 3B full stiffness benchmark | `E3` + Analytical `VdP` | `144` | `2,160` | `2,880` warmups separate (`72` ana, `72` `E3`, `48` FD, `15` rounds) |
+| Exp 5B Phase 3C / 3D / 3D-v2 audit & accuracy | Reuses `144` Phase 3B | `0` new | `0` new | Cost proxies, `10` frozen estimators, `144/144` strict final-two TR validation |
+| **Total recorded timing observations** | — | — | **`8,967`** | `6,687` (Exp 1–5A P5C) + `120` (5B P3A) + `2,160` (5B P3B) |
 
 **Separate counts (not pooled into `2,835`):** `120` historical `lv_h64.pt` baseline diagnostic observations (`1` initial + `3` follow-up sessions); `135` untimed Exp 4B calibration configs (`115` primary + `20` `RK4 linear` diagnostic); `2,230` Exp 4B warmup solves.
 
