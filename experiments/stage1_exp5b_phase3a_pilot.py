@@ -53,12 +53,14 @@ from experiments.stage1_exp5b_phase2g_e3 import (
 from experiments.stage1_exp5b_phase3_benchmark import (
     DEFAULT_ESTIMATORS,
     DEFAULT_MANIFEST,
+    resolve_manifest_checkpoint,
     verify_checkpoint_hash,
     verify_frozen_estimators,
 )
 
-DEFAULT_P1_DIR = ROOT / "runs" / "exp5b_phase1_data" / "pilot_v3"
-DEFAULT_P2G_DIR = ROOT / "runs" / "exp5b_phase2g_e3" / "20261231T102632Z_e3_3model"
+DEFAULT_P1_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase1"
+DEFAULT_P2G_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase2g"
+DEFAULT_CKPT_DIR = DEFAULT_P2G_DIR / "checkpoints"
 MUS = (10, 100)
 SYSTEMS = ("analytical", "E3")
 SOLVERS = ("RK45", "DOP853", "Radau_jac", "Radau_FD", "BDF_jac", "BDF_FD")
@@ -244,13 +246,14 @@ def _apply_frozen_p4_estimators(rows: list[dict[str, Any]], est_path: Path) -> d
     return out
 
 
-def _single_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_str: str, q: Any) -> None:
+def _single_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_str: str, ckpt_dir_str: str, q: Any) -> None:
     """Single-thread pinned CPU worker running untimed diagnostics, microbenchmarks, warmups, and interleaved measured rounds."""
     try:
         set_single_thread()
         t_start_all = time.perf_counter()
         p1 = json.loads((Path(p1_dir_str) / "phase1_dataset_summary.json").read_text(encoding="utf-8"))
         p2g = json.loads((Path(p2g_dir_str) / "phase2g_summary.json").read_text(encoding="utf-8"))
+        ckpt_dir = Path(ckpt_dir_str)
 
         # Load frozen E3 models (float64)
         e3_models: dict[int, tuple[DampingMLP1D, float, float, float]] = {}
@@ -258,8 +261,11 @@ def _single_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_
         for mu in MUS:
             dur_by_mu[mu] = float(p1["by_mu"][str(mu)]["two_cycle_duration"])
             tr = p2g["e3_training"][f"E3_{mu}"]
+            ckpt_path = ckpt_dir / f"vdp_mu{mu}_E3_best.pt"
+            if not ckpt_path.is_file():
+                ckpt_path = resolve_manifest_checkpoint(tr["best_ckpt"])
             m = build_e3_model(seed=42, dtype=torch.float64)
-            m.load_state_dict(torch.load(tr["best_ckpt"], map_location="cpu", weights_only=True))
+            m.load_state_dict(torch.load(ckpt_path, map_location="cpu", weights_only=True))
             m.eval()
             e3_models[mu] = (m, float(tr["x_mean"]), float(tr["x_std"]), float(tr["c_scale"]))
 
@@ -429,15 +435,38 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--p1-dir", type=Path, default=DEFAULT_P1_DIR)
+    parser.add_argument("--p2g-dir", type=Path, default=DEFAULT_P2G_DIR)
+    parser.add_argument("--ckpt-dir", type=Path, default=None)
     args = parser.parse_args(argv)
+
+    p1_dir = args.p1_dir.resolve()
+    p2g_dir = args.p2g_dir.resolve()
+    ckpt_dir = (args.ckpt_dir or (p2g_dir / "checkpoints")).resolve()
+    manifest_path = args.manifest.resolve()
 
     cfgs = build_pilot_24_configs()
     if args.dry_run:
         est = verify_frozen_estimators()
+        man = json.loads(manifest_path.read_text(encoding="utf-8"))
+        ckpts_resolved = {}
+        for mu_s in ("10", "100"):
+            ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
+            if not ck.is_file():
+                ck = resolve_manifest_checkpoint(man["checkpoints"][mu_s]["path"])
+            verify_checkpoint_hash(ck, man["checkpoints"][mu_s]["sha256"])
+            ckpts_resolved[mu_s] = str(ck)
         print(json.dumps({
             "dry_run": True, "configurations": len(cfgs),
             "warmups_total": len(cfgs) * WARMUPS, "measured_total": len(cfgs) * MEASURED,
             "total_solves": len(cfgs) * (WARMUPS + MEASURED),
+            "manifest_path": str(manifest_path),
+            "manifest_sha256": sha256_file(manifest_path),
+            "p1_dir": str(p1_dir),
+            "p2g_dir": str(p2g_dir),
+            "ckpt_dir": str(ckpt_dir),
+            "checkpoints_verified": ckpts_resolved,
             "frozen_estimators_verified": est["verified"],
         }, indent=2))
         return 0
@@ -454,16 +483,19 @@ def main(argv: list[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # Verify all hashes before execution
-    man = json.loads(DEFAULT_MANIFEST.read_text(encoding="utf-8"))
+    man = json.loads(manifest_path.read_text(encoding="utf-8"))
     est = verify_frozen_estimators()
     for mu_s in ("10", "100"):
         ci = man["checkpoints"][mu_s]
-        verify_checkpoint_hash(Path(ci["path"]), ci["sha256"])
+        ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
+        if not ck.is_file():
+            ck = resolve_manifest_checkpoint(ci["path"])
+        verify_checkpoint_hash(ck, ci["sha256"])
 
     print(f"[PREFLIGHT] All hashes verified. Running 24-config pilot in spawned single-thread worker...")
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
-    p = ctx.Process(target=_single_session_worker, args=(cfgs, str(DEFAULT_P1_DIR), str(DEFAULT_P2G_DIR), q))
+    p = ctx.Process(target=_single_session_worker, args=(cfgs, str(p1_dir), str(p2g_dir), str(ckpt_dir), q))
     p.start()
     try:
         res = q.get(timeout=420.0)
@@ -486,7 +518,7 @@ def main(argv: list[str] | None = None) -> int:
             "python": platform.python_version(), "numpy": np.__version__,
             "scipy": scipy.__version__, "torch": torch.__version__,
         },
-        "manifest_sha256": sha256_file(DEFAULT_MANIFEST),
+        "manifest_sha256": sha256_file(manifest_path),
         "frozen_estimators_sha256": est["sha256"],
         "pilot_wall_sec": res["wall_sec"],
         "configurations": len(cfgs),

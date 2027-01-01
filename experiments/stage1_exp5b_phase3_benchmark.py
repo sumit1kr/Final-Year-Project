@@ -32,7 +32,9 @@ if str(ROOT) not in sys.path:
 
 from experiments.stage1_exp5b_phase2g_e3 import DampingMLP1D, e3_jacobian_ad, g1d_np
 
-DEFAULT_MANIFEST = ROOT / "experiments" / "logs" / "exp5b" / "phase3" / "frozen_e3_architecture_manifest.json"
+DEFAULT_MANIFEST = ROOT / "experiments" / "logs" / "exp5b" / "phase3" / "frozen_e3_architecture_manifest_public.json"
+DEFAULT_ORIG_MANIFEST_SIDECAR = ROOT / "experiments" / "logs" / "exp5b" / "phase3" / "frozen_e3_architecture_manifest.json.sha256"
+EXPECTED_ORIG_MANIFEST_SHA = "c9ac0991ec23b0df8b2b30564b1610b454dd5bfa83b37e6b448c27fc0254ce90"
 DEFAULT_ESTIMATORS = ROOT / "experiments" / "logs" / "exp5a" / "phase4_frozen_estimators" / "frozen_phase4_estimators.json"
 MUS = (10, 50, 100)
 SYSTEMS = ("analytical", "E3")
@@ -62,6 +64,12 @@ def verify_checkpoint_hash(ckpt_path: Path, expected_sha256: str) -> bool:
     if actual != expected_sha256.lower():
         raise AssertionError(f"Checkpoint SHA mismatch for {ckpt_path.name}: {actual} != {expected_sha256}")
     return True
+
+
+def resolve_manifest_checkpoint(ckpt_path_str: str, repo_root: Path = ROOT) -> Path:
+    """Resolve a manifest checkpoint path against repo_root independently of CWD."""
+    p = Path(ckpt_path_str)
+    return p if p.is_absolute() else (repo_root / p).resolve()
 
 
 class InstrumentedE3Counter:
@@ -152,13 +160,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run or args.pilot_dry_run:
         est = verify_frozen_estimators(args.estimators)
         man_sha = sha256_file(args.manifest)
+        orig_sha = None
+        if DEFAULT_ORIG_MANIFEST_SIDECAR.is_file():
+            orig_sha = DEFAULT_ORIG_MANIFEST_SIDECAR.read_text(encoding="utf-8").split()[0].strip().lower()
         mat = build_pilot_matrix() if args.pilot_dry_run else build_full_matrix()
         w_sum = sum(r["warmups"] for r in mat)
         m_sum = sum(r["measured"] for r in mat)
         print(json.dumps({
             "dry_run": True,
             "mode": "feasibility_pilot" if args.pilot_dry_run else "full_benchmark",
+            "manifest_path": str(args.manifest),
             "manifest_sha256": man_sha,
+            "original_manifest_sha256_provenance": orig_sha,
             "frozen_estimators_verified": est["verified"],
             "frozen_estimators_sha256": est["sha256"],
             "configurations": len(mat),

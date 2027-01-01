@@ -1,6 +1,7 @@
 """Synthetic regression tests for Experiment 5B Phase 3 benchmark runner & safeguards."""
 from __future__ import annotations
 
+import json
 import os
 import sys
 import tempfile
@@ -17,13 +18,19 @@ if str(ROOT) not in sys.path:
 
 from experiments.stage1_exp5b_phase2g_e3 import build_e3_model, e3_jacobian_fd
 from experiments.stage1_exp5b_phase3_benchmark import (
+    DEFAULT_MANIFEST,
+    DEFAULT_ORIG_MANIFEST_SIDECAR,
+    EXPECTED_ORIG_MANIFEST_SHA,
     InstrumentedE3Counter,
     build_full_matrix,
     build_pilot_matrix,
     main,
+    resolve_manifest_checkpoint,
     verify_checkpoint_hash,
     verify_frozen_estimators,
 )
+from experiments.stage1_exp5b_phase3a_pilot import main as p3a_main
+from experiments.stage1_exp5b_phase3b_full import main as p3b_main
 
 
 class TestExp5BPhase3(unittest.TestCase):
@@ -74,6 +81,37 @@ class TestExp5BPhase3(unittest.TestCase):
         self.assertEqual(main(["--execute"]), 2)
         with mock.patch.dict(os.environ, {"CONFIRM_EXP5B_BENCHMARK": "1"}):
             self.assertEqual(main(["--execute"]), 2)
+
+    def test_sanitized_manifest_portability_and_missing_private_manifest(self):
+        # Default manifest must be the sanitized public manifest, never the removed private file
+        self.assertEqual(DEFAULT_MANIFEST.name, "frozen_e3_architecture_manifest_public.json")
+        self.assertTrue(DEFAULT_MANIFEST.is_file())
+        sidecar_sha = DEFAULT_ORIG_MANIFEST_SIDECAR.read_text(encoding="utf-8").split()[0].strip().lower()
+        self.assertEqual(sidecar_sha, EXPECTED_ORIG_MANIFEST_SHA)
+
+        # Missing manifest must fail loudly
+        with tempfile.TemporaryDirectory() as td:
+            missing = Path(td) / "frozen_e3_architecture_manifest.json"
+            with self.assertRaises(FileNotFoundError):
+                main(["--dry-run", "--manifest", str(missing)])
+
+            # Portable checkpoint resolution must succeed from a different CWD
+            man = json.loads(DEFAULT_MANIFEST.read_text(encoding="utf-8"))
+            prev_cwd = Path.cwd()
+            try:
+                os.chdir(td)
+                for mu_s in ("10", "50", "100"):
+                    rel_p = man["checkpoints"][mu_s]["path"]
+                    self.assertNotIn(":", rel_p)
+                    resolved = resolve_manifest_checkpoint(rel_p)
+                    self.assertTrue(resolved.is_file(), f"Checkpoint missing: {resolved}")
+                    verify_checkpoint_hash(resolved, man["checkpoints"][mu_s]["sha256"])
+                # Default dry-runs for Phase 3, 3A, and 3B must succeed from another CWD
+                self.assertEqual(main(["--dry-run"]), 0)
+                self.assertEqual(p3a_main(["--dry-run"]), 0)
+                self.assertEqual(p3b_main(["--dry-run"]), 0)
+            finally:
+                os.chdir(prev_cwd)
 
 
 if __name__ == "__main__":

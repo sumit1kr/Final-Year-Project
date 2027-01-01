@@ -52,6 +52,7 @@ from experiments.stage1_exp5b_phase2g_e3 import (
 from experiments.stage1_exp5b_phase3_benchmark import (
     DEFAULT_ESTIMATORS,
     DEFAULT_MANIFEST,
+    resolve_manifest_checkpoint,
     verify_checkpoint_hash,
     verify_frozen_estimators,
 )
@@ -62,8 +63,9 @@ from experiments.stage1_exp5b_phase3a_pilot import (
 )
 
 DEFAULT_PROTOCOL = ROOT / "experiments" / "logs" / "exp5b" / "phase3b" / "frozen_phase3b_full_protocol.json"
-DEFAULT_P1_DIR = ROOT / "runs" / "exp5b_phase1_data" / "pilot_v3"
-DEFAULT_P2G_DIR = ROOT / "runs" / "exp5b_phase2g_e3" / "20261231T102632Z_e3_3model"
+DEFAULT_P1_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase1"
+DEFAULT_P2G_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase2g"
+DEFAULT_CKPT_DIR = DEFAULT_P2G_DIR / "checkpoints"
 MUS = (10, 50, 100)
 SYSTEMS = ("analytical", "E3")
 SOLVERS = ("RK45", "DOP853", "Radau_jac", "Radau_FD", "BDF_jac", "BDF_FD")
@@ -152,11 +154,12 @@ def _compute_group_rankings(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return groups
 
 
-def _full_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_str: str, out_dir_str: str, q: Any) -> None:
+def _full_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_str: str, ckpt_dir_str: str, out_dir_str: str, q: Any) -> None:
     try:
         set_single_thread()
         t_all = time.perf_counter()
         out_dir = Path(out_dir_str)
+        ckpt_dir = Path(ckpt_dir_str)
         p1 = json.loads((Path(p1_dir_str) / "phase1_dataset_summary.json").read_text(encoding="utf-8"))
         p2g = json.loads((Path(p2g_dir_str) / "phase2g_summary.json").read_text(encoding="utf-8"))
 
@@ -165,8 +168,11 @@ def _full_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_st
         for mu in MUS:
             dur_by_mu[mu] = float(p1["by_mu"][str(mu)]["two_cycle_duration"])
             tr = p2g["e3_training"][f"E3_{mu}"]
+            ckpt_path = ckpt_dir / f"vdp_mu{mu}_E3_best.pt"
+            if not ckpt_path.is_file():
+                ckpt_path = resolve_manifest_checkpoint(tr["best_ckpt"])
             m = build_e3_model(seed=42, dtype=torch.float64)
-            m.load_state_dict(torch.load(tr["best_ckpt"], map_location="cpu", weights_only=True))
+            m.load_state_dict(torch.load(ckpt_path, map_location="cpu", weights_only=True))
             m.eval()
             e3_models[mu] = (m, float(tr["x_mean"]), float(tr["x_std"]), float(tr["c_scale"]))
 
@@ -340,11 +346,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--execute", action="store_true")
     parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--protocol", type=Path, default=DEFAULT_PROTOCOL)
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--p1-dir", type=Path, default=DEFAULT_P1_DIR)
+    parser.add_argument("--p2g-dir", type=Path, default=DEFAULT_P2G_DIR)
+    parser.add_argument("--ckpt-dir", type=Path, default=None)
     args = parser.parse_args(argv)
+
+    p1_dir = args.p1_dir.resolve()
+    p2g_dir = args.p2g_dir.resolve()
+    ckpt_dir = (args.ckpt_dir or (p2g_dir / "checkpoints")).resolve()
+    manifest_path = args.manifest.resolve()
+    protocol_path = args.protocol.resolve()
 
     cfgs = build_full_144_configs()
     if args.dry_run:
         est = verify_frozen_estimators()
+        man = json.loads(manifest_path.read_text(encoding="utf-8"))
+        ckpts_resolved = {}
+        for mu_s in ("10", "50", "100"):
+            ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
+            if not ck.is_file():
+                ck = resolve_manifest_checkpoint(man["checkpoints"][mu_s]["path"])
+            verify_checkpoint_hash(ck, man["checkpoints"][mu_s]["sha256"])
+            ckpts_resolved[mu_s] = str(ck)
         print(json.dumps({
             "dry_run": True, "configurations": len(cfgs),
             "analytical_configs": sum(1 for c in cfgs if c["system"] == "analytical"),
@@ -352,6 +377,13 @@ def main(argv: list[str] | None = None) -> int:
             "warmups": len(cfgs) * WARMUPS, "measured": len(cfgs) * MEASURED,
             "total_planned_solves": len(cfgs) * (WARMUPS + MEASURED),
             "interleaving_seed": INTERLEAVE_SEED,
+            "protocol_path": str(protocol_path),
+            "manifest_path": str(manifest_path),
+            "manifest_sha256": sha256_file(manifest_path),
+            "p1_dir": str(p1_dir),
+            "p2g_dir": str(p2g_dir),
+            "ckpt_dir": str(ckpt_dir),
+            "checkpoints_verified": ckpts_resolved,
             "frozen_estimators_verified": est["verified"],
         }, indent=2))
         return 0
@@ -368,19 +400,23 @@ def main(argv: list[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # Verify protocol, manifest, checkpoints, and frozen Phase 4 estimators
-    proto_sha = sha256_file(DEFAULT_PROTOCOL)
-    if proto_sha != Path(str(DEFAULT_PROTOCOL) + ".sha256").read_text(encoding="utf-8").split()[0].strip().lower():
+    proto_sha = sha256_file(protocol_path)
+    if proto_sha != Path(str(protocol_path) + ".sha256").read_text(encoding="utf-8").split()[0].strip().lower():
         raise AssertionError("Protocol SHA mismatch")
-    man = json.loads(DEFAULT_MANIFEST.read_text(encoding="utf-8"))
+    man = json.loads(manifest_path.read_text(encoding="utf-8"))
     est = verify_frozen_estimators()
     for mu_s in ("10", "50", "100"):
-        verify_checkpoint_hash(Path(man["checkpoints"][mu_s]["path"]), man["checkpoints"][mu_s]["sha256"])
+        ci = man["checkpoints"][mu_s]
+        ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
+        if not ck.is_file():
+            ck = resolve_manifest_checkpoint(ci["path"])
+        verify_checkpoint_hash(ck, ci["sha256"])
 
     print(f"[PREFLIGHT] Protocol, manifest, 3 E3 checkpoints, and Phase 4 estimators verified.")
     print(f"[EXECUTE] Launching 144-config benchmark (5,040 planned solves) in single-thread worker...")
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
-    p = ctx.Process(target=_full_session_worker, args=(cfgs, str(DEFAULT_P1_DIR), str(DEFAULT_P2G_DIR), str(out_dir), q))
+    p = ctx.Process(target=_full_session_worker, args=(cfgs, str(p1_dir), str(p2g_dir), str(ckpt_dir), str(out_dir), q))
     p.start()
     try:
         res = q.get(timeout=2400.0)
@@ -399,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
     p4_eval = _apply_frozen_p4_estimators(res["rows"], DEFAULT_ESTIMATORS)
     summary = {
         "schema_version": "exp5b_phase3b_full_v1", "created_utc": ts,
-        "protocol_sha256": proto_sha, "manifest_sha256": sha256_file(DEFAULT_MANIFEST),
+        "protocol_sha256": proto_sha, "manifest_sha256": sha256_file(manifest_path),
         "frozen_estimators_sha256": est["sha256"], "interleaving_seed": INTERLEAVE_SEED,
         "environment": {
             "os": platform.platform(), "python": platform.python_version(),

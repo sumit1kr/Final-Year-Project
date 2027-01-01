@@ -59,7 +59,11 @@ jobs:
           python -B experiments/audit_exp5a_phase5c.py
       - name: Run Exp 5B public audit
         run: python -B experiments/audit_exp5b.py
-      - name: Run Exp 5B Phase 3C and 3D regression tests
-        run: python -B -m unittest -v tests/test_exp5b_phase3c.py tests/test_exp5b_phase3d.py
-      - name: Verify Exp 5B Phase 3D-v2 dry-run safeguard
-        run: python -B experiments/stage1_exp5b_phase3d_v2_nested.py --dry-run
+      - name: Run complete Exp 5B regression test discovery
+        run: python -B -m unittest discover -s tests -p "test_exp5b_*.py" -v
+      - name: Verify Exp 5B Phase 3, 3A, 3B and 3D-v2 dry-run safeguards
+        run: |
+          python -B experiments/stage1_exp5b_phase3_benchmark.py --dry-run
+          python -B experiments/stage1_exp5b_phase3a_pilot.py --dry-run
+          python -B experiments/stage1_exp5b_phase3b_full.py --dry-run
+          python -B experiments/stage1_exp5b_phase3d_v2_nested.py --dry-run
