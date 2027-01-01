@@ -1,8 +1,8 @@
 # Experiment 5B · Learned Van der Pol Neural ODE Stiffness Study
 
-[Home](../../../README.md) · [Experiments](../README.md) · [Exp 5A](../exp5a/README.md) · [Status](../../STATUS.md) · [Corrections](../../CORRECTIONS.md)
+[Home](../../../README.md) · [Previous · 5A](../exp5a/README.md) · [Experiments](../README.md) · [Evidence](../../EVIDENCE_INDEX.md) · [Reproduction](../../reproducibility.md) · [Next · 3B / 6A–6B](../../STATUS.md)
 
-> **Status:** **`COMPLETED THROUGH PHASE 3D-V2 (ON BRANCH exp5b/learned-stiffness — NOT YET MERGED)`** — `18` newly trained neural models (+ `3` derived zero-training `E2 Folded`), `120` pilot + `2,160` full benchmark measurements (`144` configs, `144/144` converged), `144/144` strict midpoint-nested Phase 3D-v2 validation (`max delta = 0.6403%`).
+> **Status:** **`COMPLETED & MERGED`** (PR #17, merge commit `af2c4cf30cee22df50e9d8368b9320ba95d92d5e`) — `18` newly trained neural models (+ `3` derived zero-training `E2 Folded`), `24` pilot configurations / `120` measured solves and `144` full configurations / `2,160` measured solves (`144/144` converged), `144/144` strict midpoint-nested Phase 3D-v2 validation (`max final-two delta = 0.6403%`).
 >
 > **Physical-fidelity boundary:** All three frozen `E3` models retain **`STRICT_PHYSICAL_FIDELITY = FAILED`** under the original unaligned two-cycle `L2 <= 0.05` gate (`0.1439`, `0.9263`, `0.9890`) and are used strictly as **`DIAGNOSTIC_COMPUTATIONAL_STUDY = CANDIDATE`** surrogates.
 
@@ -21,14 +21,17 @@
 ## Headline Findings
 
 - **Neural RHS latency:** `E3` RHS (`36.4–37.2 µs`) is **`52.0×–53.1×`** analytical (`0.70 µs`); `E3` AD Jacobian is **`2.55×–2.58×`** `E3` RHS.
-- **Ranking:** Minimum-NFE picks the fastest solver in **`13/24` groups** (`62/333` non-tied inversions).
-- **Transfer:** All `10` frozen Exp 5A estimators fail on `E3` runtime scale (`R² < 0`), while `lin_B` preserves **`12/12` fastest-in-set** ranking.
+- **Ranking:** **`13/24` fastest-in-minimum-NFE-set coverage** (`22/24` minimum-NFE tied groups, `0/24` unique correct selections, `62/333` non-tied pairwise inversions).
+- **Transfer:** All `10` frozen Exp 5A estimators fail on `E3` runtime scale (`R² < 0`, direct prediction `R²` distinguished from squared correlation), while linear `B` achieves **`12/12` `E3` fastest-in-set coverage, including `8` tied groups**.
 - **Corrected validation (Phase 3D-v2):** `144/144` strict final-two converged (`Radau` vs `DOP853` `4.984e-10`), `11` eligibility changes, `3` winner changes vs `300`-pt grid.
 
 ## Verification (Zero Private `runs/` Required)
 
 ```sh
 python -B experiments/audit_exp5b.py
-python -B -m unittest -v tests/test_exp5b_phase3c.py tests/test_exp5b_phase3d.py
+python -B -m unittest discover -s tests -p "test_exp5b_*.py" -v
+python -B experiments/stage1_exp5b_phase3_benchmark.py --dry-run
+python -B experiments/stage1_exp5b_phase3a_pilot.py --dry-run
+python -B experiments/stage1_exp5b_phase3b_full.py --dry-run
 python -B experiments/stage1_exp5b_phase3d_v2_nested.py --dry-run
 ```

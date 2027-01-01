@@ -11,12 +11,12 @@
 
 All `10` frozen Exp 5A Phase 4 estimators (`Models A–E`, linear & log, SHA-256 `33dfc838...`) were evaluated on `E3` **without refitting**:
 
-- **Runtime-scale accuracy:** **`10/10` negative `R²`** on `E3` (`-0.142` to `-0.036`, `MAPE = 75.6%–101.1%`). Analytical wall-clock coefficients cannot predict neural runtime magnitude because RHS evaluation is `52×–53×` more expensive.
-- **Ordinal ranking transfer:** `lin_B_nfe_njev_nlu` still achieves **`12/12` fastest-in-set** on `E3` (max expected regret `0.839%`, max pessimistic regret `1.678%`).
+- **Runtime-scale accuracy (direct prediction `R²`, not squared correlation):** **`10/10` negative `R²`** on `E3` (`-0.142` to `-0.036`, `MAPE = 75.6%–101.1%`). Analytical wall-clock coefficients cannot predict neural runtime magnitude because RHS evaluation is `52×–53×` more expensive.
+- **Ordinal ranking transfer (distinct from runtime estimation):** Linear `B` (`lin_B_nfe_njev_nlu`) achieves **`12/12` `E3` fastest-in-set coverage, including `8` tied groups** (max expected regret `0.839%`, max pessimistic regret `1.678%`).
 
 ## AD vs FD Paired Bootstrap (`20,000` resamples, `FD − jac`)
 
 - **Analytical:** `Radau` `11/12` above zero (`FD` slower), `BDF` `6/12` above zero, `0` below zero.
 - **Neural `E3`:** `Radau` **`8/12` below zero (`FD` faster)**, `BDF` `0/12` below zero (`12/12` spanning zero).
 
-Evidence: [phase3c_audit_summary.json](../../../experiments/logs/exp5b/phase3c/phase3c_audit_summary.json) · [phase3c_closure_summary.json](../../../experiments/logs/exp5b/phase3c/phase3c_closure_summary.json) · [14_p5_vs_measured_runtime.png](../../../experiments/logs/exp5b/phase3b/plots/14_p5_vs_measured_runtime.png).
+Evidence: [phase3c_audit_summary.json](../../../experiments/logs/exp5b/phase3c/phase3c_audit_summary.json) · [phase3c_closure_summary.json](../../../experiments/logs/exp5b/phase3c/phase3c_closure_summary.json) · [phase3d_accuracy_summary.json (20,000-resample bootstrap)](../../../experiments/logs/exp5b/phase3d/phase3d_accuracy_summary.json) · [14_p5_vs_measured_runtime.png](../../../experiments/logs/exp5b/phase3b/plots/14_p5_vs_measured_runtime.png).

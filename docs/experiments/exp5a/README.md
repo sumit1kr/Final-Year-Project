@@ -1,6 +1,6 @@
 # Experiment 5A · Analytical Van der Pol Stiffness Study
 
-[Experiment index](../README.md) · [Home](../../../README.md) · [Previous · 4B](../exp4b/README.md) · [Status](../../STATUS.md) · [Evidence](../../EVIDENCE_INDEX.md)
+[Experiment index](../README.md) · [Home](../../../README.md) · [Previous · 4B](../exp4b/README.md) · [Next · 5B](../exp5b/README.md) · [Status](../../STATUS.md) · [Evidence](../../EVIDENCE_INDEX.md) · [Reproduction](../../reproducibility.md)
 
 **Status:** **`COMPLETED & INDEPENDENTLY AUDITED`** (Phase 3 full `168`-config benchmark: `3,360` warmups + **`2,520` recorded measured solves** = `5,880` executions, `168/168` `SUCCESS`, `443.97 s` wall time, `166/168` configs with `IQR/median ≤ 10%`). Pilot (`36` configs, `252` measured obs) and reference checks are preserved strictly separately.
 
@@ -75,5 +75,5 @@ python -B -m unittest -v tests/test_exp5a_correctness.py
 ## 8. Scope Boundaries & Next Steps
 
 - **Established:** On analytical 2D Van der Pol (`SciPy 1.17.1`, single CPU thread), NFE alone fails dramatically across stiffness regimes due to implicit linear-algebra cost, uncounted finite-difference Jacobian calls, and unequal achieved accuracy.
-- **Not established:** Exact operation-level runtime shares (`njev`/`nlu`), learned Neural ODE stiffness behavior (**Exp 5B**), extreme 3D multiscale kinetics (**Exp 6**), or GPU/other-library behavior.
-- **Recommended next:** Separate **matched-accuracy stiffness follow-up** on `5A-II` (`μ = 10, 25, 50, 100`) before training/re-validating the **Exp 5B** Neural ODE cohort.
+- **Not established:** Exact operation-level runtime shares (`njev`/`nlu`), arbitrary unconstrained stiff Neural ODEs, extreme 3D multiscale kinetics (**Exp 6**, planned/blocked), or GPU/other-library behavior.
+- **Subsequent outcome (January 2027):** Both the matched-accuracy stiffness study (**[Phase 5](phase5/README.md)**, PR #16) and the structured diagnostic learned Van der Pol study (**[Exp 5B](../exp5b/README.md)**, PR #17 `af2c4cf`) are now **completed and merged**. Note: Exp 5A Phase 5 Part B (`proposed_phase5b_protocol.md`) is distinct from Experiment 5B.

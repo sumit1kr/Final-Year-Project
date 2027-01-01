@@ -136,7 +136,7 @@ Using the existing pooled Leave-One-Mu-Out (`LOMO`) predictions (**post-solve co
 
 - **Single missed group for Log D & Log E (`5A-I primary μ=10`):** Actual fastest is `DOP853` (`10.479 ms`, predicted `10.487 ms`), while `RK45` (`10.701 ms`, **`+2.13%`** slower) was predicted slightly faster (`10.266 ms`). Both models cleanly separate explicit (`~10.5 ms`) from implicit (`~40–45 ms`) solvers.
 - **Zero ranking gain from `Log D → Log E`:** Adding `njev + nlu` after solver-specific NFE slopes leaves every ranking metric unchanged (`20/28` unique, `27/28` in-set, `7` ties, `18/28` TC, `10` inversions, `0.59%` exp mean penalty).
-- **Equal-tolerance vs matched-accuracy:** All rankings above reflect **equal-tolerance** runs (`primary`/`secondary`), where `BDF` and `Radau` achieve vastly different accuracies; matched-accuracy stiffness rankings remain future work ([proposed protocol](proposed_matched_accuracy_protocol.md)).
+- **Equal-tolerance vs matched-accuracy:** All rankings above reflect **equal-tolerance** runs (`primary`/`secondary`), where `BDF` and `Radau` achieve vastly different accuracies. *(Subsequent outcome: analytical matched-accuracy stiffness rankings were later executed in [Phase 5](phase5/README.md), PR #16; the earlier [proposed protocol](proposed_matched_accuracy_protocol.md) is preserved as historical planning.)*
 
 ![Ranking selection coverage](../../figures/exp5a_phase4_ranking/01_ranking_selection_coverage.png)
 

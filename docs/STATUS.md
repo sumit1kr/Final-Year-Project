@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [All 13 subdivisions](experiments/README.md) · [Corrections](CORRECTIONS.md)
 
-**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & MERGED`** (PR #16; Phase 3 `168` configs / `2,520` measured solves; Phase 5 `72` configs / `1,080` measured solves). **[Experiment 5B (learned Van der Pol stiffness)](experiments/exp5b/README.md):** **`COMPLETED THROUGH PHASE 3D (branch exp5b/learned-stiffness, unmerged)`** (`18` newly trained models + `3` derived `E2 Folded`; `120` pilot + `2,160` full benchmark measurements, `144/144` converged, `144/144` strict midpoint-nested final-two TR-validated in Phase 3D-v2; `E3` `STRICT_PHYSICAL_FIDELITY = FAILED`, `DIAGNOSTIC_COMPUTATIONAL_STUDY = CANDIDATE`). Cumulative recorded timings: **`8,967`** (`6,687` + `120` + `2,160`). **Exp 4B / 4A / 3A:** `COMPLETED & MERGED`. **Exp 3B / 6:** `PLANNED / BLOCKED`.
+**January 2027 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & MERGED`** (PR #16; Phase 3 `168` configs / `2,520` measured solves; Phase 5 `72` configs / `1,080` measured solves). **[Experiment 5B (learned Van der Pol stiffness)](experiments/exp5b/README.md):** **`COMPLETED & MERGED`** (PR #17, merge commit `af2c4cf30cee22df50e9d8368b9320ba95d92d5e`; `18` newly trained models + `3` derived `E2 Folded`; `24` pilot configs / `120` measured solves + `144` full configs / `2,160` measured solves, `144/144` converged, `144/144` strict midpoint-nested final-two TR-validated in Phase 3D-v2; `E3` `STRICT_PHYSICAL_FIDELITY = FAILED`, `DIAGNOSTIC_COMPUTATIONAL_STUDY = CANDIDATE`). Cumulative recorded measured observations (reconstructed from raw timing arrays): **`8,967`**. **Exp 4B / 4A / 3A:** `COMPLETED & MERGED`. **Exp 3B / 6:** `PLANNED / BLOCKED`.
 
 | Period | Research progression and original sources |
 |---|---|
@@ -11,12 +11,13 @@
 | 16 September | [Architecture reconciliation](architecture_decision_record.md) and [three baseline series](experiments/exp1/README.md). |
 | 17 September | [Solver comparison](experiments/exp2a.md) and [width proposal](experiments/phase1_exp3_model_complexity_protocol.md). |
 | December review | Completed and merged [Exp 3A pilot & final multi-seed width scaling](experiments/exp3a/README.md) (PR #8: `15` trained, `11` validated, `330` measured solves), [Exp 4A tolerance & precision sensitivity](experiments/exp4a/README.md) (PR #9: `20` configs, `300` measured solves), and [Exp 4B matched-accuracy solver comparison](experiments/exp4b/README.md) (PR #10: `135` calibration configs; `2,230` warmups + `1,620` recorded measured solves = `3,850` total benchmark executions). |
+| December 2026 – January 2027 | Completed and merged [Exp 5A analytical Van der Pol stiffness](experiments/exp5a/README.md) (PR #16: `168` full configs / `2,520` solves, Phase 4 read-only cost/ranking audit, Phase 5 matched-accuracy `72` configs / `1,080` solves) and [Exp 5B learned Van der Pol `E3` stiffness](experiments/exp5b/README.md) (PR #17, `af2c4cf`: `18` trained + `3` derived `E2 Folded`, `24` pilot / `120` solves, `144` full / `2,160` solves, Phase 3D-v2 strict midpoint-nested `144/144` convergence). |
 
 ## Open questions
 
 1. Recover the source of the 2A accuracy table (`COR-005`: reconciled in PR #5; exact original script/revision remains unconfirmed).
 2. Confirm how to handle missing historical training histories and learned stiffness evidence.
-3. Decide on optional **`W16/W32` diagnostic benchmarking** (`OPTIONAL — NOT EXECUTED`), **Experiment 3B depth scaling** (`PLANNED / NOT EXECUTED`), and **Exp 6 multiscale kinetics** (`PLANNED / BLOCKED`). **[Exp 5B learned Van der Pol stiffness](experiments/exp5b/README.md)** is completed through Phase 3D on branch `exp5b/learned-stiffness` (not yet merged).
+3. Decide on optional **`W16/W32` diagnostic benchmarking** (`OPTIONAL — NOT EXECUTED`), **Experiment 3B depth scaling** (`PLANNED / NOT EXECUTED`), and **Exp 6 multiscale kinetics** (`6A` learned Robertson failure characterization, `6B` analytical Robertson implicit reference; `PLANNED / BLOCKED`). **[Exp 5B learned Van der Pol stiffness](experiments/exp5b/README.md)** is completed and merged via PR #17 (`af2c4cf`).
 4. Complete the literature synthesis before making a broad novelty claim.
 
 [Research boundaries](research/approved_scope.md) · [Evidence and earlier records](EVIDENCE_INDEX.md)
