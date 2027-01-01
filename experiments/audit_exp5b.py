@@ -11,9 +11,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from experiments.audit_exp5b_phase3c import run_audit as run_phase3c_audit
+
 PUB_DIR = ROOT / "experiments" / "logs" / "exp5b"
 EST_PATH = ROOT / "experiments" / "logs" / "exp5a" / "phase4_frozen_estimators" / "frozen_phase4_estimators.json"
 EXPECTED_EST_SHA = "33dfc83869fd67098538669d4f71ae24d908f79a47165a6df929dc485d189f17"
@@ -40,36 +43,36 @@ def audit_public_exp5b(pub_dir: Path = PUB_DIR) -> dict[str, Any]:
     if sha256_file(EST_PATH) != EXPECTED_EST_SHA:
         raise AssertionError("Frozen Phase 4 estimator SHA mismatch")
 
-    # 3. Verify E3 checkpoints match frozen architecture manifest
-    man = json.loads((pub_dir / "phase3" / "frozen_e3_architecture_manifest.json").read_text(encoding="utf-8"))
+    # 3. Verify E3 checkpoints match sanitized public frozen architecture manifest
+    man_pub = json.loads((pub_dir / "phase3" / "frozen_e3_architecture_manifest_public.json").read_text(encoding="utf-8"))
     for mu in ("10", "50", "100"):
-        ckpt = pub_dir / "phase2g" / "checkpoints" / f"vdp_mu{mu}_E3_best.pt"
-        if sha256_file(ckpt) != man["checkpoints"][mu]["sha256"]:
+        ckpt = ROOT / man_pub["checkpoints"][mu]["path"]
+        if sha256_file(ckpt) != man_pub["checkpoints"][mu]["sha256"]:
             raise AssertionError(f"E3 checkpoint SHA mismatch for mu={mu}")
+        if ":" in man_pub["checkpoints"][mu]["path"] or "\\" in man_pub["checkpoints"][mu]["path"]:
+            raise AssertionError(f"Non-portable path in sanitized manifest for mu={mu}")
 
-    # 4. Verify Phase 3B inventory (144 configs, 72/72, 48 FD, 2,160 raw timings, 15 rounds)
-    p3b = json.loads((pub_dir / "phase3b" / "phase3b_full_summary.json").read_text(encoding="utf-8"))
-    rows = p3b["rows"]
-    if len(rows) != 144:
-        raise AssertionError(f"Expected 144 Phase 3B configs, got {len(rows)}")
-    if sum(1 for r in rows if r["system"] == "analytical") != 72:
-        raise AssertionError("Expected 72 analytical configs")
-    if sum(1 for r in rows if r["system"] == "E3") != 72:
-        raise AssertionError("Expected 72 E3 configs")
-    if sum(1 for r in rows if r["jac_mode"] == "finite_diff") != 48:
-        raise AssertionError("Expected 48 FD configs")
-    with (pub_dir / "phase3b" / "execution_order.jsonl").open("r", encoding="utf-8") as f:
-        entries = [json.loads(ln) for ln in f if ln.strip()]
-    if len(entries) != 2160:
-        raise AssertionError(f"Expected 2,160 JSONL entries, got {len(entries)}")
-
-    # 5. Verify Phase 3C ranking reconstruction & Phase 3D 144/144 quadrature convergence
-    p3c = json.loads((pub_dir / "phase3c" / "phase3c_audit_summary.json").read_text(encoding="utf-8"))
-    rk = p3c["part2_nfe_ranking"]
+    # 4. Run full Phase 3C independent read-only audit against public Phase 3B files
+    p3c_live = run_phase3c_audit(pub_dir / "phase3b", EST_PATH)
+    inv = p3c_live["part1_inventory"]
+    rk = p3c_live["part2_nfe_ranking"]
+    assert inv["total_unique_configs"] == 144 and inv["analytical_configs"] == 72 and inv["e3_configs"] == 72
+    assert inv["fd_configs_verified"] == 48 and inv["logged_measured_entries"] == 2160
     assert rk["groups"] == 24 and rk["non_tie_pairs"] == 333 and rk["pairwise_inversions"] == 62 and rk["fastest_in_set"] == 13
 
-    p3d = json.loads((pub_dir / "phase3d" / "phase3d_accuracy_summary.json").read_text(encoding="utf-8"))
-    assert p3d["configs_validated"] == 144 and p3d["quad_converged_count"] == 144
+    # 5. Verify Phase 3D v1 preserved & Phase 3D v2 strict midpoint-nested final-two convergence
+    p3d_v1 = json.loads((pub_dir / "phase3d" / "phase3d_accuracy_summary.json").read_text(encoding="utf-8"))
+    assert p3d_v1["configs_validated"] == 144
+
+    p3d_v2 = json.loads((pub_dir / "phase3d_v2" / "phase3d_v2_nested_summary.json").read_text(encoding="utf-8"))
+    assert p3d_v2["configs_validated"] == 144
+    assert p3d_v2["final_two_converged_count"] == 144
+    assert p3d_v2["strict_midpoint_nesting_asserted"] is True
+    assert p3d_v2["mu100_ana_2cyc_radau_vs_dop853_rel_l2"] < 1e-9
+    for r in p3d_v2["validation_records"]:
+        d = r["deltas"]
+        if len(d) < 2 or not (d[-1] < 0.01 and d[-2] < 0.01):
+            raise AssertionError(f"Phase 3D v2 failed final-two convergence: {r['config_id']} deltas={d}")
 
     return {
         "status": "PASS",
@@ -77,7 +80,9 @@ def audit_public_exp5b(pub_dir: Path = PUB_DIR) -> dict[str, Any]:
         "e3_checkpoints_verified": 3,
         "phase3b_configs": 144,
         "phase3b_measured_solves": 2160,
-        "phase3d_quad_converged": 144,
+        "phase3c_live_inversions": rk["pairwise_inversions"],
+        "phase3d_v2_final_two_converged": 144,
+        "mu100_ana_2cyc_radau_vs_dop853_rel_l2": p3d_v2["mu100_ana_2cyc_radau_vs_dop853_rel_l2"],
     }
 
 

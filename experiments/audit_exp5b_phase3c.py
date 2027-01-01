@@ -25,7 +25,7 @@ import numpy as np
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_P3B_DIR = ROOT / "runs" / "exp5b_phase3b_full" / "20270101T050951Z_full_144cfg"
+DEFAULT_P3B_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase3b"
 DEFAULT_EST_PATH = ROOT / "experiments" / "logs" / "exp5a" / "phase4_frozen_estimators" / "frozen_phase4_estimators.json"
 EXPECTED_EST_SHA = "33dfc83869fd67098538669d4f71ae24d908f79a47165a6df929dc485d189f17"
 

@@ -35,8 +35,8 @@ from experiments.stage1_exp5b_phase2_train import build_transition_grid, set_sin
 from experiments.stage1_exp5b_phase2g_e3 import build_e3_model
 from experiments.stage1_exp5b_phase3a_pilot import _make_system_fns
 
-DEFAULT_P1_DIR = ROOT / "runs" / "exp5b_phase1_data" / "pilot_v3"
-DEFAULT_P2G_DIR = ROOT / "runs" / "exp5b_phase2g_e3" / "20261231T102632Z_e3_3model"
+DEFAULT_P1_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase1"
+DEFAULT_P2G_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase2g"
 THRESHOLDS = (1e-2, 1e-3, 1e-4)
 FLOOR = 1e-12
 

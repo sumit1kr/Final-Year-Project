@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [All 13 subdivisions](experiments/README.md) · [Corrections](CORRECTIONS.md)
 
-**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & MERGED`** (PR #16; Phase 3 `168` configs / `2,520` measured solves; Phase 5 `72` configs / `1,080` measured solves). **[Experiment 5B (learned Van der Pol stiffness)](experiments/exp5b/README.md):** **`COMPLETED THROUGH PHASE 3D (branch exp5b/learned-stiffness, unmerged)`** (`18` newly trained models + `3` derived `E2 Folded`; `120` pilot + `2,160` full benchmark measurements, `144/144` converged, `144/144` TR-validated; `E3` `STRICT_PHYSICAL_FIDELITY = FAILED`, `DIAGNOSTIC_COMPUTATIONAL_STUDY = CANDIDATE`). Cumulative recorded timings: **`8,967`** (`6,687` + `120` + `2,160`). **Exp 4B / 4A / 3A:** `COMPLETED & MERGED`. **Exp 3B / 6:** `PLANNED / BLOCKED`.
+**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & MERGED`** (PR #16; Phase 3 `168` configs / `2,520` measured solves; Phase 5 `72` configs / `1,080` measured solves). **[Experiment 5B (learned Van der Pol stiffness)](experiments/exp5b/README.md):** **`COMPLETED THROUGH PHASE 3D (branch exp5b/learned-stiffness, unmerged)`** (`18` newly trained models + `3` derived `E2 Folded`; `120` pilot + `2,160` full benchmark measurements, `144/144` converged, `144/144` strict midpoint-nested final-two TR-validated in Phase 3D-v2; `E3` `STRICT_PHYSICAL_FIDELITY = FAILED`, `DIAGNOSTIC_COMPUTATIONAL_STUDY = CANDIDATE`). Cumulative recorded timings: **`8,967`** (`6,687` + `120` + `2,160`). **Exp 4B / 4A / 3A:** `COMPLETED & MERGED`. **Exp 3B / 6:** `PLANNED / BLOCKED`.
 
 | Period | Research progression and original sources |
 |---|---|

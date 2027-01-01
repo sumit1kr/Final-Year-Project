@@ -2,7 +2,7 @@
 
 [Home](../../../README.md) · [Experiments](../README.md) · [Exp 5A](../exp5a/README.md) · [Status](../../STATUS.md) · [Corrections](../../CORRECTIONS.md)
 
-> **Status:** **`COMPLETED THROUGH PHASE 3D (ON BRANCH exp5b/learned-stiffness — NOT YET MERGED)`** — 18 newly trained models (+ 3 derived zero-training `E2 Folded` checkpoints), 120 pilot measurements (`Phase 3A`), 2,160 full benchmark measurements (`Phase 3B`, `144/144` converged), independent cost-proxy & frozen-estimator audit (`Phase 3C`), and `144/144` nested transition-resolved accuracy validation (`Phase 3D`).
+> **Status:** **`COMPLETED THROUGH PHASE 3D-V2 (ON BRANCH exp5b/learned-stiffness — NOT YET MERGED)`** — 18 newly trained models (+ 3 derived zero-training `E2 Folded` checkpoints), 120 pilot measurements (`Phase 3A`), 2,160 full benchmark measurements (`Phase 3B`, `144/144` converged), independent cost-proxy & frozen-estimator audit (`Phase 3C`), preserved `Phase 3D` v1 (`10/144` failed strict final-two check), and corrected `Phase 3D-v2` strict midpoint-nested accuracy validation (`144/144` final-two converged).
 >
 > **Important physical-fidelity boundary:** All three selected `E3` models retain **`STRICT_PHYSICAL_FIDELITY = FAILED`** under the original unaligned two-cycle `L2 <= 0.05` gate (`0.1439`, `0.9263`, `0.9890`) and are classified strictly as **`DIAGNOSTIC_COMPUTATIONAL_STUDY = CANDIDATE`**. `E3` embeds Van der Pol structural prior knowledge (`dx/dt = v; dv/dt = -x + v * g_theta(x)`).
 
@@ -29,7 +29,8 @@ How does stiffness affect the relationship between reported NFE and actual CPU w
 | Phase 3A | `24`-config feasibility pilot (`120` warmups + `120` measured) | `0` | `experiments/logs/exp5b/phase3a/` |
 | Phase 3B | `144`-config full benchmark (`2,880` warmups + `2,160` measured, `15` rounds) | `0` | `experiments/logs/exp5b/phase3b/` |
 | Phase 3C | Cost proxies `P1–P5`, `10` frozen Phase 4 estimators, regret, bootstrap | `0` | `experiments/logs/exp5b/phase3c/` |
-| Phase 3D | Untimed nested transition-resolved accuracy validation (`144/144` converged) | `0` | `experiments/logs/exp5b/phase3d/` |
+| Phase 3D (v1) | Original transition-resolved validation (preserved; `10/144` failed strict final-two check) | `0` | `experiments/logs/exp5b/phase3d/` |
+| Phase 3D-v2 | Strict midpoint-nested validation (`144/144` final-two converged; `Radau` vs `DOP853` `4.984e-10`) | `0` | `experiments/logs/exp5b/phase3d_v2/` |
 | **Total** | **`E2 Folded` (3 checkpoints) are derived zero-training artifacts** | **`18`** | `experiments/logs/exp5b/` |
 
 ## 3. Surrogate Development Story
@@ -61,7 +62,7 @@ How does stiffness affect the relationship between reported NFE and actual CPU w
 - **AD vs FD paired bootstrap (`20,000` resamples, deterministic per-pair seed, `FD - jac`):**
   - Analytical: `Radau` `11/12` above zero (`FD` slower), `BDF` `6/12` above zero, `0` below zero.
   - Neural `E3`: `Radau` **`8/12` below zero (`FD` faster)**, `BDF` `0/12` below zero (`12/12` spanning zero).
-- **Transition-resolved accuracy validation (Phase 3D):** `144/144` converged under nested `1x..16x` refinement (`147.5s`); `11/432` eligibility flips and `1/24` winner change per threshold (`mu100_E3_primary_two_cycle @1e-3`: `NONE -> Radau_FD`). All seven core conclusions survive.
+- **Transition-resolved accuracy validation (Phase 3D-v2):** Original Phase 3D v1 is preserved byte-exact (`10/144` failed strict final-two check due to grid redetection jumping at `8x`). Corrected strict midpoint-nested `Phase 3D-v2` (`175.7s`, intervals frozen once) achieves **`144/144` final-two converged** (`<= 0.0001%` for all `12` `mu=100` analytical `two_cycle` configs; `Radau` vs `DOP853` `rel_L2 = 4.984e-10`), with **3 winner changes vs the `300`-pt grid**: `1e-2` (`mu100_analytical_secondary_two_cycle`: `BDF_jac → Radau_jac`), `1e-3` (`mu100_E3_primary_two_cycle`: `NONE → Radau_FD`), and `1e-4` (`mu100_analytical_primary_two_cycle`: `Radau_jac → NONE`). All seven core conclusions survive.
 
 ## 5. Limitations
 
@@ -74,7 +75,7 @@ How does stiffness affect the relationship between reported NFE and actual CPU w
 
 ```bash
 python -B experiments/audit_exp5b.py
-python -B -m unittest -v tests/test_exp5b_phase3d.py
+python -B -m unittest -v tests/test_exp5b_phase3c.py tests/test_exp5b_phase3d.py
 ```
 
 Key scripts: `stage1_exp5b_phase1_datasets.py`, `stage1_exp5b_phase2_train.py`, `stage1_exp5b_phase2b_diagnose.py`, `stage1_exp5b_phase2c_ablation.py`, `stage1_exp5b_phase2d_structural.py`, `stage1_exp5b_phase2e_structured.py`, `stage1_exp5b_phase2f_diagnose.py`, `stage1_exp5b_phase2g_e3.py`, `stage1_exp5b_phase3_closure.py`, `stage1_exp5b_phase3a_pilot.py`, `stage1_exp5b_phase3b_full.py`, `stage1_exp5b_phase3d_accuracy.py`, `audit_exp5b.py`, `audit_exp5b_phase3c.py`, `audit_exp5b_phase3c_closure.py`.
