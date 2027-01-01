@@ -121,6 +121,20 @@ python -B -m unittest -v tests/test_exp5a_phase5a.py tests/test_exp5a_phase5b.py
 
 `audit_exp5a.py` uses only the Python standard library to verify Phase 1/1B strict `8/14` preservation, `DOP853` `μ=50/100` cross-checks, Phase 2 pilot (`36` configs, `252` obs, separate), Phase 3 full matrix (`168` configs, `3,360` warmups, `2,520` measured obs, `5,880` executions), CSV/JSON parity, hidden FD evals, tie-aware min-NFE rankings (`15/28` tied groups, `13/28` fastest-in-set), crossover brackets, dense `2k/10k/20k` grid convergence, and descriptive bootstrap 95% CIs on `μ=10` penalties.
 
+## Experiment 5B (COMPLETED THROUGH PHASE 3D-V2 — unmerged branch)
+
+### Read-only audit, tests & dry-run verification (zero private `runs/` required)
+
+```sh
+python -B experiments/audit_exp5b.py
+python -B -m unittest -v tests/test_exp5b_phase3c.py tests/test_exp5b_phase3d.py
+python -B experiments/stage1_exp5b_phase3d_v2_nested.py --dry-run
+```
+
+`audit_exp5b.py` verifies `public_checksums.sha256`, the sanitized portable manifest `experiments/logs/exp5b/phase3/frozen_e3_architecture_manifest_public.json` (never the raw absolute-path manifest), all `3` `E3` checkpoints, live `audit_exp5b_phase3c.run_audit()` reconstruction (`144` configs, `48` FD, `2,160` solves, `62` inversions), and strict `144/144` Phase 3D-v2 final-two convergence, ID parity, finite nonnegative deltas, NFE/runtime parity, and threshold winners.
+
+Fresh Phase 3D-v2 execution (only when explicitly authorized) requires `--execute` with `CONFIRM_EXP5B_PHASE3D_V2=1` and writes to an isolated timestamped `runs/exp5b_phase3d_v2/<UTC>/` directory by default (rejecting existing non-empty directories).
+
 ## Future authorized execution only
 
 Check [current restrictions](STATUS.md) first. Both [1](../experiments/stage1_exp1_runner.py#L1020) and [2A](../experiments/stage1_exp2a_runner.py#L1271) print help without an action. Their default logger paths overlap historical evidence. **Always supply a fresh output directory.** The original runners do not enforce this. Never reuse a run directory, point it into tracked evidence or follow a link to a protected folder. Only use trusted checkpoint and tensor inputs. Self-tests also load tensors.

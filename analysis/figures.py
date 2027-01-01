@@ -199,9 +199,9 @@ diagram_workflow("D01", "Complete Neural ODE research workflow (completed & plan
      ("Exp 1A–1C", "Within-series\nNFE vs time"), ("Exp 2A", "7 solvers on\nfixed LV net"),
      ("Exp 3A", "Width scaling\n15 models (3 seeds)")],
     [("Exp 4A", "Tolerance &\nfloat32/float64"), ("Exp 4B", "Matched accuracy\nMethods A & B"),
-     ("Exp 5A", "VdP stiffness\n168 configs"), ("Findings", "NFE fails across\nsolver & stiffness"),
-     ("Future Work", "Exp 5B, 3B,\nExp 6A–6B")]],
-    "Read each row left to right; dashed arrows connect each row's end to the next row's start. Completed: Exp 1A–1C, 2A, 3A, 4A, 4B, 5A. Planned/Deferred: Exp 2B, 2C, 3B, 5B, 6A–6B.")
+     ("Exp 5A", "VdP stiffness\n168 configs"), ("Exp 5B", "Learned VdP E3\n144 configs"),
+     ("Future Work", "Exp 3B,\nExp 6A–6B")]],
+    "Read each row left to right; dashed arrows connect rows. Completed: Exp 1A–1C, 2A, 3A, 4A, 4B, 5A, 5B (unmerged branch).\nPlanned/Deferred: Exp 2B, 2C, 3B, 6A–6B.")
 
 if args.only == "D01":
     raise SystemExit(0)

@@ -49,7 +49,7 @@ We chose [five key references](literature/README.md#why-these-five) to guide our
 
 We expected that more calls would take more time **within the same setup**, but each solver might have a different time cost per call.
 
-We tested this by changing the workload first (1A–1C), the solver second (2A), network width in [Experiment 3A](docs/experiments/exp3a/README.md), numerical tolerance and precision in [Experiment 4A](docs/experiments/exp4a/README.md), and matched-accuracy solver comparison in [Experiment 4B](docs/experiments/exp4b/README.md). Depth scaling (Exp 3B) and stiffness studies (Exp 5/6) are planned next.
+We tested this by changing the workload first (1A–1C), the solver second (2A), network width in [Experiment 3A](docs/experiments/exp3a/README.md), numerical tolerance and precision in [Experiment 4A](docs/experiments/exp4a/README.md), matched-accuracy solver comparison in [Experiment 4B](docs/experiments/exp4b/README.md), analytical stiffness in [Experiment 5A](docs/experiments/exp5a/README.md), and learned Van der Pol stiffness in [Experiment 5B](docs/experiments/exp5b/README.md). Depth scaling (Exp 3B) and chemical stiffness (Exp 6) are planned next.
 
 [Research plan and scope](docs/research/approved_scope.md)
 
@@ -59,7 +59,7 @@ For each test, we recorded the number of calls and the time the CPU took to fini
 
 After 20 warm-up runs, we timed 15 runs per setting. Sorting these times and taking the middle one gives the **median**. One unusually slow run has little effect on it. *(In [Experiment 4B](docs/experiments/exp4b/README.md), the larger preliminary screening step used 10 warm-ups and 7 measured solves per candidate; both main comparison runs used 20 warm-ups and 15 measured solves.)*
 
-![Complete research workflow from problem statement through completed Experiments 1A–4B to planned future work](docs/figures/D01.png)
+![Complete research workflow from problem statement through completed Experiments 1A–5B to planned future work](docs/figures/D01.png)
 
 [What the timer includes](docs/methods.md#what-the-clock-measures)
 
@@ -74,7 +74,7 @@ We chose systems whose equations are already known. That gave us a way to genera
 | Van der Pol | An oscillator | Study how sharp changes affect a solver. |
 | Robertson | Chemical reactions | Explore reactions that happen at very different speeds. |
 
-The completed timing studies used **LV and FHN**.
+The completed neural-timing studies used **LV and FHN** (Exp 1–4B) and **Van der Pol** (Exp 5A analytical; Exp 5B learned `E3` diagnostic surrogate).
 
 [View the data, equations and plots](docs/methods.md#reference-solutions)
 
@@ -109,7 +109,8 @@ Combining the output scores can hide a poor prediction for one population. The o
 | [3A · width scaling done](docs/experiments/exp3a/README.md) | `5 × 3` fresh LV models (`11` validated, `22` configs, `330` solves): `+6.73%` RK4 runtime at fixed `800` NFE (`W64→W256`), `11/11` Dopri5/RK4 inversions (`1.66×–1.80×`). | **Final multi-seed width study completed.** Exp 3B (depth) planned. |
 | [4A · tolerance done](docs/experiments/exp4a/README.md) | `Dopri5` `T1–T5` on LV & FHN (`float64` primary + separate `float32`, `300` solves): `R² > 0.9997` within precision, `LV T1` blow-up, `float32 T5` `2.1×–3.9×` slower with `613×–1,171×` worse error. | **Exp 4A completed.** |
 | [4B · matched accuracy done](docs/experiments/exp4b/README.md) | `RK4` (cubic), `Dopri5`, `Dopri8` in `float64` (`135` calibration configs; `2,230` warm-ups + `1,620` recorded measured solves): **Method A** `2/9` full agreement (`11/27` inversions); **Method B** `5/10` (`9/30` inversions). | **Exp 4B completed & merged (PR #10).** |
-| [5A · stiffness done](docs/experiments/exp5a/README.md) | Analytical Van der Pol (`μ=1..100`, `168` equal-tol configs / `2,520` solves + Phase 4 read-only + **[Phase 5 matched-accuracy](docs/experiments/exp5a/phase5/README.md)**: `72` unique configs / `1,080` solves). Even at strict `±10%`, min-NFE gets `3/6` fastest (`+171%–+187%` max penalty); frozen `Log D` hits `12/12` in-set (`8/12` unique). | **Exp 5A + Phase 5 complete.** Next: Exp 5B / Exp 6. |
+| [5A · stiffness done](docs/experiments/exp5a/README.md) | Analytical Van der Pol (`μ=1..100`, `168` equal-tol configs / `2,520` solves + Phase 4 read-only + **[Phase 5 matched-accuracy](docs/experiments/exp5a/phase5/README.md)**: `72` unique configs / `1,080` solves). Even at strict `±10%`, min-NFE gets `3/6` fastest (`+171%–+187%` max penalty); frozen `Log D` hits `12/12` in-set (`8/12` unique). | **Exp 5A + Phase 5 complete & merged (PR #16).** |
+| [5B · learned stiffness done](docs/experiments/exp5b/README.md) | Learned Van der Pol `E3` (`18` trained models + `3` derived `E2 Folded`; `120` pilot + `144` full configs / `2,160` measured solves). Neural RHS is `52×–53×` slower than analytical; min-NFE gets `13/24` fastest (`62/333` non-tied inversions). Frozen Exp 5A estimators fail on runtime scale (`R² < 0`) but `lin_B` keeps `12/12` ranking. | **Exp 5B complete through Phase 3D-v2 (unmerged branch).** All three `E3` models fail strict `L2 <= 0.05`. |
 
 [Full experiment list, including postponed studies](docs/experiments/README.md)
 
@@ -141,6 +142,7 @@ RK4 made 102 more calls and still finished sooner. Its 200 steps each required f
 | **4B · Method A** | When solvers hit similar error, does fewer calls mean faster? | Full ranking agreed `2/9`; min-NFE picked fastest `6/9` (`3/9` wrong, max penalty `19.96%`). | [4B Method A](docs/experiments/exp4b/method_a.md) |
 | **4B · Method B** | Under one maximum error limit, is the lowest-call solver fastest? | Full ranking agreed `5/10`; min-NFE picked fastest `5/10` (max penalty `66.73%`). | [4B Method B](docs/experiments/exp4b/method_b.md) |
 | **5A · Stiffness** | Does NFE predict solver cost as stiffness `μ` grows (`1→100`)? | No — at `μ=10`, lowest-NFE `BDF` was `+279%–+366%` slower than `DOP853`, and up to `817` FD calls went uncounted. | [5A](docs/experiments/exp5a/README.md) |
+| **5B · Learned stiffness** | Do analytical stiffness findings hold with a neural network RHS (`E3`)? | Yes — min-NFE hit `13/24` fastest (`62/333` inversions); neural RHS was `52×–53×` slower, and frozen Exp 5A estimators failed on runtime scale while `lin_B` preserved `12/12` ranking. | [5B](docs/experiments/exp5b/README.md) |
 
 *Note:* **Full ranking agreement** checks whether all three solvers (`RK4`, `Dopri5`, `Dopri8`) appear in the exact same order by call count and by runtime. **Fastest-solver selection** checks only whether the single lowest-call solver is also the fastest. Neither result should be generalized to GPUs, other ODE libraries, or stiff systems.
 
@@ -162,7 +164,7 @@ RK4 made 102 more calls and still finished sooner. Its 200 steps each required f
 
 A faster answer can also be less accurate. In **Experiment 2A**, the solvers were not matched for achieved accuracy, and the original report listed errors that disagreed with the saved data. **[Experiment 4B](docs/experiments/exp4b/README.md)** subsequently addressed that accuracy gap within the tested `float64` configurations (`RK4` cubic, `Dopri5`, and `Dopri8` on LV and FHN), confirming that lower call count still did not reliably mean faster CPU runtime.
 
-Remaining limitations stay open: all completed runs used one CPU machine, two non-stiff 2D systems, and one solver library (`torchdiffeq 0.2.5`). Longer simulations also requested more output points, which added work, and `T_net`/`T_res` breakdowns are derived estimates rather than direct internal profiler timings.
+Remaining limitations stay open: all completed runs used one CPU machine and single-threaded execution. Longer simulations also requested more output points, which added work, and `T_net`/`T_res` breakdowns are derived estimates rather than direct internal profiler timings. In **Experiment 5B**, all three `E3` models fail the strict unaligned two-cycle `L2 <= 0.05` physical-fidelity gate (`0.1439`, `0.9263`, `0.9890`) and serve strictly as diagnostic computational surrogates. Phase 3D-v2 resolved the quadrature defect (`144/144` strict final-two converged).
 
 [Check the discrepancies and their impact](docs/CORRECTIONS.md)
 
@@ -172,8 +174,9 @@ Remaining limitations stay open: all completed runs used one CPU machine, two no
 - **Experiment 3A width scaling:** **`COMPLETED & MERGED`** (PR #8; `15` fresh models trained, `11` validated, `22` configs, `330` recorded measured solves, `0` flags).
 - **Experiment 4A tolerance & precision sensitivity:** **`COMPLETED & MERGED`** (PR #9; `float64` primary + separate `float32` sensitivity, `20` configs, `300` recorded measured solves, `0` flags).
 - **Experiment 4B matched-accuracy solver comparison:** **`COMPLETED & MERGED`** (PR #10; `135` separate calibration configs; `2,230` warm-up solves + `1,620` recorded measured solves = `3,850` total benchmark executions including warm-ups; `0` flags).
-- **Experiment 5A analytical Van der Pol stiffness:** **`COMPLETED & INDEPENDENTLY AUDITED`** (`168` configs, `3,360` warm-ups + `2,520` recorded measured solves = `5,880` executions; pilot `36` configs / `252` obs kept separate; tie-aware fastest-in-set `13/28`, max `μ=10` penalty `+365.72%`, max hidden FD calls `817`).
-- **Next roadmap:** **Exp 5B** (learned Van der Pol), **Exp 3B** (depth scaling), **Exp 6A/6B** (Robertson stress test), and optional `W16/W32` diagnostic benchmarking.
+- **Experiment 5A analytical Van der Pol stiffness:** **`COMPLETED & MERGED`** (PR #16; `168` configs, `3,360` warm-ups + `2,520` recorded measured solves; Phase 5 `72` unique configs / `1,080` measured solves; pilot `36` configs / `252` obs kept separate).
+- **Experiment 5B learned Van der Pol stiffness:** **`COMPLETED THROUGH PHASE 3D-V2 (branch exp5b/learned-stiffness, unmerged)`** (`18` trained neural models + `3` derived `E2 Folded` models; `120` pilot + `144` full configs / `2,160` measured solves; **`8,967`** cumulative recorded measurements). `52×–53×` neural RHS latency, min-NFE fastest-in-set `13/24` (`62/333` non-tied inversions), Phase 3D-v2 `144/144` final-two converged (max delta `0.6403%`), all three `E3` strict physical-fidelity failures preserved.
+- **Next roadmap:** **Exp 3B** (depth scaling), **Exp 6A/6B** (Robertson stress test), and optional `W16/W32` diagnostic benchmarking.
 
 [Current progress](docs/STATUS.md) · [Experiment 3A results](docs/experiments/exp3a/README.md) · [Width study protocol](docs/experiments/phase1_exp3_model_complexity_protocol.md)
 
