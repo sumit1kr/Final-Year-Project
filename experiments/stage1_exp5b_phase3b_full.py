@@ -52,6 +52,7 @@ from experiments.stage1_exp5b_phase2g_e3 import (
 from experiments.stage1_exp5b_phase3_benchmark import (
     DEFAULT_ESTIMATORS,
     DEFAULT_MANIFEST,
+    EXPECTED_ORIG_MANIFEST_SHA,
     resolve_manifest_checkpoint,
     verify_checkpoint_hash,
     verify_frozen_estimators,
@@ -60,6 +61,7 @@ from experiments.stage1_exp5b_phase3a_pilot import (
     _apply_frozen_p4_estimators,
     _make_system_fns,
     _run_microbenchmarks,
+    resolve_and_verify_inputs,
 )
 
 DEFAULT_PROTOCOL = ROOT / "experiments" / "logs" / "exp5b" / "phase3b" / "frozen_phase3b_full_protocol.json"
@@ -154,23 +156,88 @@ def _compute_group_rankings(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return groups
 
 
-def _full_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_str: str, ckpt_dir_str: str, out_dir_str: str, q: Any) -> None:
+def validate_phase3b_protocol(protocol_path: Path, cfgs: list[dict[str, Any]], est_sha: str) -> str:
+    """Validate protocol sidecar SHA-256 and EVERY frozen field against the constructed matrix."""
+    if not protocol_path.is_file():
+        raise FileNotFoundError(f"Missing Phase 3B protocol: {protocol_path}")
+    sidecar = Path(str(protocol_path) + ".sha256")
+    if not sidecar.is_file():
+        raise FileNotFoundError(f"Missing Phase 3B protocol sidecar: {sidecar}")
+    proto_sha = sha256_file(protocol_path)
+    expected_sha = sidecar.read_text(encoding="utf-8").split()[0].strip().lower()
+    if proto_sha != expected_sha:
+        raise AssertionError(f"Protocol SHA mismatch: {proto_sha} != {expected_sha}")
+    proto = json.loads(protocol_path.read_text(encoding="utf-8"))
+    if tuple(proto["mus"]) != MUS:
+        raise AssertionError(f"Protocol mus mismatch: {proto['mus']} != {list(MUS)}")
+    if tuple(proto["systems"]) != SYSTEMS:
+        raise AssertionError(f"Protocol systems mismatch: {proto['systems']} != {list(SYSTEMS)}")
+    if tuple(proto["solvers"]) != SOLVERS:
+        raise AssertionError(f"Protocol solvers mismatch: {proto['solvers']} != {list(SOLVERS)}")
+    exp_tiers = {t: {"rtol": r, "atol": a} for t, r, a in TIERS}
+    if proto["tolerance_tiers"] != exp_tiers:
+        raise AssertionError(f"Protocol tolerance_tiers mismatch: {proto['tolerance_tiers']} != {exp_tiers}")
+    if set(proto["horizons"].keys()) != set(HORIZONS):
+        raise AssertionError(f"Protocol horizons mismatch: {list(proto['horizons'].keys())} != {list(HORIZONS)}")
+    if int(proto["output_points"]) != N_OUT or proto["dense_output_timed"] is not False:
+        raise AssertionError("Protocol output settings mismatch")
+    if proto["precision"] != "float64" or proto["device"] != "cpu_single_thread":
+        raise AssertionError("Protocol precision/device mismatch")
+    if int(proto["warmups_per_config"]) != WARMUPS or int(proto["measured_per_config"]) != MEASURED:
+        raise AssertionError("Protocol warmup/measured counts mismatch")
+    n_tot = len(cfgs)
+    n_ana = sum(1 for c in cfgs if c["system"] == "analytical")
+    n_neu = sum(1 for c in cfgs if c["system"] == "E3")
+    if (
+        int(proto["total_configurations"]) != n_tot
+        or int(proto["analytical_configurations"]) != n_ana
+        or int(proto["neural_configurations"]) != n_neu
+        or int(proto["total_warmups"]) != n_tot * WARMUPS
+        or int(proto["total_measured"]) != n_tot * MEASURED
+        or int(proto["total_planned_solves"]) != n_tot * (WARMUPS + MEASURED)
+    ):
+        raise AssertionError("Protocol matrix count totals mismatch")
+    if int(proto["interleaving_seed"]) != INTERLEAVE_SEED:
+        raise AssertionError(f"Protocol interleaving_seed mismatch: {proto['interleaving_seed']} != {INTERLEAVE_SEED}")
+    if int(proto["per_solve_diag_eval_cap"]) != MAX_DIAG_EVALS or float(proto["per_solve_diag_wall_cap_sec"]) != MAX_SOLVE_SEC:
+        raise AssertionError("Protocol diagnostic cap mismatch")
+    if tuple(proto["accuracy_filter_thresholds"]) != ACC_THRESHOLDS:
+        raise AssertionError("Protocol accuracy_filter_thresholds mismatch")
+    if proto["frozen_e3_manifest_sha256"].lower() != EXPECTED_ORIG_MANIFEST_SHA:
+        raise AssertionError("Protocol frozen_e3_manifest_sha256 mismatch")
+    if proto["frozen_phase4_estimators_sha256"].lower() != est_sha.lower():
+        raise AssertionError("Protocol frozen_phase4_estimators_sha256 mismatch")
+    return proto_sha
+
+
+def _full_session_worker(
+    cfgs: list[dict[str, Any]],
+    p1_dir_str: str,
+    p2g_dir_str: str,
+    resolved_ckpts: dict[str, tuple[str, str]],
+    out_dir_str: str,
+    q: Any,
+) -> None:
     try:
         set_single_thread()
         t_all = time.perf_counter()
         out_dir = Path(out_dir_str)
-        ckpt_dir = Path(ckpt_dir_str)
         p1 = json.loads((Path(p1_dir_str) / "phase1_dataset_summary.json").read_text(encoding="utf-8"))
         p2g = json.loads((Path(p2g_dir_str) / "phase2g_summary.json").read_text(encoding="utf-8"))
 
         e3_models: dict[int, tuple[DampingMLP1D, float, float, float]] = {}
         dur_by_mu: dict[int, float] = {}
         for mu in MUS:
-            dur_by_mu[mu] = float(p1["by_mu"][str(mu)]["two_cycle_duration"])
-            tr = p2g["e3_training"][f"E3_{mu}"]
-            ckpt_path = ckpt_dir / f"vdp_mu{mu}_E3_best.pt"
+            mu_s = str(mu)
+            if mu_s not in resolved_ckpts:
+                raise KeyError(f"Missing preflight-verified checkpoint entry for mu={mu_s}")
+            ckpt_str, expected_sha = resolved_ckpts[mu_s]
+            ckpt_path = Path(ckpt_str)
             if not ckpt_path.is_file():
-                ckpt_path = resolve_manifest_checkpoint(tr["best_ckpt"])
+                raise FileNotFoundError(f"Preflight checkpoint disappeared before load: {ckpt_path}")
+            verify_checkpoint_hash(ckpt_path, expected_sha)
+            dur_by_mu[mu] = float(p1["by_mu"][mu_s]["two_cycle_duration"])
+            tr = p2g["e3_training"][f"E3_{mu}"]
             m = build_e3_model(seed=42, dtype=torch.float64)
             m.load_state_dict(torch.load(ckpt_path, map_location="cpu", weights_only=True))
             m.eval()
@@ -355,21 +422,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p1_dir = args.p1_dir.resolve()
     p2g_dir = args.p2g_dir.resolve()
-    ckpt_dir = (args.ckpt_dir or (p2g_dir / "checkpoints")).resolve()
     manifest_path = args.manifest.resolve()
     protocol_path = args.protocol.resolve()
 
     cfgs = build_full_144_configs()
     if args.dry_run:
         est = verify_frozen_estimators()
-        man = json.loads(manifest_path.read_text(encoding="utf-8"))
-        ckpts_resolved = {}
-        for mu_s in ("10", "50", "100"):
-            ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
-            if not ck.is_file():
-                ck = resolve_manifest_checkpoint(man["checkpoints"][mu_s]["path"])
-            verify_checkpoint_hash(ck, man["checkpoints"][mu_s]["sha256"])
-            ckpts_resolved[mu_s] = str(ck)
+        proto_sha = validate_phase3b_protocol(protocol_path, cfgs, est["sha256"])
+        _, resolved_ckpts = resolve_and_verify_inputs(p1_dir, p2g_dir, args.ckpt_dir, manifest_path, MUS)
         print(json.dumps({
             "dry_run": True, "configurations": len(cfgs),
             "analytical_configs": sum(1 for c in cfgs if c["system"] == "analytical"),
@@ -378,12 +438,13 @@ def main(argv: list[str] | None = None) -> int:
             "total_planned_solves": len(cfgs) * (WARMUPS + MEASURED),
             "interleaving_seed": INTERLEAVE_SEED,
             "protocol_path": str(protocol_path),
+            "protocol_sha256": proto_sha,
             "manifest_path": str(manifest_path),
             "manifest_sha256": sha256_file(manifest_path),
             "p1_dir": str(p1_dir),
             "p2g_dir": str(p2g_dir),
-            "ckpt_dir": str(ckpt_dir),
-            "checkpoints_verified": ckpts_resolved,
+            "ckpt_dir": str((args.ckpt_dir or (p2g_dir / "checkpoints")).resolve()),
+            "checkpoints_verified": {k: v[0] for k, v in resolved_ckpts.items()},
             "frozen_estimators_verified": est["verified"],
         }, indent=2))
         return 0
@@ -399,24 +460,16 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Verify protocol, manifest, checkpoints, and frozen Phase 4 estimators
-    proto_sha = sha256_file(protocol_path)
-    if proto_sha != Path(str(protocol_path) + ".sha256").read_text(encoding="utf-8").split()[0].strip().lower():
-        raise AssertionError("Protocol SHA mismatch")
-    man = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Identical validation as dry-run: protocol SHA + contents, estimators, summaries, datasets, checkpoints
     est = verify_frozen_estimators()
-    for mu_s in ("10", "50", "100"):
-        ci = man["checkpoints"][mu_s]
-        ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
-        if not ck.is_file():
-            ck = resolve_manifest_checkpoint(ci["path"])
-        verify_checkpoint_hash(ck, ci["sha256"])
+    proto_sha = validate_phase3b_protocol(protocol_path, cfgs, est["sha256"])
+    _, resolved_ckpts = resolve_and_verify_inputs(p1_dir, p2g_dir, args.ckpt_dir, manifest_path, MUS)
 
     print(f"[PREFLIGHT] Protocol, manifest, 3 E3 checkpoints, and Phase 4 estimators verified.")
     print(f"[EXECUTE] Launching 144-config benchmark (5,040 planned solves) in single-thread worker...")
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
-    p = ctx.Process(target=_full_session_worker, args=(cfgs, str(p1_dir), str(p2g_dir), str(ckpt_dir), str(out_dir), q))
+    p = ctx.Process(target=_full_session_worker, args=(cfgs, str(p1_dir), str(p2g_dir), resolved_ckpts, str(out_dir), q))
     p.start()
     try:
         res = q.get(timeout=2400.0)

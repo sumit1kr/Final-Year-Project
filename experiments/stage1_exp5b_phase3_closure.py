@@ -116,7 +116,22 @@ def main(argv: list[str] | None = None) -> int:
     manifest_path = args.manifest.resolve()
     p1_dir = args.p1_dir.resolve()
     p2g_dir = args.p2g_dir.resolve()
-    ckpt_dir = (args.ckpt_dir or (p2g_dir / "checkpoints")).resolve()
+    if args.ckpt_dir is not None:
+        ckpt_dir = args.ckpt_dir.resolve()
+        if not ckpt_dir.is_dir():
+            raise FileNotFoundError(f"Explicitly supplied checkpoint directory does not exist: {ckpt_dir}")
+    else:
+        ckpt_dir = (p2g_dir / "checkpoints").resolve()
+        if not ckpt_dir.is_dir():
+            raise FileNotFoundError(f"Default checkpoint directory does not exist: {ckpt_dir}")
+
+    for summary_p in (p1_dir / "phase1_dataset_summary.json", p2g_dir / "phase2g_summary.json"):
+        if not summary_p.is_file():
+            raise FileNotFoundError(f"Missing required input summary: {summary_p}")
+    for mu_s in ("10", "50", "100"):
+        ds_p = p1_dir / f"vdp_mu{mu_s}_dataset.npz"
+        if not ds_p.is_file():
+            raise FileNotFoundError(f"Missing required dataset: {ds_p}")
 
     if not manifest_path.is_file():
         raise FileNotFoundError(f"Missing manifest: {manifest_path}")
@@ -131,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     for mu_s in ("10", "50", "100"):
         ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
         if not ck.is_file():
-            ck = resolve_ckpt(man["checkpoints"][mu_s]["path"])
+            raise FileNotFoundError(f"Missing checkpoint {ck} in {ckpt_dir} (no fallback to historical paths)")
         if sha256_file(ck) != man["checkpoints"][mu_s]["sha256"].lower():
             raise AssertionError(f"E3 checkpoint SHA mismatch for mu={mu_s}: {ck}")
         ckpts_verified[mu_s] = str(ck)

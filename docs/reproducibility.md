@@ -130,6 +130,7 @@ python -B experiments/audit_exp5b.py
 python -B -m unittest discover -s tests -p "test_exp5b_*.py" -v
 python -B -m unittest discover -s tests -p "test_*.py" -v
 python -B experiments/stage1_exp5b_phase3_benchmark.py --dry-run
+python -B experiments/stage1_exp5b_phase3_closure.py --dry-run
 python -B experiments/stage1_exp5b_phase3a_pilot.py --dry-run
 python -B experiments/stage1_exp5b_phase3b_full.py --dry-run
 python -B experiments/stage1_exp5b_phase3d_v2_nested.py --dry-run

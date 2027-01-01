@@ -2,7 +2,7 @@
 
 [Exp 5A hub](README.md) · [Phase 4 hidden-work & frozen estimators ←](phase4_hidden_work.md)
 
-> **Status:** **`PROPOSED — NOT EXECUTED`**. Do not run without explicit authorization.
+> **Status:** **`HISTORICAL PROPOSAL — SUPERSEDED BY EXECUTED EXP 5A PHASE 5`**. Preserved as the pre-execution proposal for **Exp 5A Phase 5 Part B** (distinct from Experiment 5B). For the executed and merged study (PR #16), see **[Exp 5A Phase 5 results](phase5/README.md)**.
 
 ---
 

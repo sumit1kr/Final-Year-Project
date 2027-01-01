@@ -16,7 +16,7 @@
 ## Open questions
 
 1. Recover the source of the 2A accuracy table (`COR-005`: reconciled in PR #5; exact original script/revision remains unconfirmed).
-2. Confirm how to handle missing historical training histories and learned stiffness evidence.
+2. Historical W64 training histories and stiffness evidence remain incomplete for the original September W64 design; separate structured diagnostic **`E3`** learned-stiffness evidence was completed and merged in [Experiment 5B](experiments/exp5b/README.md) (PR #17, `af2c4cf`).
 3. Decide on optional **`W16/W32` diagnostic benchmarking** (`OPTIONAL — NOT EXECUTED`), **Experiment 3B depth scaling** (`PLANNED / NOT EXECUTED`), and **Exp 6 multiscale kinetics** (`6A` learned Robertson failure characterization, `6B` analytical Robertson implicit reference; `PLANNED / BLOCKED`). **[Exp 5B learned Van der Pol stiffness](experiments/exp5b/README.md)** is completed and merged via PR #17 (`af2c4cf`).
 4. Complete the literature synthesis before making a broad novelty claim.
 
