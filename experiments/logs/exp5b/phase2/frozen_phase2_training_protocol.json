@@ -1,0 +1,127 @@
+{
+  "schema_version": "exp5b_phase2_frozen_protocol_v1",
+  "experiment": "Experiment 5B Phase 2 — Four-Model Neural Van der Pol Pilot",
+  "branch": "exp5b/learned-stiffness",
+  "created_utc": "2026-12-31T06:35:00Z",
+  "status": "FROZEN_BEFORE_TRAINING",
+  "pilot_mus": [1, 10, 50, 100],
+  "num_models": 4,
+  "seed": 42,
+  "seed_policy": "torch.manual_seed(42), np.random.seed(42), and DataLoader generator manual_seed(42) reset independently before each model.",
+  "data_dir_default": "runs/exp5b_phase1_data/pilot_v3",
+  "data_notes": {
+    "mu_10_boundary_pair": "Indices (600, 899), both trans_pos, distance 4.01388304811934e-12, classified as numerical near-duplicate (periodic limit-cycle wrap-around endpoint)."
+  },
+  "architecture": {
+    "class": "models.vector_fields.MLPVectorField",
+    "autonomous": true,
+    "state_dim": 2,
+    "output_dim": 2,
+    "num_hidden_layers": 2,
+    "hidden_width": 64,
+    "activation": "softplus",
+    "activation_params": {"beta": 1, "threshold": 20},
+    "augment_dim": 0,
+    "expected_trainable_params": 4482,
+    "initialization_policy": "PyTorch default nn.Linear Kaiming uniform (a=sqrt(5)) and uniform bias."
+  },
+  "training": {
+    "precision": "float32",
+    "device": "cpu",
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1,
+    "train_samples_per_model": 2000,
+    "val_samples_per_model": 300,
+    "test_samples_per_model": 300,
+    "batch_size": 256,
+    "shuffle": true,
+    "shuffle_policy": "Deterministic seeded shuffling via torch.Generator().manual_seed(42) on CPU.",
+    "loss": "MSE on train-standardized derivatives with equal weighting of both output components (0.5 each).",
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "betas": [0.9, 0.999],
+      "eps": 1e-8,
+      "amsgrad": false
+    },
+    "scheduler": {
+      "name": "ReduceLROnPlateau",
+      "monitor": "val_loss",
+      "mode": "min",
+      "factor": 0.5,
+      "patience": 50,
+      "threshold": 0.0001,
+      "threshold_mode": "rel",
+      "cooldown": 0,
+      "min_lr": 1e-6,
+      "eps": 1e-8
+    },
+    "max_epochs": 2000,
+    "early_stopping_patience": 200,
+    "early_stopping_criterion": "Strict decrease: val_loss < best_val_loss (min_delta = 0.0). Best checkpoint selected strictly on validation loss; test set never used for selection.",
+    "per_model_watchdog_timeout_sec": 300.0,
+    "per_model_rollout_timeout_sec": 120.0
+  },
+  "evaluation": {
+    "scientific_precision": "float64",
+    "jacobian_recovery": "J_physical = diag(sigma_output) @ J_g @ diag(1 / sigma_input)",
+    "rollout_horizons": {
+      "short_horizon": "min(2.0, 0.25 * T_ref)",
+      "historical_20": [0.0, 20.0],
+      "fixed_30": [0.0, 30.0],
+      "two_cycle": "[0.0, 2 * T_ref]",
+      "held_out_val_y0": [2.15, -0.10],
+      "held_out_test_y0": [-2.12, 0.12]
+    },
+    "independent_generalization_diagnostics": {
+      "transient_y0": [2.8, 0.5],
+      "transient_y0_alt": [-2.6, -0.4],
+      "off_traj_seed": 202605,
+      "off_traj_count": 200,
+      "off_traj_perturbation_std": 0.35,
+      "note": "Predeclared bounded independent diagnostic states generated strictly after training; never used for checkpoint selection."
+    },
+    "rollout_solver": {
+      "method": "Radau",
+      "primary_rtol": 1e-9,
+      "primary_atol": 1e-11,
+      "self_conv_rtol": 1e-11,
+      "self_conv_atol": 1e-13,
+      "max_nfev_cap": 200000
+    },
+    "quadrature": {
+      "method": "Transition-resolved time-weighted relative L2 refining around BOTH analytical and learned rapid transitions",
+      "refinement_levels": [1, 2, 4, 8],
+      "convergence_criterion": "Relative change < 1% across at least two consecutive doublings."
+    }
+  },
+  "acceptance_criteria": {
+    "DERIVATIVE_FIDELITY": {
+      "rule": "Both component-wise derivative R^2 >= 0.99 on held-out test set (reported separately for val; pooled R^2 diagnostic only)."
+    },
+    "TRAJECTORY_FIDELITY": {
+      "two_cycle_trans_rel_l2_max": 0.05,
+      "period_error_pct_max": 2.0,
+      "peak_velocity_error_pct_max": 5.0,
+      "require_finite_and_stable": true
+    },
+    "STIFFNESS_PRESERVATION": {
+      "rule": "DIAGNOSTIC_ONLY — No pre-specified defensible universal quantitative threshold across mu=[1,10,50,100] exists prior to pilot measurement. Report spectral radius, eigenvalue distributions, real-part envelope, spectral-gap statistics, and physical Jacobian matrix discrepancy separately."
+    },
+    "GENERALIZATION": {
+      "rule": "Report held-out val/test rollouts and predeclared independent transient/off-trajectory diagnostic errors separately."
+    },
+    "FUTURE_BENCHMARK_ELIGIBILITY": {
+      "rule": "ELIGIBLE iff DERIVATIVE_FIDELITY == PASS and TRAJECTORY_FIDELITY == PASS. Stiffness preservation status is reported alongside as a separate diagnostic dimension."
+    }
+  },
+  "prohibitions": [
+    "Do not use test performance for checkpoint selection, hyperparameter tuning, or retraining.",
+    "Do not run the full 21-model study.",
+    "Do not run solver runtime benchmarks.",
+    "Do not run matched-accuracy calibration or Exp 6.",
+    "Do not overwrite pilot_v1, pilot_v2, pilot_v3, or historical checkpoints.",
+    "Do not commit, push, or merge."
+  ]
+}

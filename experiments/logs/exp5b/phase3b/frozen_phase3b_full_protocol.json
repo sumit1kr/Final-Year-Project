@@ -1,0 +1,43 @@
+{
+  "schema_version": "exp5b_phase3b_frozen_protocol_v1",
+  "experiment": "Experiment 5B Phase 3B — Full 144-Configuration Computational Stiffness Benchmark",
+  "branch": "exp5b/learned-stiffness",
+  "created_utc": "2027-01-01T05:10:00Z",
+  "status": "FROZEN_BEFORE_MEASURED_EXECUTION",
+  "mus": [10, 50, 100],
+  "systems": ["analytical", "E3"],
+  "solvers": ["RK45", "DOP853", "Radau_jac", "Radau_FD", "BDF_jac", "BDF_FD"],
+  "tolerance_tiers": {
+    "primary": {"rtol": 1e-5, "atol": 1e-7},
+    "secondary": {"rtol": 1e-7, "atol": 1e-9}
+  },
+  "horizons": {
+    "fixed_30": "[0.0, 30.0]",
+    "two_cycle": "[0.0, 2 * T_ref]"
+  },
+  "output_points": 300,
+  "dense_output_timed": false,
+  "precision": "float64",
+  "device": "cpu_single_thread",
+  "warmups_per_config": 20,
+  "measured_per_config": 15,
+  "total_configurations": 144,
+  "analytical_configurations": 72,
+  "neural_configurations": 72,
+  "total_warmups": 2880,
+  "total_measured": 2160,
+  "total_planned_solves": 5040,
+  "interleaving_seed": 20270102,
+  "pilot_seed_distinct_from": 20270101,
+  "accuracy_filter_thresholds": [1e-2, 1e-3, 1e-4],
+  "per_solve_diag_eval_cap": 1500000,
+  "per_solve_diag_wall_cap_sec": 90.0,
+  "frozen_e3_manifest_sha256": "c9ac0991ec23b0df8b2b30564b1610b454dd5bfa83b37e6b448c27fc0254ce90",
+  "frozen_phase4_estimators_sha256": "33dfc83869fd67098538669d4f71ae24d908f79a47165a6df929dc485d189f17",
+  "prohibitions": [
+    "No surrogate retraining or architecture tuning.",
+    "No Phase 4 estimator refitting.",
+    "No matched-accuracy calibration sweeps.",
+    "No Exp 6, commits, pushes, or merges."
+  ]
+}

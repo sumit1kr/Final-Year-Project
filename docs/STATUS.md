@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [All 13 subdivisions](experiments/README.md) · [Corrections](CORRECTIONS.md)
 
-**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & INDEPENDENTLY AUDITED`** (Phase 3 equal-tol `168` configs / `2,520` measured solves; Phase 4 read-only; **[Phase 5 matched-accuracy](experiments/exp5a/phase5/README.md):** `780` untimed calib cands, `72` unique timed configs [`70` new, `2` P3 overlap], `1,440` warmups + **`1,080` measured solves**, `0` high-IQR; primary `±10%` `3/6` min-NFE in-set, `21/90` inv, max penalty `+170.82%/+186.64%`; frozen `Log D` `R²=0.9980`, `12/12` in-set [`8/12` unique], `1/180` inv). Cumulative recorded timings: **`6,687`** (`5,607` + `1,080`). **Exp 4B / 4A / 3A:** `COMPLETED & MERGED`. **Exp 5B / 3B / 6:** `PLANNED / BLOCKED`.
+**December 2026 review.** **Experiment 5A (analytical Van der Pol stiffness):** **`COMPLETED & MERGED`** (PR #16; Phase 3 `168` configs / `2,520` measured solves; Phase 5 `72` configs / `1,080` measured solves). **[Experiment 5B (learned Van der Pol stiffness)](experiments/exp5b/README.md):** **`COMPLETED THROUGH PHASE 3D (branch exp5b/learned-stiffness, unmerged)`** (`18` newly trained models + `3` derived `E2 Folded`; `120` pilot + `2,160` full benchmark measurements, `144/144` converged, `144/144` TR-validated; `E3` `STRICT_PHYSICAL_FIDELITY = FAILED`, `DIAGNOSTIC_COMPUTATIONAL_STUDY = CANDIDATE`). Cumulative recorded timings: **`8,967`** (`6,687` + `120` + `2,160`). **Exp 4B / 4A / 3A:** `COMPLETED & MERGED`. **Exp 3B / 6:** `PLANNED / BLOCKED`.
 
 | Period | Research progression and original sources |
 |---|---|
@@ -16,7 +16,7 @@
 
 1. Recover the source of the 2A accuracy table (`COR-005`: reconciled in PR #5; exact original script/revision remains unconfirmed).
 2. Confirm how to handle missing historical training histories and learned stiffness evidence.
-3. Decide on optional **`W16/W32` diagnostic benchmarking** (`OPTIONAL — NOT EXECUTED`), **Experiment 3B depth scaling** (`PLANNED / NOT EXECUTED`), and **Experiments 5A–6B stiffness studies** (`PLANNED / BLOCKED`).
+3. Decide on optional **`W16/W32` diagnostic benchmarking** (`OPTIONAL — NOT EXECUTED`), **Experiment 3B depth scaling** (`PLANNED / NOT EXECUTED`), and **Exp 6 multiscale kinetics** (`PLANNED / BLOCKED`). **[Exp 5B learned Van der Pol stiffness](experiments/exp5b/README.md)** is completed through Phase 3D on branch `exp5b/learned-stiffness` (not yet merged).
 4. Complete the literature synthesis before making a broad novelty claim.
 
 [Research boundaries](research/approved_scope.md) · [Evidence and earlier records](EVIDENCE_INDEX.md)
