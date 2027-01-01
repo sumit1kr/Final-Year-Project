@@ -14,7 +14,7 @@
 - **Hidden finite-difference work (`48` FD configs):** `Radau_FD` evaluates `2.000–2.111` (median `2.001`) hidden state vectors per `njev`; `BDF_FD` evaluates `3.000–3.250` (median `3.010`) per `njev`.
 - **Within-solver vs across-solver NFE:**
   - *Within* every solver family, `log(NFE)` vs `log(runtime)` has `r² = 0.9995–1.0000` (`Spearman = 0.993–1.000`).
-  - *Across* solvers (`24` groups, `333` non-tied pairs), minimum-NFE picks the fastest solver in only **`13/24` groups** (`5/12` analytical, `8/12` `E3`), with **`62/333` strict pairwise inversions** and `0/24` unique correct (`22/24` min-NFE groups tie `BDF_jac` and `BDF_FD`).
+  - *Across* solvers (`24` groups, `333` non-tied pairs), minimum-NFE achieves **`13/24` fastest-in-minimum-NFE-set coverage** (`5/12` analytical, `8/12` `E3`), with **`62/333` strict non-tied pairwise inversions**, **`0/24` unique correct selections**, and **`22/24` minimum-NFE tied groups** (primarily tying `BDF_jac` and `BDF_FD`).
 
 | Evidence | Description |
 |---|---|

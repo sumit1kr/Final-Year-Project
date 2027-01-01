@@ -54,10 +54,13 @@ All scripts stay in their original locations to keep imports and historical prov
 | **Exp 5A (P5)** | `audit_exp5a_phase5{a,b,b2,c}.py` | Audit | `experiments/logs/exp5a/phase5*/` | Strict JSON, SHA, parity & medians | **Yes (read-only)** |
 | **Exp 5B (P1–2G)** | `stage1_exp5b_phase{1_datasets,2_train,2c_ablation,2e_structured,2g_e3}.py` | Data/Train | `benchmarks/systems.py` | `pilot_v3` datasets + `18` trained + `3` derived `E2 Folded` | No (data/train) |
 | **Exp 5B (P2B–3)** | `stage1_exp5b_phase{2b_diagnose,2d_structural,2f_diagnose,3_closure}.py` | Diagnostics | Frozen checkpoints | Failure isolation, period/slice, energy closure | No (diagnostics) |
-| **Exp 5B (P3A–3B)** | `stage1_exp5b_phase{3a_pilot,3b_full}.py` | Benchmark | Frozen `E3` + `VanDerPol` | `24`-cfg pilot (`120` obs) & `144`-cfg full (`2,160` obs) | No (timed bench) |
+| **Exp 5B (P3A–3B)** | `stage1_exp5b_phase{3a_pilot,3b_full}.py` | Benchmark | `--manifest`, `--p1-dir`, `--p2g-dir`, `--ckpt-dir` | `24`-cfg pilot (`120` obs) & `144`-cfg full (`2,160` obs) | `--dry-run`: **Yes** |
+| **Exp 5B (P3 closure)** | `stage1_exp5b_phase3_closure.py` | Diagnostics | `--manifest`, `--p1-dir`, `--p2g-dir`, `--ckpt-dir` | Energy identity & sealed IC closure | `--dry-run`: **Yes** |
 | **Exp 5B (P3C)** | `audit_exp5b_phase3c.py` | Audit | `experiments/logs/exp5b/phase3b/` | Cost proxies, `10` frozen estimators, ranking | **Yes (read-only)** |
 | **Exp 5B (P3D v1)** | `stage1_exp5b_phase3d_accuracy.py` | Validation | `experiments/logs/exp5b/` | Preserved v1 TR validation (`10/144` late jump) | No (untimed runs) |
 | **Exp 5B (P3D v2)** | `stage1_exp5b_phase3d_v2_nested.py` | Validation | `--pub-dir` (portable) | Strict midpoint-nested `144/144` TR validation | `--dry-run`: **Yes** |
 | **Exp 5B (All)** | `audit_exp5b.py` | Audit | `experiments/logs/exp5b/` | Unified public SHA, 3C live, 3D-v2 parity | **Yes (read-only)** |
 
 **Core report generator:** [`analysis/figures.py`](../analysis/figures.py) generates the 9 main figures (`--output-dir` defaults to `runs/regenerated_figures/main`; `--only D01` refreshes only the workflow diagram).
+
+**Historical Exp 5B scripts requiring unpublished intermediate checkpoints (`runs/exp5b_phase2*`):** `audit_exp5b_phase2c.py`, `exp5b_phase2c_plots.py`, `exp5b_phase2e_plots.py`, `stage1_exp5b_phase2b_diagnose.py`, `stage1_exp5b_phase2c_ablation.py`, `stage1_exp5b_phase2d_structural.py`, `stage1_exp5b_phase2f_diagnose.py`, and `stage1_exp5b_phase2g_e3.py`. Original summary JSON/CSV/PNG outputs are preserved under `experiments/logs/exp5b/`; intermediate Phase 2/2C/2E checkpoints are not published in Git.

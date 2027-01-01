@@ -36,7 +36,7 @@ In practice, profiling-based solver selection pays off only when the chosen solv
 3. **`RK4` interpolation mode materially affects measured NFE and accuracy** (`+149` LV, `+199` FHN extra evaluations for `interp='cubic'`).
 
 ### What Cannot Be Claimed
-1. Do **not** generalize these exact percentages to GPUs, other ODE libraries (e.g. `DiffEqFlux`, `torchode`, SciPy), larger neural networks, or stiff systems (pending Exp 5/6).
+1. Do **not** generalize these exact percentages to GPUs, other ODE libraries (e.g. `DiffEqFlux`, `torchode`, SciPy), larger neural networks, or untested multiscale chemical systems (`Exp 6`, planned/blocked). *(Subsequent outcome: analytical and learned Van der Pol stiffness were later evaluated separately in [Exp 5A](../exp5a/README.md) and [Exp 5B](../exp5b/README.md), PR #16 and PR #17.)*
 2. Do **not** treat `10/10` prelim-to-final winner agreement as proof that the winner is optimal over all `105` un-reevaluated candidates — it holds strictly **among the `3` shortlisted configs per budget**.
 3. Do **not** pool Method A (`2/9`, `6/9`, `11/27`) and Method B (`5/10`, `5/10`, `9/30`) into one combined rate; they measure distinct protocols.
 4. Do **not** confuse **physical prediction error** (dominated by surrogate approximation error `~0.459` LV / `~0.161` FHN) with **numerical integration error** (matched against converged `DOP853` of the same learned vector field).

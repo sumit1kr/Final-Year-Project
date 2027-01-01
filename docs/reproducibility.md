@@ -121,13 +121,18 @@ python -B -m unittest -v tests/test_exp5a_phase5a.py tests/test_exp5a_phase5b.py
 
 `audit_exp5a.py` uses only the Python standard library to verify Phase 1/1B strict `8/14` preservation, `DOP853` `μ=50/100` cross-checks, Phase 2 pilot (`36` configs, `252` obs, separate), Phase 3 full matrix (`168` configs, `3,360` warmups, `2,520` measured obs, `5,880` executions), CSV/JSON parity, hidden FD evals, tie-aware min-NFE rankings (`15/28` tied groups, `13/28` fastest-in-set), crossover brackets, dense `2k/10k/20k` grid convergence, and descriptive bootstrap 95% CIs on `μ=10` penalties.
 
-## Experiment 5B (COMPLETED THROUGH PHASE 3D-V2 — unmerged branch)
+## Experiment 5B (COMPLETED & MERGED — PR #17, `af2c4cf`)
 
-### Read-only audit, tests & dry-run verification (zero private `runs/` required)
+### Read-only audit, complete test discovery & dry-run verification (zero private `runs/` required)
 
 ```sh
 python -B experiments/audit_exp5b.py
-python -B -m unittest -v tests/test_exp5b_phase3c.py tests/test_exp5b_phase3d.py
+python -B -m unittest discover -s tests -p "test_exp5b_*.py" -v
+python -B -m unittest discover -s tests -p "test_*.py" -v
+python -B experiments/stage1_exp5b_phase3_benchmark.py --dry-run
+python -B experiments/stage1_exp5b_phase3_closure.py --dry-run
+python -B experiments/stage1_exp5b_phase3a_pilot.py --dry-run
+python -B experiments/stage1_exp5b_phase3b_full.py --dry-run
 python -B experiments/stage1_exp5b_phase3d_v2_nested.py --dry-run
 ```
 

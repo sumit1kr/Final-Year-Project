@@ -24,9 +24,11 @@ The [written rule](phases/phase_2_surrogate.md#L15) requires derivative R² ≥ 
 
 Tier 1 passes fall from 9 to 6. Keeping tiers 2–4 as stored, overall admissions fall from **7/14 to 6/14**. The [fallback](../models/checkpoints/vdp_mu100_stiff_h128.pt) alone changes overall status. LV and FHN remain eligible. Short-window normalized RMSE and full-horizon relative L2 have different denominators and time windows. Passing one does not guarantee low error on the other.
 
-## Why 5B is blocked
+## Why the original historical W64 5B design was blocked
 
 For the [proposed seven W64 models](stage1_experiment_protocol.md#L429), μ1 and [μ50](../models/checkpoints/vdp_mu50_h64.pt) pass. μ2 W64 is missing. μ5, 10, 25 and 100 fail. A W128 substitute changes capacity. The [sampled Jacobian check](../experiments/phase2_train_surrogates.py#L311) uses at most the first 30 reference states. It cannot establish full-trajectory stiffness. The [earlier speedup](../experiments/archive/exp3_stiffness_breakdown.py#L55) used analytical SciPy equations. It says nothing directly about a learned solver speedup.
+
+*Subsequent outcome (January 2027):* The fresh structured diagnostic **`E3`** study was later completed and merged as [Experiment 5B](experiments/exp5b/README.md) (PR #17, `af2c4cf`). All three `E3` models remain marked `STRICT_PHYSICAL_FIDELITY = FAILED` under the original unaligned two-cycle `L2 <= 0.05` gate (`0.1439`, `0.9263`, `0.9890`).
 
 ## Experiment 2A accuracy and provenance (COR-005)
 

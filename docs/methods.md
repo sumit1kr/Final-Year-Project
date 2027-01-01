@@ -80,4 +80,16 @@ The [integration wrapper](../models/neural_ode.py) counts calls to the field. Ea
 
 For median runtime T in ms, median NFE N and isolated median field latency f in µs, estimated network time is N × f / 1000 ms. The signed remainder is T minus this estimate. The reported [overhead estimate](../experiments/stage1_exp2a_runner.py#L507) clips a negative remainder to zero. It can include framework work, interpolation and differences between isolated and integrated calls. Runtime per NFE, 1000 × T / N, includes this work. A fitted slope instead measures the change in runtime across configurations.
 
-[Continue to the experiment register](experiments/README.md)
+## Later experiments (Experiments 3A–5B)
+
+| Aspect | Exp 1–4B (`torchdiffeq 0.2.5`) | Exp 5A (Analytical VdP) | Exp 5B (Learned `E3` VdP) |
+|---|---|---|---|
+| **Backend & precision** | `torchdiffeq 0.2.5`, CPU `1` thread (`float64`; `float32` sensitivity in 4A) | `SciPy 1.17.1` `solve_ivp`, CPU `1` thread (`float64`) | `SciPy 1.17.1` `solve_ivp` + PyTorch `E3` RHS, CPU `1` thread (`float64`) |
+| **RHS & Jacobians** | Learned autonomous Softplus MLP (explicit solvers only) | Analytical RHS; analytical vs finite-diff (`num_jac`) | Structured `E3` (`dx/dt=v; dv/dt=-x+v·g_θ(x)`); AD vs finite-diff |
+| **Warmups / repeats** | `20` / `15` (Exp 4B prelim: `10` / `7`) | Pilot `5` / `7`; full `20` / `15`; 5C `20` / `15` | Pilot `5` / `5`; full `20` / `15` (`15` interleaved rounds) |
+| **Accuracy & quadrature** | Exp 4B matches numerical error vs `DOP853` (`float64`) | Phase 5A/5C use nested transition-resolved quadrature | Phase 3D-v2 uses frozen-interval midpoint-nested quadrature (`144/144` final-two `< 1%`) |
+
+- **Error definitions:** *Numerical error* measures solver error against a high-precision reference of the **same** vector field. *Surrogate / physical prediction error* measures discrepancy against the **true analytical** system.
+- **Cost accounting vs prediction:** `NFE`, `njev`, `nlu`, and `accepted_steps` are observed during or after integration. Proxy breakdowns (`T_net`/`T_res`, `P1–P5`) and Phase 4 OLS models evaluate **post-solve accounting**, not pre-execution runtime prediction. Direct prediction `R²` is reported separately from squared correlation.
+
+[Continue to the experiment register](experiments/README.md) · [Reproduction guide](reproducibility.md) · [Figure index](FIGURES_INDEX.md)

@@ -246,24 +246,72 @@ def _apply_frozen_p4_estimators(rows: list[dict[str, Any]], est_path: Path) -> d
     return out
 
 
-def _single_session_worker(cfgs: list[dict[str, Any]], p1_dir_str: str, p2g_dir_str: str, ckpt_dir_str: str, q: Any) -> None:
+def resolve_and_verify_inputs(
+    p1_dir: Path,
+    p2g_dir: Path,
+    ckpt_dir_arg: Path | None,
+    manifest_path: Path,
+    mus: tuple[int, ...],
+) -> tuple[dict[str, Any], dict[str, tuple[str, str]]]:
+    """Resolve and verify summaries, datasets, manifest, and E3 checkpoints once during preflight."""
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Missing manifest: {manifest_path}")
+    for summary_p in (p1_dir / "phase1_dataset_summary.json", p2g_dir / "phase2g_summary.json"):
+        if not summary_p.is_file():
+            raise FileNotFoundError(f"Missing required input summary: {summary_p}")
+    for mu in mus:
+        ds_p = p1_dir / f"vdp_mu{mu}_dataset.npz"
+        if not ds_p.is_file():
+            raise FileNotFoundError(f"Missing required dataset: {ds_p}")
+    if ckpt_dir_arg is not None:
+        ckpt_dir = ckpt_dir_arg.resolve()
+        if not ckpt_dir.is_dir():
+            raise FileNotFoundError(f"Explicitly supplied checkpoint directory does not exist: {ckpt_dir}")
+    else:
+        ckpt_dir = (p2g_dir / "checkpoints").resolve()
+        if not ckpt_dir.is_dir():
+            raise FileNotFoundError(f"Default checkpoint directory does not exist: {ckpt_dir}")
+    man = json.loads(manifest_path.read_text(encoding="utf-8"))
+    resolved_ckpts: dict[str, tuple[str, str]] = {}
+    for mu in mus:
+        mu_s = str(mu)
+        expected_sha = man["checkpoints"][mu_s]["sha256"].lower()
+        ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
+        if not ck.is_file():
+            raise FileNotFoundError(f"Missing checkpoint {ck} in {ckpt_dir} (no fallback to historical paths)")
+        verify_checkpoint_hash(ck, expected_sha)
+        resolved_ckpts[mu_s] = (str(ck.resolve()), expected_sha)
+    return man, resolved_ckpts
+
+
+def _single_session_worker(
+    cfgs: list[dict[str, Any]],
+    p1_dir_str: str,
+    p2g_dir_str: str,
+    resolved_ckpts: dict[str, tuple[str, str]],
+    q: Any,
+) -> None:
     """Single-thread pinned CPU worker running untimed diagnostics, microbenchmarks, warmups, and interleaved measured rounds."""
     try:
         set_single_thread()
         t_start_all = time.perf_counter()
         p1 = json.loads((Path(p1_dir_str) / "phase1_dataset_summary.json").read_text(encoding="utf-8"))
         p2g = json.loads((Path(p2g_dir_str) / "phase2g_summary.json").read_text(encoding="utf-8"))
-        ckpt_dir = Path(ckpt_dir_str)
 
-        # Load frozen E3 models (float64)
+        # Load exact preflight-verified E3 checkpoints (float64); reverify hash before loading
         e3_models: dict[int, tuple[DampingMLP1D, float, float, float]] = {}
         dur_by_mu: dict[int, float] = {}
         for mu in MUS:
-            dur_by_mu[mu] = float(p1["by_mu"][str(mu)]["two_cycle_duration"])
-            tr = p2g["e3_training"][f"E3_{mu}"]
-            ckpt_path = ckpt_dir / f"vdp_mu{mu}_E3_best.pt"
+            mu_s = str(mu)
+            if mu_s not in resolved_ckpts:
+                raise KeyError(f"Missing preflight-verified checkpoint entry for mu={mu_s}")
+            ckpt_str, expected_sha = resolved_ckpts[mu_s]
+            ckpt_path = Path(ckpt_str)
             if not ckpt_path.is_file():
-                ckpt_path = resolve_manifest_checkpoint(tr["best_ckpt"])
+                raise FileNotFoundError(f"Preflight checkpoint disappeared before load: {ckpt_path}")
+            verify_checkpoint_hash(ckpt_path, expected_sha)
+            dur_by_mu[mu] = float(p1["by_mu"][mu_s]["two_cycle_duration"])
+            tr = p2g["e3_training"][f"E3_{mu}"]
             m = build_e3_model(seed=42, dtype=torch.float64)
             m.load_state_dict(torch.load(ckpt_path, map_location="cpu", weights_only=True))
             m.eval()
@@ -443,20 +491,12 @@ def main(argv: list[str] | None = None) -> int:
 
     p1_dir = args.p1_dir.resolve()
     p2g_dir = args.p2g_dir.resolve()
-    ckpt_dir = (args.ckpt_dir or (p2g_dir / "checkpoints")).resolve()
     manifest_path = args.manifest.resolve()
 
     cfgs = build_pilot_24_configs()
     if args.dry_run:
         est = verify_frozen_estimators()
-        man = json.loads(manifest_path.read_text(encoding="utf-8"))
-        ckpts_resolved = {}
-        for mu_s in ("10", "100"):
-            ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
-            if not ck.is_file():
-                ck = resolve_manifest_checkpoint(man["checkpoints"][mu_s]["path"])
-            verify_checkpoint_hash(ck, man["checkpoints"][mu_s]["sha256"])
-            ckpts_resolved[mu_s] = str(ck)
+        _, resolved_ckpts = resolve_and_verify_inputs(p1_dir, p2g_dir, args.ckpt_dir, manifest_path, MUS)
         print(json.dumps({
             "dry_run": True, "configurations": len(cfgs),
             "warmups_total": len(cfgs) * WARMUPS, "measured_total": len(cfgs) * MEASURED,
@@ -465,8 +505,8 @@ def main(argv: list[str] | None = None) -> int:
             "manifest_sha256": sha256_file(manifest_path),
             "p1_dir": str(p1_dir),
             "p2g_dir": str(p2g_dir),
-            "ckpt_dir": str(ckpt_dir),
-            "checkpoints_verified": ckpts_resolved,
+            "ckpt_dir": str((args.ckpt_dir or (p2g_dir / "checkpoints")).resolve()),
+            "checkpoints_verified": {k: v[0] for k, v in resolved_ckpts.items()},
             "frozen_estimators_verified": est["verified"],
         }, indent=2))
         return 0
@@ -482,20 +522,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Verify all hashes before execution
-    man = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # Verify all hashes, summaries, datasets, and exact checkpoint paths before execution
     est = verify_frozen_estimators()
-    for mu_s in ("10", "100"):
-        ci = man["checkpoints"][mu_s]
-        ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
-        if not ck.is_file():
-            ck = resolve_manifest_checkpoint(ci["path"])
-        verify_checkpoint_hash(ck, ci["sha256"])
+    _, resolved_ckpts = resolve_and_verify_inputs(p1_dir, p2g_dir, args.ckpt_dir, manifest_path, MUS)
 
     print(f"[PREFLIGHT] All hashes verified. Running 24-config pilot in spawned single-thread worker...")
     ctx = mp.get_context("spawn")
     q = ctx.Queue()
-    p = ctx.Process(target=_single_session_worker, args=(cfgs, str(p1_dir), str(p2g_dir), str(ckpt_dir), q))
+    p = ctx.Process(target=_single_session_worker, args=(cfgs, str(p1_dir), str(p2g_dir), resolved_ckpts, q))
     p.start()
     try:
         res = q.get(timeout=420.0)

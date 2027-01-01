@@ -1,10 +1,12 @@
 """Experiment 5B Phase 3: Untimed Closure (Augmented Energy State, Decomposition & Confirmatory ICs).
 
-Runs ONLY after frozen_e3_architecture_manifest.json is locked.
+Uses the sanitized public architecture manifest (frozen_e3_architecture_manifest_public.json)
+and published Exp 5B evidence defaults with explicit CLI overrides.
 ZERO training, ZERO optimizer updates, ZERO timing benchmarks.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
@@ -43,9 +45,17 @@ from experiments.stage1_exp5b_phase2g_e3 import (
     g1d_np,
 )
 
-MANIFEST = ROOT / "experiments" / "logs" / "exp5b" / "phase3" / "frozen_e3_architecture_manifest.json"
-P1_DIR = ROOT / "runs" / "exp5b_phase1_data" / "pilot_v3"
-P2G_DIR = ROOT / "runs" / "exp5b_phase2g_e3" / "20261231T102632Z_e3_3model"
+MANIFEST = ROOT / "experiments" / "logs" / "exp5b" / "phase3" / "frozen_e3_architecture_manifest_public.json"
+ORIG_MANIFEST_SIDECAR = ROOT / "experiments" / "logs" / "exp5b" / "phase3" / "frozen_e3_architecture_manifest.json.sha256"
+EXPECTED_ORIG_MANIFEST_SHA = "c9ac0991ec23b0df8b2b30564b1610b454dd5bfa83b37e6b448c27fc0254ce90"
+P1_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase1"
+P2G_DIR = ROOT / "experiments" / "logs" / "exp5b" / "phase2g"
+CKPT_DIR = P2G_DIR / "checkpoints"
+
+
+def resolve_ckpt(path_str: str) -> Path:
+    p = Path(path_str)
+    return p if p.is_absolute() else (ROOT / p).resolve()
 
 
 def _exact_events(rhs_fn, jac_fn, y0, t_end, rtol=1e-10, atol=1e-12):
@@ -92,19 +102,83 @@ def augmented_energy_integrals(mu: int, T: float, model=None, xm=None, xs=None, 
     }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Exp 5B Phase 3 untimed closure")
+    parser.add_argument("--dry-run", action="store_true", help="Verify manifest/inputs without running integrations or writing files")
+    parser.add_argument("--execute", action="store_true", help="Execute untimed closure (requires CONFIRM_EXP5B_PHASE3_CLOSURE=1)")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--p1-dir", type=Path, default=P1_DIR)
+    parser.add_argument("--p2g-dir", type=Path, default=P2G_DIR)
+    parser.add_argument("--ckpt-dir", type=Path, default=None)
+    parser.add_argument("--output-dir", type=Path, default=None)
+    args = parser.parse_args(argv)
+
+    manifest_path = args.manifest.resolve()
+    p1_dir = args.p1_dir.resolve()
+    p2g_dir = args.p2g_dir.resolve()
+    if args.ckpt_dir is not None:
+        ckpt_dir = args.ckpt_dir.resolve()
+        if not ckpt_dir.is_dir():
+            raise FileNotFoundError(f"Explicitly supplied checkpoint directory does not exist: {ckpt_dir}")
+    else:
+        ckpt_dir = (p2g_dir / "checkpoints").resolve()
+        if not ckpt_dir.is_dir():
+            raise FileNotFoundError(f"Default checkpoint directory does not exist: {ckpt_dir}")
+
+    for summary_p in (p1_dir / "phase1_dataset_summary.json", p2g_dir / "phase2g_summary.json"):
+        if not summary_p.is_file():
+            raise FileNotFoundError(f"Missing required input summary: {summary_p}")
+    for mu_s in ("10", "50", "100"):
+        ds_p = p1_dir / f"vdp_mu{mu_s}_dataset.npz"
+        if not ds_p.is_file():
+            raise FileNotFoundError(f"Missing required dataset: {ds_p}")
+
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Missing manifest: {manifest_path}")
+    m_sha = sha256_file(manifest_path)
+    orig_sha = None
+    if ORIG_MANIFEST_SIDECAR.is_file():
+        orig_sha = ORIG_MANIFEST_SIDECAR.read_text(encoding="utf-8").split()[0].strip().lower()
+        if orig_sha != EXPECTED_ORIG_MANIFEST_SHA:
+            raise AssertionError(f"Original manifest provenance SHA mismatch: {orig_sha}")
+    man = json.loads(manifest_path.read_text(encoding="utf-8"))
+    ckpts_verified: dict[str, str] = {}
+    for mu_s in ("10", "50", "100"):
+        ck = ckpt_dir / f"vdp_mu{mu_s}_E3_best.pt"
+        if not ck.is_file():
+            raise FileNotFoundError(f"Missing checkpoint {ck} in {ckpt_dir} (no fallback to historical paths)")
+        if sha256_file(ck) != man["checkpoints"][mu_s]["sha256"].lower():
+            raise AssertionError(f"E3 checkpoint SHA mismatch for mu={mu_s}: {ck}")
+        ckpts_verified[mu_s] = str(ck)
+
+    if args.dry_run:
+        print(json.dumps({
+            "dry_run": True,
+            "manifest_path": str(manifest_path),
+            "manifest_sha256": m_sha,
+            "original_manifest_sha256_provenance": orig_sha,
+            "p1_dir": str(p1_dir),
+            "p2g_dir": str(p2g_dir),
+            "ckpt_dir": str(ckpt_dir),
+            "checkpoints_verified": ckpts_verified,
+            "integrations_executed": 0,
+            "files_written": 0,
+        }, indent=2))
+        return 0
+
+    if not args.execute or os.environ.get("CONFIRM_EXP5B_PHASE3_CLOSURE") != "1":
+        print("BLOCKED: pass --execute with CONFIRM_EXP5B_PHASE3_CLOSURE=1.")
+        return 2
+
     set_single_thread()
-    # Verify frozen manifest hash first
-    m_sha = sha256_file(MANIFEST)
-    exp_sha = Path(str(MANIFEST) + ".sha256").read_text(encoding="utf-8").split()[0].strip().lower()
-    if m_sha != exp_sha:
-        raise AssertionError("Frozen E3 architecture manifest SHA mismatch!")
-    man = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    p1 = json.loads((P1_DIR / "phase1_dataset_summary.json").read_text(encoding="utf-8"))
-    p2g = json.loads((P2G_DIR / "phase2g_summary.json").read_text(encoding="utf-8"))
+    p1 = json.loads((p1_dir / "phase1_dataset_summary.json").read_text(encoding="utf-8"))
+    p2g = json.loads((p2g_dir / "phase2g_summary.json").read_text(encoding="utf-8"))
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out_dir = ROOT / "runs" / "exp5b_phase3_closure" / f"{ts}_closure"
+    out_dir = args.output_dir or (ROOT / "runs" / "exp5b_phase3_closure" / f"{ts}_closure")
+    if out_dir.exists() and any(out_dir.iterdir()):
+        print(f"BLOCKED: non-empty output dir: {out_dir}")
+        return 2
     out_dir.mkdir(parents=True, exist_ok=True)
 
     results: dict[str, Any] = {}
@@ -116,7 +190,7 @@ def main() -> int:
         tr = p2g["e3_training"][f"E3_{mu}"]
         xm, xs, cs = tr["x_mean"], tr["x_std"], tr["c_scale"]
         model = build_e3_model(seed=42, dtype=torch.float64)
-        model.load_state_dict(torch.load(tr["best_ckpt"], map_location="cpu", weights_only=True))
+        model.load_state_dict(torch.load(ckpts_verified[str(mu)], map_location="cpu", weights_only=True))
         model.eval()
         def lrhs(t, y): return e3_rhs_np(model, y, xm, xs, cs)
         def ljac(t, y): return e3_jacobian_ad(model, y, xm, xs, cs)

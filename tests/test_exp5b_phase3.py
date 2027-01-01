@@ -29,6 +29,7 @@ from experiments.stage1_exp5b_phase3_benchmark import (
     verify_checkpoint_hash,
     verify_frozen_estimators,
 )
+from experiments.stage1_exp5b_phase3_closure import main as p3_closure_main
 from experiments.stage1_exp5b_phase3a_pilot import main as p3a_main
 from experiments.stage1_exp5b_phase3b_full import main as p3b_main
 
@@ -106,8 +107,9 @@ class TestExp5BPhase3(unittest.TestCase):
                     resolved = resolve_manifest_checkpoint(rel_p)
                     self.assertTrue(resolved.is_file(), f"Checkpoint missing: {resolved}")
                     verify_checkpoint_hash(resolved, man["checkpoints"][mu_s]["sha256"])
-                # Default dry-runs for Phase 3, 3A, and 3B must succeed from another CWD
+                # Default dry-runs for Phase 3, 3 closure, 3A, and 3B must succeed from another CWD
                 self.assertEqual(main(["--dry-run"]), 0)
+                self.assertEqual(p3_closure_main(["--dry-run"]), 0)
                 self.assertEqual(p3a_main(["--dry-run"]), 0)
                 self.assertEqual(p3b_main(["--dry-run"]), 0)
             finally:
